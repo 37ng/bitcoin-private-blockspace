@@ -28,6 +28,8 @@ GROUPS = [
          "write the monthly result files"),
         ("export-onchain-fee", "chain/export_onchain_monthly_fee.py",
          "publish the monthly on-chain fee file"),
+        ("export-onchain-revenue", "chain/onchain/revenue.py",
+         "monthly subsidy and fees per payout address"),
         ("sanity-check", "chain/sanity_check.py",
          "pool attribution quality and monthly shares"),
         ("validate-mempool", "chain/validate_against_mempool.py",
@@ -143,6 +145,38 @@ def export_onchain_fee(module, argv):
     return module.export(args.out)
 
 
+def export_onchain_revenue(module, argv):
+    parser = argparse.ArgumentParser(
+        description="with no flag, cover START_DATE to END_DATE from config")
+    parser.add_argument("--month", type=month, metavar="YYYY-MM",
+                        help="this month alone")
+    parser.add_argument("--from", dest="from_month", type=month,
+                        metavar="YYYY-MM", help="this month and later")
+    parser.add_argument("--to", dest="to_month", type=month, metavar="YYYY-MM",
+                        help="up to and including this month")
+    parser.add_argument("--out",
+                        default=os.path.join(config.DATA_DIR, module.FILENAME))
+    parser.add_argument("--dry-run", action="store_true",
+                        help="report the bytes the query scans and stop")
+    parser.add_argument("--yes", action="store_true",
+                        help="do not ask before spending")
+    args = parser.parse_args(argv)
+
+    if args.month and (args.from_month or args.to_month):
+        parser.error("--month does not go with --from or --to")
+    if args.month:
+        config.set_month(args.month)
+    elif args.from_month or args.to_month:
+        start = f"{args.from_month}-01" if args.from_month else config.START_DATE
+        end = config.END_DATE
+        if args.to_month:
+            year, mon = int(args.to_month[:4]), int(args.to_month[5:])
+            end = f"{year + mon // 12}-{mon % 12 + 1:02d}-01"
+        config.set_window(start, end)
+
+    return module.export(args.out, dry=args.dry_run, yes=args.yes)
+
+
 def sanity_check(module, argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--top", type=int, default=12,
@@ -174,6 +208,7 @@ HANDLERS = {
     "effective-fee": effective_fee,
     "export-results": export_results,
     "export-onchain-fee": export_onchain_fee,
+    "export-onchain-revenue": export_onchain_revenue,
     "sanity-check": sanity_check,
     "validate-mempool": validate_mempool,
 }
