@@ -1,24 +1,5 @@
--- Step 01: the one expensive pass over the public dataset.
---
--- Everything the pipeline needs from `crypto_bitcoin.transactions` is pulled
--- here and never read again: the identity of each transaction, what it paid,
--- what it spent (for the in-block CPFP graph), and the shape of its outputs
--- and inputs, which is what decides relayability. Later steps read this local
--- table instead, which costs a fraction of the source scan.
---
--- The output types this dataset labels are not the ones relay policy uses, so
--- every scriptPubKey is classified here from its raw hex against the same
--- templates Core's `Solver` matches: P2PK, P2PKH, P2SH, bare multisig,
--- OP_RETURN, and witness programs. An output matching none of them is
--- non-standard and its transaction could not be relayed.
---
--- The classification is deliberately generous where hex alone cannot settle
--- the question. An OP_RETURN payload is taken as standard without checking
--- that it is push-only, and a multisig template is taken as standard without
--- counting its pubkeys against the declared n. Both of those let a
--- non-standard output through as standard. Neither can make a relayable
--- transaction look non-relayable, which is the error that would matter: a
--- false reason deletes a real transaction from the measurement.
+-- Step 01 scans the public transactions dataset once to collect transaction
+-- identity, fees, inputs, and output/input details.
 CREATE OR REPLACE TABLE `${dst}.tx_base`
 PARTITION BY block_month
 CLUSTER BY block_number

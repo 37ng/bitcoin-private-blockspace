@@ -1,4 +1,4 @@
-# fetch data from mempool.space(ms)
+# fetch accelerated txs from mempool.space(ms)
 
 import json
 from pathlib import Path

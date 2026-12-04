@@ -88,7 +88,7 @@ def dry_run(steps):
             print(f"  {name:26s} python  {what}")
             continue
         try:
-            scanned = bqio.dry_run(bqio.render(sql_name(name)))
+            scanned = bqio.dry_run(bqio.render(sql_name(name))) or 0
         except Exception as exc:  # a step whose input table is not built yet
             first = str(exc).split("\n")[0]
             print(f"  {name:26s} needs an earlier step ({first[:60]})")

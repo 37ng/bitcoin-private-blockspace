@@ -1,1 +1,0 @@
-Maintained only by human.
