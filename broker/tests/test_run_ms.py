@@ -28,11 +28,23 @@ def test_aggregate_pool_fees_reads_every_month(tmp_path):
          "effectiveFee": 300, "feeDelta": 75},
     ]))
 
-    assert run_ms.aggregate_pool_fees(tmp_path, {44: "AntPool"}) == {
+    assert run_ms.aggregate_pool_fees(tmp_path, {44: "AntPool"},
+                                      first_month="2023-12") == {
         "2023-12": {"pools": {}, "sum": 0},
         "2024-01": {"pools": {"AntPool": 25}, "sum": 25},
         "2024-02": {"pools": {"AntPool": 150}, "sum": 150},
     }
+
+
+def test_aggregate_pool_fees_starts_at_first_month(tmp_path):
+    record = [{"status": "completed", "minedByPoolUniqueId": 44,
+               "feeDelta": 10}]
+    for month in ("2023-12", "2024-01"):
+        (tmp_path / f"{month}.json").write_text(json.dumps(record))
+
+    assert run_ms.FIRST_MONTH == "2024-01"
+    assert list(run_ms.aggregate_pool_fees(tmp_path, {44: "AntPool"})) == [
+        "2024-01"]
 
 
 def test_fetch_pool_names_uses_requested_url(monkeypatch):

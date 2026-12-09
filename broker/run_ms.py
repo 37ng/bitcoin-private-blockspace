@@ -10,8 +10,13 @@ import requests
 POOL_URL = "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json"
 DATA_DIR = Path(__file__).parent / "data"
 SITE_DATA_DIR = (Path(__file__).parents[2] / "37ng.github.io" / "src" /
-                 "posts" / "bitcoin" / "data")
+                 "posts" / "2-bitcoin" / "data")
 MONTH_OUTPUT_PATH = SITE_DATA_DIR / "mempool-space-by-month.json"
+# First month of mempool.space accelerator data used. The API's history
+# starts on 2023-12-04, so 2023-12 is a partial month (70 accelerations, all
+# Foundry USA, Dec 4-23). 2024-01 is the first full month. Raw files for
+# earlier months stay in data/ but are left out of the aggregate.
+FIRST_MONTH = "2024-01"
 HEADERS = {"User-Agent": "bitcoin-private-blockspace/1.0 (research)"}
 TIMEOUT = 30
 
@@ -54,10 +59,13 @@ def fetch_pool_names(url: str = POOL_URL) -> dict[int, str]:
 def aggregate_pool_fees(
         data_dir: Path,
         pool_names: dict[int, str],
+        first_month: str = FIRST_MONTH,
 ) -> dict[str, MonthlyFeeDeltas]:
     monthly_totals: dict[str, defaultdict[str, int]] = {}
     for path in sorted(data_dir.glob("*.json")):
         month = path.stem
+        if month < first_month:
+            continue
         monthly_totals[month] = defaultdict(int)
         content = path.read_text()
         if not content.strip():
