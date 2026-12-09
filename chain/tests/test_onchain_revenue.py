@@ -90,7 +90,7 @@ def test_bad_hex_is_no_text():
     assert revenue.coinbase_text("zz") == ""
 
 
-def test_build_month_drops_unmatched_blocks():
+def test_attribute_drops_unmatched_blocks():
     blocks = [
         block(100, ["bc1alpha"], fee=10),
         block(101, ["bc1beta", "bc1unknown"], fee=20),
@@ -99,56 +99,42 @@ def test_build_month_drops_unmatched_blocks():
         block(104, ["bc1shared"], fee=50),
         block(105, ["bc1unknown"], fee=60, text="/beta/"),
     ]
-    m = revenue.build_month("2024-05", blocks, INDEX)
+    a = revenue.attribute(blocks, INDEX)
 
-    assert (m["first_block"], m["last_block"], m["blocks"]) == (100, 105, 6)
-    assert m["fee_sats"] == 210
-    assert m["matched_by"] == {"tag": 1, "address": 3}
-    assert m["dropped"] == {"blocks": 2, "subsidy_sats": 625_000_000,
+    assert a["matched_by"] == {"tag": 1, "address": 3}
+    assert a["dropped"] == {"blocks": 2, "subsidy_sats": 625_000_000,
                             "fee_sats": 90}
-    beta, alpha = m["pools"]
-    assert alpha == {"pool": "Alpha", "blocks": 2, "first_block": 100,
-                     "last_block": 102, "subsidy_sats": 625_000_000,
-                     "fee_sats": 40, "addresses": ["bc1alpha"]}
-    assert beta["pool"] == "Beta" and beta["blocks"] == 2
-    assert beta["fee_sats"] == 80 and beta["addresses"] == ["bc1beta"]
+    assert a["pools"] == [
+        {"pool": "Beta", "blocks": 2, "subsidy_sats": 625_000_000,
+         "fee_sats": 80},
+        {"pool": "Alpha", "blocks": 2, "subsidy_sats": 625_000_000,
+         "fee_sats": 40},
+    ]
 
 
-def test_export_reads_raw_files(tmp_path, monkeypatch):
-    raw = tmp_path / "raw"
-    raw.mkdir()
-    (raw / "2024-05.json").write_text(json.dumps(
-        {"month": "2024-05", "blocks": [block(0, ["bc1alpha"])]}))
-    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
-    out = tmp_path / "revenue.json"
-
-    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
-    data = json.loads(out.read_text())
-    assert data["first_month"] == data["last_month"] == "2024-05"
-    assert data["months"][0]["pools"][0]["pool"] == "Alpha"
+def write_raw(raw, month, blocks):
+    raw.mkdir(exist_ok=True)
+    (raw / f"{month}.json").write_text(json.dumps(
+        {"month": month, "blocks": blocks}))
 
 
 def test_export_leaves_out_the_unfinished_month(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
-    raw.mkdir()
-    for month in ("2024-05", "2024-06"):
-        height = 0 if month == "2024-05" else 1
-        (raw / f"{month}.json").write_text(json.dumps(
-            {"month": month, "blocks": [block(height, ["bc1alpha"])]}))
+    write_raw(raw, "2024-05", chain(4))
+    write_raw(raw, "2024-06", [dict(b, height=b["height"] + 4)
+                               for b in chain(4)])
     monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
+    monkeypatch.setattr(revenue, "BAR_BLOCKS", 2)
     out = tmp_path / "revenue.json"
 
     assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
     data = json.loads(out.read_text())
-    assert [m["month"] for m in data["months"]] == ["2024-05"]
-    assert data["last_month"] == "2024-05"
+    assert [b["last_block"] for b in data["bars"]] == [1, 3]
 
 
 def test_export_with_only_an_unfinished_month_writes_nothing(tmp_path):
     raw = tmp_path / "raw"
-    raw.mkdir()
-    (raw / "2024-06.json").write_text(json.dumps(
-        {"month": "2024-06", "blocks": [block(100, ["bc1alpha"])]}))
+    write_raw(raw, "2024-06", [block(100, ["bc1alpha"])])
     out = tmp_path / "revenue.json"
 
     assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 1
@@ -170,7 +156,7 @@ def chain(count, fee=1):
 
 
 def test_bars_group_by_height_and_drop_the_partial_last():
-    bars = revenue.build_bars(chain(10), size=4)
+    bars = revenue.build_bars(chain(10), INDEX, size=4)
     assert [(b["first_block"], b["last_block"]) for b in bars] == [
         (0, 3), (4, 7)]
     assert all(b["blocks"] == 4 and b["fee_sats"] == 4 for b in bars)
@@ -180,28 +166,45 @@ def test_bars_group_by_height_and_drop_the_partial_last():
 def test_bars_refuse_a_gap_in_heights():
     blocks = [b for b in chain(8) if b["height"] != 5]
     with pytest.raises(ValueError):
-        revenue.build_bars(blocks, size=4)
+        revenue.build_bars(blocks, INDEX, size=4)
 
 
 def test_every_bar_holds_one_subsidy_across_a_halving():
     assert 210_000 % revenue.BAR_BLOCKS == 0
-    bars = revenue.build_bars(chain(210_000 + 2 * revenue.BAR_BLOCKS))
+    bars = revenue.build_bars(chain(210_000 + 2 * revenue.BAR_BLOCKS), INDEX)
     for bar in bars:
         assert bar["subsidy_sats"] == (
             revenue.BAR_BLOCKS * revenue.subsidy_sats(bar["first_block"]))
     assert bars[-1]["subsidy_sats"] == revenue.BAR_BLOCKS * 2_500_000_000
 
 
-def test_export_writes_bars_beside_the_monthly_file(tmp_path, monkeypatch):
+def test_bar_pools_and_dropped_add_up_to_the_bar():
+    blocks = chain(6)
+    blocks[0]["coinbase_addresses"] = ["bc1alpha"]
+    blocks[1]["coinbase_hex"] = "/beta/".encode().hex()
+    blocks[2]["coinbase_addresses"] = ["bc1alpha"]
+    bars = revenue.build_bars(blocks, INDEX, size=3)
+
+    first, second = bars
+    assert [p["pool"] for p in first["pools"]] == ["Alpha", "Beta"]
+    assert first["pools"][0]["blocks"] == 2
+    assert first["dropped"]["blocks"] == 0
+    assert second["pools"] == [] and second["dropped"]["blocks"] == 3
+    for bar in bars:
+        for key in ("blocks", "subsidy_sats", "fee_sats"):
+            assert bar[key] == bar["dropped"][key] + sum(
+                p[key] for p in bar["pools"])
+
+
+def test_export_writes_bars(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
-    raw.mkdir()
-    (raw / "2024-05.json").write_text(json.dumps(
-        {"month": "2024-05", "blocks": chain(5)}))
+    write_raw(raw, "2024-05", chain(5))
     monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
     monkeypatch.setattr(revenue, "BAR_BLOCKS", 2)
     out = tmp_path / "revenue.json"
 
     assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
-    data = json.loads((tmp_path / revenue.BY_HEIGHT_FILENAME).read_text())
+    data = json.loads(out.read_text())
     assert data["bar_blocks"] == 2
     assert [b["first_block"] for b in data["bars"]] == [0, 2]
+    assert data["bars"][0]["dropped"]["blocks"] == 2

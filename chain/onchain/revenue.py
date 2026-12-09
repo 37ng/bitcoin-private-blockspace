@@ -1,4 +1,4 @@
-"""Monthly on-chain miner revenue per pool, in two steps.
+"""On-chain miner revenue per pool in 4,375-block bars, in two steps.
 
 1. `fetch` runs `revenue.sql` against the public dataset and writes one raw
    file per month, `<raw dir>/YYYY-MM.json`: every block with its subsidy,
@@ -6,7 +6,7 @@
    names yet.
 2. `export` reads those files and mempool/mining-pools pools-v2.json (online),
    names each block's pool from its coinbase addresses, and writes
-   `data/onchain_revenue.json`.
+   `data/onchain_revenue_by_height.json`.
 
 A block's pool comes from its coinbase tag first: the longest pools-v2 tag
 found in the coinbase text, if that length points at one pool. Failing that,
@@ -29,8 +29,7 @@ import config
 import refresh_pools
 
 SQL_PATH = os.path.join(HERE, "revenue.sql")
-FILENAME = "onchain_revenue.json"
-BY_HEIGHT_FILENAME = "onchain_revenue_by_height.json"
+FILENAME = "onchain_revenue_by_height.json"
 RAW_DIR = os.path.join(config.OUT_DIR, "onchain_blocks")
 POOLS_URL = refresh_pools.SOURCE
 SATS = 100_000_000
@@ -176,42 +175,25 @@ def build_index(pools):
     return {"tags": tag_index(pools), "addresses": address_index(pools)}
 
 
-def build_month(month, blocks, index):
-    heights = [b["height"] for b in blocks]
-    out = {
-        "month": month,
-        "first_block": min(heights),
-        "last_block": max(heights),
-        "blocks": len(blocks),
-        "subsidy_sats": sum(b["subsidy_sats"] for b in blocks),
-        "fee_sats": sum(b["fee_sats"] for b in blocks),
-        "matched_by": {"tag": 0, "address": 0},
-        "dropped": {"blocks": 0, "subsidy_sats": 0, "fee_sats": 0},
-        "pools": [],
-    }
+def attribute(blocks, index):
+    """Blocks summed per pool, plus the unattributed ones under `dropped`."""
+    matched_by = {"tag": 0, "address": 0}
+    dropped = {"blocks": 0, "subsidy_sats": 0, "fee_sats": 0}
     by_pool = {}
     for b in blocks:
         name, how = pool_of(b, index)
         if name is None:
-            bucket = out["dropped"]
+            bucket = dropped
         else:
-            out["matched_by"][how] += 1
+            matched_by[how] += 1
             bucket = by_pool.setdefault(name, {
-                "pool": name, "blocks": 0,
-                "first_block": b["height"], "last_block": b["height"],
-                "subsidy_sats": 0, "fee_sats": 0, "addresses": set()})
-            bucket["first_block"] = min(bucket["first_block"], b["height"])
-            bucket["last_block"] = max(bucket["last_block"], b["height"])
-            bucket["addresses"] |= {a for a in b["coinbase_addresses"]
-                                    if name in index["addresses"].get(a, ())}
+                "pool": name, "blocks": 0, "subsidy_sats": 0, "fee_sats": 0})
         bucket["blocks"] += 1
         bucket["subsidy_sats"] += b["subsidy_sats"]
         bucket["fee_sats"] += b["fee_sats"]
-    for p in by_pool.values():
-        p["addresses"] = sorted(p["addresses"])
-    out["pools"] = sorted(by_pool.values(), key=lambda p: (
+    pools = sorted(by_pool.values(), key=lambda p: (
         -(p["subsidy_sats"] + p["fee_sats"]), p["pool"]))
-    return out
+    return {"matched_by": matched_by, "dropped": dropped, "pools": pools}
 
 
 def unix_seconds(stamp):
@@ -219,7 +201,7 @@ def unix_seconds(stamp):
                .timestamp())
 
 
-def build_bars(blocks, size=None):
+def build_bars(blocks, index, size=None):
     size = size or BAR_BLOCKS
     blocks = sorted(blocks, key=lambda b: b["height"])
     heights = [b["height"] for b in blocks]
@@ -237,6 +219,7 @@ def build_bars(blocks, size=None):
             "last_time": unix_seconds(group[-1]["time"]),
             "subsidy_sats": sum(b["subsidy_sats"] for b in group),
             "fee_sats": sum(b["fee_sats"] for b in group),
+            **attribute(group, index),
         })
     return bars
 
@@ -250,38 +233,39 @@ def read_raw(raw_dir):
     return months
 
 
-def payload(months):
-    out = {
+def payload(bars):
+    return {
         "source": f"{config.SOURCE}.transactions",
         "pools_source": POOLS_URL,
         "unit": "satoshis",
-        "note": ("Miner revenue per calendar month (UTC). A block is credited "
-                 "to a pool by its coinbase tag (longest pools-v2.json tag in "
-                 "the coinbase scriptSig), else by its coinbase output "
-                 "addresses when they match exactly one pool; `matched_by` "
-                 "counts each route. Other blocks are counted under `dropped` "
-                 "and left out of `pools`; `addresses` lists only the payout "
-                 "addresses pools-v2.json gives that pool. Month totals "
-                 "include every block. subsidy_sats follows the halving "
+        "bar_blocks": BAR_BLOCKS,
+        "note": (f"Miner revenue in bars of {BAR_BLOCKS:,} blocks by height, "
+                 "so every halving lands on a bar edge; the last, partial bar "
+                 "is left out. A block is credited to a pool by its coinbase "
+                 "tag (longest pools-v2.json tag in the coinbase scriptSig), "
+                 "else by its coinbase output addresses when they match "
+                 "exactly one pool; `matched_by` counts each route. Other "
+                 "blocks are counted under `dropped`; `pools` plus `dropped` "
+                 "add up to the bar totals. subsidy_sats follows the halving "
                  "schedule; fee_sats is the fees paid by the block's "
-                 "non-coinbase transactions. Block numbers are heights."),
-        "months": months,
+                 "non-coinbase transactions. Times are unix seconds."),
+        "bars": bars,
     }
-    if months:
-        out["first_month"] = months[0]["month"]
-        out["last_month"] = months[-1]["month"]
-    return out
 
 
-def report(months):
-    print(f"\n=== {len(months)} months ===")
-    print(f"{'month':<9}{'first':>9}{'last':>9}{'blocks':>8}{'dropped':>9}"
-          f"{'pools':>7}{'subsidy BTC':>14}{'fee BTC':>12}")
-    for m in months:
-        print(f"{m['month']:<9}{m['first_block']:>9}{m['last_block']:>9}"
-              f"{m['blocks']:>8,d}{m['dropped']['blocks']:>9,d}"
-              f"{len(m['pools']):>7}{m['subsidy_sats'] / SATS:>14.4f}"
-              f"{m['fee_sats'] / SATS:>12.4f}")
+def report(bars):
+    dropped = sum(b["dropped"]["blocks"] for b in bars)
+    total = sum(b["blocks"] for b in bars)
+    print(f"{len(bars)} bars of {BAR_BLOCKS:,} blocks; "
+          f"{dropped:,} of {total:,} blocks unattributed")
+    print(f"{'first':>9}{'last':>9}{'dropped':>9}{'pools':>7}"
+          f"{'subsidy BTC':>14}{'fee BTC':>12}  top pool")
+    for b in bars[-12:]:
+        top = b["pools"][0]["pool"] if b["pools"] else "-"
+        print(f"{b['first_block']:>9}{b['last_block']:>9}"
+              f"{b['dropped']['blocks']:>9,d}{len(b['pools']):>7}"
+              f"{b['subsidy_sats'] / SATS:>14.4f}"
+              f"{b['fee_sats'] / SATS:>12.4f}  {top}")
 
 
 def current_month():
@@ -303,15 +287,8 @@ def export(out_path, raw_dir=RAW_DIR, before=None):
         return 1
     pools = fetch_pools()
     print(f"{len(pools)} pools from {POOLS_URL}")
-    index = build_index(pools)
-    months = [build_month(m, raw[m], index) for m in sorted(raw)]
-    report(months)
-    write_json(payload(months), out_path)
-
-    bars = build_bars([b for m in sorted(raw) for b in raw[m]])
-    print(f"{len(bars)} bars of {BAR_BLOCKS:,} blocks")
-    write_json({"source": f"{config.SOURCE}.transactions",
-                "bar_blocks": BAR_BLOCKS, "bars": bars},
-               os.path.join(os.path.dirname(out_path) or ".",
-                            BY_HEIGHT_FILENAME))
+    bars = build_bars([b for m in sorted(raw) for b in raw[m]],
+                      build_index(pools))
+    report(bars)
+    write_json(payload(bars), out_path)
     return 0
