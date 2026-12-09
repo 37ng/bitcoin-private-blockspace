@@ -12,10 +12,7 @@ DATA_DIR = Path(__file__).parent / "data"
 SITE_DATA_DIR = (Path(__file__).parents[2] / "37ng.github.io" / "src" /
                  "posts" / "2-bitcoin" / "data")
 MONTH_OUTPUT_PATH = SITE_DATA_DIR / "mempool-space-by-month.json"
-# First month of mempool.space accelerator data used. The API's history
-# starts on 2023-12-04, so 2023-12 is a partial month (70 accelerations, all
-# Foundry USA, Dec 4-23). 2024-01 is the first full month. Raw files for
-# earlier months stay in data/ but are left out of the aggregate.
+# mempool.space history starts 2023-12-04; 2024-01 is the first full month.
 FIRST_MONTH = "2024-01"
 HEADERS = {"User-Agent": "bitcoin-private-blockspace/1.0 (research)"}
 TIMEOUT = 30
