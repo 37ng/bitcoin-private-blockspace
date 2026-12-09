@@ -183,8 +183,7 @@ def export_onchain_revenue(module, argv):
         description="name pools from the raw block files and write the result")
     parser.add_argument("--raw-dir", default=module.RAW_DIR,
                         help="the YYYY-MM.json files fetch-onchain-blocks wrote")
-    parser.add_argument("--out",
-                        default=os.path.join(config.DATA_DIR, module.FILENAME))
+    parser.add_argument("--out", default=module.OUTPUT_PATH)
     args = parser.parse_args(argv)
 
     return module.export(args.out, raw_dir=args.raw_dir)

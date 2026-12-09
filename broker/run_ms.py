@@ -9,9 +9,7 @@ import requests
 
 POOL_URL = "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json"
 DATA_DIR = Path(__file__).parent / "data"
-SITE_DATA_DIR = (Path(__file__).parents[2] / "37ng.github.io" / "src" /
-                 "posts" / "2-bitcoin" / "data")
-MONTH_OUTPUT_PATH = SITE_DATA_DIR / "mempool-space-by-month.json"
+MONTH_OUTPUT_PATH = Path(__file__).parents[1] / "data" / "mempool_space_by_month.json"
 # mempool.space history starts 2023-12-04; 2024-01 is the first full month.
 FIRST_MONTH = "2024-01"
 HEADERS = {"User-Agent": "bitcoin-private-blockspace/1.0 (research)"}
