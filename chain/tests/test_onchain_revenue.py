@@ -118,7 +118,7 @@ def test_export_reads_raw_files(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
     raw.mkdir()
     (raw / "2024-05.json").write_text(json.dumps(
-        {"month": "2024-05", "blocks": [block(100, ["bc1alpha"])]}))
+        {"month": "2024-05", "blocks": [block(0, ["bc1alpha"])]}))
     monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
     out = tmp_path / "revenue.json"
 
@@ -132,8 +132,9 @@ def test_export_leaves_out_the_unfinished_month(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
     raw.mkdir()
     for month in ("2024-05", "2024-06"):
+        height = 0 if month == "2024-05" else 1
         (raw / f"{month}.json").write_text(json.dumps(
-            {"month": month, "blocks": [block(100, ["bc1alpha"])]}))
+            {"month": month, "blocks": [block(height, ["bc1alpha"])]}))
     monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
     out = tmp_path / "revenue.json"
 
@@ -159,3 +160,48 @@ def test_fetch_pools_reads_upstream_shape(monkeypatch):
                  "tags": []}]
     monkeypatch.setattr(revenue.refresh_pools, "fetch", lambda: upstream)
     assert revenue.fetch_pools()["Alpha"]["addresses"] == ["bc1alpha"]
+
+
+def chain(count, fee=1):
+    return [{"height": h, "time": "2024-05-01T00:00:00Z",
+             "subsidy_sats": revenue.subsidy_sats(h), "fee_sats": fee,
+             "coinbase_addresses": [], "coinbase_hex": ""}
+            for h in range(count)]
+
+
+def test_bars_group_by_height_and_drop_the_partial_last():
+    bars = revenue.build_bars(chain(10), size=4)
+    assert [(b["first_block"], b["last_block"]) for b in bars] == [
+        (0, 3), (4, 7)]
+    assert all(b["blocks"] == 4 and b["fee_sats"] == 4 for b in bars)
+    assert bars[0]["first_time"] == 1714521600
+
+
+def test_bars_refuse_a_gap_in_heights():
+    blocks = [b for b in chain(8) if b["height"] != 5]
+    with pytest.raises(ValueError):
+        revenue.build_bars(blocks, size=4)
+
+
+def test_every_bar_holds_one_subsidy_across_a_halving():
+    assert 210_000 % revenue.BAR_BLOCKS == 0
+    bars = revenue.build_bars(chain(210_000 + 2 * revenue.BAR_BLOCKS))
+    for bar in bars:
+        assert bar["subsidy_sats"] == (
+            revenue.BAR_BLOCKS * revenue.subsidy_sats(bar["first_block"]))
+    assert bars[-1]["subsidy_sats"] == revenue.BAR_BLOCKS * 2_500_000_000
+
+
+def test_export_writes_bars_beside_the_monthly_file(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "2024-05.json").write_text(json.dumps(
+        {"month": "2024-05", "blocks": chain(5)}))
+    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
+    monkeypatch.setattr(revenue, "BAR_BLOCKS", 2)
+    out = tmp_path / "revenue.json"
+
+    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
+    data = json.loads((tmp_path / revenue.BY_HEIGHT_FILENAME).read_text())
+    assert data["bar_blocks"] == 2
+    assert [b["first_block"] for b in data["bars"]] == [0, 2]
