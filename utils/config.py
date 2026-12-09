@@ -17,7 +17,10 @@ SOURCE = "bigquery-public-data.crypto_bitcoin"
 
 # --- Study window --------------------------------------------------------
 
-START_DATE = os.environ.get("START_DATE", "2023-01-01")
+# Default start matches the mempool.space accelerator data: its history starts
+# 2023-12-04, so 2024-01 is the first full month (FIRST_MONTH in
+# broker/run_ms.py). fetch-onchain-blocks takes --from to go further back.
+START_DATE = os.environ.get("START_DATE", "2024-01-01")
 # Open-ended by default: "now" is whatever the public dataset holds.
 END_DATE = os.environ.get("END_DATE", "2100-01-01")
 
