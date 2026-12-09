@@ -31,7 +31,7 @@ GROUPS = [
         ("fetch-onchain-blocks", "chain/onchain/revenue.py",
          "raw blocks with coinbase addresses, from BigQuery"),
         ("export-onchain-revenue", "chain/onchain/revenue.py",
-         "monthly subsidy and fees per pool, from the raw blocks"),
+         "subsidy and fees per pool in 4,375-block bars"),
         ("sanity-check", "chain/sanity_check.py",
          "pool attribution quality and monthly shares"),
         ("validate-mempool", "chain/validate_against_mempool.py",
