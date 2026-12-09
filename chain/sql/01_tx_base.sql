@@ -1,4 +1,4 @@
--- Step 01 scans the public transactions dataset once to collect transaction
+-- Step 01: scans the public transactions dataset once to collect transaction
 -- identity, fees, inputs, and output/input details.
 CREATE OR REPLACE TABLE `${dst}.tx_base`
 PARTITION BY block_month
