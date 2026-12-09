@@ -6,7 +6,7 @@
    names yet.
 2. `export` reads those files and mempool/mining-pools pools-v2.json (online),
    names each block's pool from its coinbase addresses, and writes
-   `data/onchain_revenue_by_height.json`.
+   `chain/onchain/onchain_revenue_by_height.json`.
 
 A block's pool comes from its coinbase tag first: the longest pools-v2 tag
 found in the coinbase text, if that length points at one pool. Failing that,
@@ -29,7 +29,7 @@ import config
 import refresh_pools
 
 SQL_PATH = os.path.join(HERE, "revenue.sql")
-FILENAME = "onchain_revenue_by_height.json"
+OUTPUT_PATH = os.path.join(HERE, "onchain_revenue_by_height.json")
 RAW_DIR = os.path.join(config.OUT_DIR, "onchain_blocks")
 POOLS_URL = refresh_pools.SOURCE
 SATS = 100_000_000
