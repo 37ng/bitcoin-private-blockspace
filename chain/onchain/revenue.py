@@ -30,9 +30,12 @@ import refresh_pools
 
 SQL_PATH = os.path.join(HERE, "revenue.sql")
 FILENAME = "onchain_revenue.json"
+BY_HEIGHT_FILENAME = "onchain_revenue_by_height.json"
 RAW_DIR = os.path.join(config.OUT_DIR, "onchain_blocks")
 POOLS_URL = refresh_pools.SOURCE
 SATS = 100_000_000
+# 210,000 / 48: every halving lands on a bar edge, about a month a bar.
+BAR_BLOCKS = 4375
 
 
 def subsidy_sats(height):
@@ -211,6 +214,33 @@ def build_month(month, blocks, index):
     return out
 
 
+def unix_seconds(stamp):
+    return int(datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+               .timestamp())
+
+
+def build_bars(blocks, size=None):
+    size = size or BAR_BLOCKS
+    blocks = sorted(blocks, key=lambda b: b["height"])
+    heights = [b["height"] for b in blocks]
+    if heights != list(range(len(heights))):
+        missing = sorted(set(range(heights[-1] + 1)) - set(heights))[:5]
+        raise ValueError(f"heights are not contiguous from 0; missing {missing}")
+    bars = []
+    for start in range(0, len(blocks) - size + 1, size):
+        group = blocks[start:start + size]
+        bars.append({
+            "first_block": group[0]["height"],
+            "last_block": group[-1]["height"],
+            "blocks": size,
+            "first_time": unix_seconds(group[0]["time"]),
+            "last_time": unix_seconds(group[-1]["time"]),
+            "subsidy_sats": sum(b["subsidy_sats"] for b in group),
+            "fee_sats": sum(b["fee_sats"] for b in group),
+        })
+    return bars
+
+
 def read_raw(raw_dir):
     months = {}
     for path in sorted(glob.glob(os.path.join(raw_dir, "????-??.json"))):
@@ -277,4 +307,11 @@ def export(out_path, raw_dir=RAW_DIR, before=None):
     months = [build_month(m, raw[m], index) for m in sorted(raw)]
     report(months)
     write_json(payload(months), out_path)
+
+    bars = build_bars([b for m in sorted(raw) for b in raw[m]])
+    print(f"{len(bars)} bars of {BAR_BLOCKS:,} blocks")
+    write_json({"source": f"{config.SOURCE}.transactions",
+                "bar_blocks": BAR_BLOCKS, "bars": bars},
+               os.path.join(os.path.dirname(out_path) or ".",
+                            BY_HEIGHT_FILENAME))
     return 0

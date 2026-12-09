@@ -1,0 +1,2013 @@
+{
+ "source": "bigquery-public-data.crypto_bitcoin.transactions",
+ "bar_blocks": 4375,
+ "bars": [
+  {
+   "first_block": 0,
+   "last_block": 4374,
+   "blocks": 4375,
+   "first_time": 1231006505,
+   "last_time": 1234693307,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 201000000
+  },
+  {
+   "first_block": 4375,
+   "last_block": 8749,
+   "blocks": 4375,
+   "first_time": 1234693994,
+   "last_time": 1238059420,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 0
+  },
+  {
+   "first_block": 8750,
+   "last_block": 13124,
+   "blocks": 4375,
+   "first_time": 1238059548,
+   "last_time": 1241348097,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 3000000
+  },
+  {
+   "first_block": 13125,
+   "last_block": 17499,
+   "blocks": 4375,
+   "first_time": 1241348518,
+   "last_time": 1245368726,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 10000000
+  },
+  {
+   "first_block": 17500,
+   "last_block": 21874,
+   "blocks": 4375,
+   "first_time": 1245369325,
+   "last_time": 1251695794,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 27000000
+  },
+  {
+   "first_block": 21875,
+   "last_block": 26249,
+   "blocks": 4375,
+   "first_time": 1251696825,
+   "last_time": 1257119635,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 24000000
+  },
+  {
+   "first_block": 26250,
+   "last_block": 30624,
+   "blocks": 4375,
+   "first_time": 1257121666,
+   "last_time": 1261281879,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 22000000
+  },
+  {
+   "first_block": 30625,
+   "last_block": 34999,
+   "blocks": 4375,
+   "first_time": 1261282038,
+   "last_time": 1263673899,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 26000000
+  },
+  {
+   "first_block": 35000,
+   "last_block": 39374,
+   "blocks": 4375,
+   "first_time": 1263674879,
+   "last_time": 1265763871,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 44000000
+  },
+  {
+   "first_block": 39375,
+   "last_block": 43749,
+   "blocks": 4375,
+   "first_time": 1265763868,
+   "last_time": 1267720890,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 0
+  },
+  {
+   "first_block": 43750,
+   "last_block": 48124,
+   "blocks": 4375,
+   "first_time": 1267720967,
+   "last_time": 1270007890,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 0
+  },
+  {
+   "first_block": 48125,
+   "last_block": 52499,
+   "blocks": 4375,
+   "first_time": 1270008425,
+   "last_time": 1271930109,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 26000000
+  },
+  {
+   "first_block": 52500,
+   "last_block": 56874,
+   "blocks": 4375,
+   "first_time": 1271931334,
+   "last_time": 1274474062,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 935000000
+  },
+  {
+   "first_block": 56875,
+   "last_block": 61249,
+   "blocks": 4375,
+   "first_time": 1274474461,
+   "last_time": 1276718605,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 99000000
+  },
+  {
+   "first_block": 61250,
+   "last_block": 65624,
+   "blocks": 4375,
+   "first_time": 1276718706,
+   "last_time": 1278912185,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 137000000
+  },
+  {
+   "first_block": 65625,
+   "last_block": 69999,
+   "blocks": 4375,
+   "first_time": 1278912634,
+   "last_time": 1279986319,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 192000000
+  },
+  {
+   "first_block": 70000,
+   "last_block": 74374,
+   "blocks": 4375,
+   "first_time": 1279986642,
+   "last_time": 1281813195,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 1476000000
+  },
+  {
+   "first_block": 74375,
+   "last_block": 78749,
+   "blocks": 4375,
+   "first_time": 1281813195,
+   "last_time": 1283986942,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 391000190
+  },
+  {
+   "first_block": 78750,
+   "last_block": 83124,
+   "blocks": 4375,
+   "first_time": 1283986988,
+   "last_time": 1285961645,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 246960392
+  },
+  {
+   "first_block": 83125,
+   "last_block": 87499,
+   "blocks": 4375,
+   "first_time": 1285962915,
+   "last_time": 1288023600,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 44330370
+  },
+  {
+   "first_block": 87500,
+   "last_block": 91874,
+   "blocks": 4375,
+   "first_time": 1288023957,
+   "last_time": 1289778307,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 83000000
+  },
+  {
+   "first_block": 91875,
+   "last_block": 96249,
+   "blocks": 4375,
+   "first_time": 1289778439,
+   "last_time": 1291743661,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 448824077
+  },
+  {
+   "first_block": 96250,
+   "last_block": 100624,
+   "blocks": 4375,
+   "first_time": 1291744249,
+   "last_time": 1293946240,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 264757323
+  },
+  {
+   "first_block": 100625,
+   "last_block": 104999,
+   "blocks": 4375,
+   "first_time": 1293946463,
+   "last_time": 1296207544,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 416739609
+  },
+  {
+   "first_block": 105000,
+   "last_block": 109374,
+   "blocks": 4375,
+   "first_time": 1296207707,
+   "last_time": 1298238531,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 1324451200
+  },
+  {
+   "first_block": 109375,
+   "last_block": 113749,
+   "blocks": 4375,
+   "first_time": 1298239068,
+   "last_time": 1300278496,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 4962167837
+  },
+  {
+   "first_block": 113750,
+   "last_block": 118124,
+   "blocks": 4375,
+   "first_time": 1300278799,
+   "last_time": 1302676499,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 13782687072
+  },
+  {
+   "first_block": 118125,
+   "last_block": 122499,
+   "blocks": 4375,
+   "first_time": 1302676858,
+   "last_time": 1304794120,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 15932931250
+  },
+  {
+   "first_block": 122500,
+   "last_block": 126874,
+   "blocks": 4375,
+   "first_time": 1304794252,
+   "last_time": 1306399934,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 27295925848
+  },
+  {
+   "first_block": 126875,
+   "last_block": 131249,
+   "blocks": 4375,
+   "first_time": 1306400195,
+   "last_time": 1308231078,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 61632031655
+  },
+  {
+   "first_block": 131250,
+   "last_block": 135624,
+   "blocks": 4375,
+   "first_time": 1308231410,
+   "last_time": 1310311269,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 46744553766
+  },
+  {
+   "first_block": 135625,
+   "last_block": 139999,
+   "blocks": 4375,
+   "first_time": 1310311626,
+   "last_time": 1312736792,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 30172448803
+  },
+  {
+   "first_block": 140000,
+   "last_block": 144374,
+   "blocks": 4375,
+   "first_time": 1312739378,
+   "last_time": 1315412585,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 22431837636
+  },
+  {
+   "first_block": 144375,
+   "last_block": 148749,
+   "blocks": 4375,
+   "first_time": 1315413153,
+   "last_time": 1318209137,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 15810160355
+  },
+  {
+   "first_block": 148750,
+   "last_block": 153124,
+   "blocks": 4375,
+   "first_time": 1318209791,
+   "last_time": 1321199751,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 11781425693
+  },
+  {
+   "first_block": 153125,
+   "last_block": 157499,
+   "blocks": 4375,
+   "first_time": 1321199899,
+   "last_time": 1323876180,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 49792175179
+  },
+  {
+   "first_block": 157500,
+   "last_block": 161874,
+   "blocks": 4375,
+   "first_time": 1323876277,
+   "last_time": 1326376933,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 17068332517
+  },
+  {
+   "first_block": 161875,
+   "last_block": 166249,
+   "blocks": 4375,
+   "first_time": 1326376994,
+   "last_time": 1328918455,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 53981304067
+  },
+  {
+   "first_block": 166250,
+   "last_block": 170624,
+   "blocks": 4375,
+   "first_time": 1328920173,
+   "last_time": 1331449342,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 13990696650
+  },
+  {
+   "first_block": 170625,
+   "last_block": 174999,
+   "blocks": 4375,
+   "first_time": 1331449378,
+   "last_time": 1334010761,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 14865537496
+  },
+  {
+   "first_block": 175000,
+   "last_block": 179374,
+   "blocks": 4375,
+   "first_time": 1334011481,
+   "last_time": 1336541929,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 20622556034
+  },
+  {
+   "first_block": 179375,
+   "last_block": 183749,
+   "blocks": 4375,
+   "first_time": 1336542077,
+   "last_time": 1339260530,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 55410259574
+  },
+  {
+   "first_block": 183750,
+   "last_block": 188124,
+   "blocks": 4375,
+   "first_time": 1339261396,
+   "last_time": 1341756435,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 61188651424
+  },
+  {
+   "first_block": 188125,
+   "last_block": 192499,
+   "blocks": 4375,
+   "first_time": 1341756518,
+   "last_time": 1344214999,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 56433496952
+  },
+  {
+   "first_block": 192500,
+   "last_block": 196874,
+   "blocks": 4375,
+   "first_time": 1344214927,
+   "last_time": 1346597335,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 72000547692
+  },
+  {
+   "first_block": 196875,
+   "last_block": 201249,
+   "blocks": 4375,
+   "first_time": 1346597728,
+   "last_time": 1349019729,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 63858086911
+  },
+  {
+   "first_block": 201250,
+   "last_block": 205624,
+   "blocks": 4375,
+   "first_time": 1349020146,
+   "last_time": 1351550452,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 76888821078
+  },
+  {
+   "first_block": 205625,
+   "last_block": 209999,
+   "blocks": 4375,
+   "first_time": 1351550894,
+   "last_time": 1354114900,
+   "subsidy_sats": 21875000000000,
+   "fee_sats": 78717603463
+  },
+  {
+   "first_block": 210000,
+   "last_block": 214374,
+   "blocks": 4375,
+   "first_time": 1354116278,
+   "last_time": 1356898688,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 98369299731
+  },
+  {
+   "first_block": 214375,
+   "last_block": 218749,
+   "blocks": 4375,
+   "first_time": 1356898728,
+   "last_time": 1359560453,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 128674868581
+  },
+  {
+   "first_block": 218750,
+   "last_block": 223124,
+   "blocks": 4375,
+   "first_time": 1359561477,
+   "last_time": 1361828241,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 129980485360
+  },
+  {
+   "first_block": 223125,
+   "last_block": 227499,
+   "blocks": 4375,
+   "first_time": 1361828541,
+   "last_time": 1364006682,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 142925245488
+  },
+  {
+   "first_block": 227500,
+   "last_block": 231874,
+   "blocks": 4375,
+   "first_time": 1364006864,
+   "last_time": 1366237782,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 144641438461
+  },
+  {
+   "first_block": 231875,
+   "last_block": 236249,
+   "blocks": 4375,
+   "first_time": 1366238075,
+   "last_time": 1368585511,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 135980580971
+  },
+  {
+   "first_block": 236250,
+   "last_block": 240624,
+   "blocks": 4375,
+   "first_time": 1368587842,
+   "last_time": 1370808283,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 126609988230
+  },
+  {
+   "first_block": 240625,
+   "last_block": 244999,
+   "blocks": 4375,
+   "first_time": 1370808451,
+   "last_time": 1373066386,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 97360298015
+  },
+  {
+   "first_block": 245000,
+   "last_block": 249374,
+   "blocks": 4375,
+   "first_time": 1373067761,
+   "last_time": 1375247746,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 73948027285
+  },
+  {
+   "first_block": 249375,
+   "last_block": 253749,
+   "blocks": 4375,
+   "first_time": 1375247760,
+   "last_time": 1377233029,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 86698382954
+  },
+  {
+   "first_block": 253750,
+   "last_block": 258124,
+   "blocks": 4375,
+   "first_time": 1377233402,
+   "last_time": 1379234538,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 93777782177
+  },
+  {
+   "first_block": 258125,
+   "last_block": 262499,
+   "blocks": 4375,
+   "first_time": 1379235496,
+   "last_time": 1381289260,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 116890540288
+  },
+  {
+   "first_block": 262500,
+   "last_block": 266874,
+   "blocks": 4375,
+   "first_time": 1381289302,
+   "last_time": 1383133202,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 80721413474
+  },
+  {
+   "first_block": 266875,
+   "last_block": 271249,
+   "blocks": 4375,
+   "first_time": 1383133707,
+   "last_time": 1385293496,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 106569591478
+  },
+  {
+   "first_block": 271250,
+   "last_block": 275624,
+   "blocks": 4375,
+   "first_time": 1385293720,
+   "last_time": 1387368549,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 47895365786
+  },
+  {
+   "first_block": 275625,
+   "last_block": 279999,
+   "blocks": 4375,
+   "first_time": 1387369973,
+   "last_time": 1389490164,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 33781801674
+  },
+  {
+   "first_block": 280000,
+   "last_block": 284374,
+   "blocks": 4375,
+   "first_time": 1389490523,
+   "last_time": 1391649282,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 34103296156
+  },
+  {
+   "first_block": 284375,
+   "last_block": 288749,
+   "blocks": 4375,
+   "first_time": 1391651595,
+   "last_time": 1393858751,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 36495385790
+  },
+  {
+   "first_block": 288750,
+   "last_block": 293124,
+   "blocks": 4375,
+   "first_time": 1393859787,
+   "last_time": 1396121850,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 36230379498
+  },
+  {
+   "first_block": 293125,
+   "last_block": 297499,
+   "blocks": 4375,
+   "first_time": 1396122924,
+   "last_time": 1398363862,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 34659376363
+  },
+  {
+   "first_block": 297500,
+   "last_block": 301874,
+   "blocks": 4375,
+   "first_time": 1398364032,
+   "last_time": 1400664936,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 32108435516
+  },
+  {
+   "first_block": 301875,
+   "last_block": 306249,
+   "blocks": 4375,
+   "first_time": 1400665999,
+   "last_time": 1402975985,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 30638238027
+  },
+  {
+   "first_block": 306250,
+   "last_block": 310624,
+   "blocks": 4375,
+   "first_time": 1402976133,
+   "last_time": 1405292831,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 28885045366
+  },
+  {
+   "first_block": 310625,
+   "last_block": 314999,
+   "blocks": 4375,
+   "first_time": 1405293371,
+   "last_time": 1407726221,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 30194203666
+  },
+  {
+   "first_block": 315000,
+   "last_block": 319374,
+   "blocks": 4375,
+   "first_time": 1407726365,
+   "last_time": 1410005397,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 32563650684
+  },
+  {
+   "first_block": 319375,
+   "last_block": 323749,
+   "blocks": 4375,
+   "first_time": 1410005758,
+   "last_time": 1412410769,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 37100014408
+  },
+  {
+   "first_block": 323750,
+   "last_block": 328124,
+   "blocks": 4375,
+   "first_time": 1412410655,
+   "last_time": 1414900065,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 35898481078
+  },
+  {
+   "first_block": 328125,
+   "last_block": 332499,
+   "blocks": 4375,
+   "first_time": 1414901052,
+   "last_time": 1417483103,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 39043039063
+  },
+  {
+   "first_block": 332500,
+   "last_block": 336874,
+   "blocks": 4375,
+   "first_time": 1417483980,
+   "last_time": 1420073656,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 39686068766
+  },
+  {
+   "first_block": 336875,
+   "last_block": 341249,
+   "blocks": 4375,
+   "first_time": 1420073961,
+   "last_time": 1422674623,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 43872123508
+  },
+  {
+   "first_block": 341250,
+   "last_block": 345624,
+   "blocks": 4375,
+   "first_time": 1422674997,
+   "last_time": 1425176662,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 39748586868
+  },
+  {
+   "first_block": 345625,
+   "last_block": 349999,
+   "blocks": 4375,
+   "first_time": 1425176907,
+   "last_time": 1427752528,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 43339536408
+  },
+  {
+   "first_block": 350000,
+   "last_block": 354374,
+   "blocks": 4375,
+   "first_time": 1427753834,
+   "last_time": 1430412917,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 57468334206
+  },
+  {
+   "first_block": 354375,
+   "last_block": 358749,
+   "blocks": 4375,
+   "first_time": 1430413333,
+   "last_time": 1433040590,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 46278634813
+  },
+  {
+   "first_block": 358750,
+   "last_block": 363124,
+   "blocks": 4375,
+   "first_time": 1433041074,
+   "last_time": 1435626332,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 57715373692
+  },
+  {
+   "first_block": 363125,
+   "last_block": 367499,
+   "blocks": 4375,
+   "first_time": 1435627122,
+   "last_time": 1438177407,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 89373722060
+  },
+  {
+   "first_block": 367500,
+   "last_block": 371874,
+   "blocks": 4375,
+   "first_time": 1438177538,
+   "last_time": 1440755141,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 78612054613
+  },
+  {
+   "first_block": 371875,
+   "last_block": 376249,
+   "blocks": 4375,
+   "first_time": 1440755277,
+   "last_time": 1443284093,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 80091531370
+  },
+  {
+   "first_block": 376250,
+   "last_block": 380624,
+   "blocks": 4375,
+   "first_time": 1443284162,
+   "last_time": 1445857102,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 76837651598
+  },
+  {
+   "first_block": 380625,
+   "last_block": 384999,
+   "blocks": 4375,
+   "first_time": 1445857898,
+   "last_time": 1448300960,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 80940894621
+  },
+  {
+   "first_block": 385000,
+   "last_block": 389374,
+   "blocks": 4375,
+   "first_time": 1448301801,
+   "last_time": 1450620880,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 88025758856
+  },
+  {
+   "first_block": 389375,
+   "last_block": 393749,
+   "blocks": 4375,
+   "first_time": 1450620959,
+   "last_time": 1453069237,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 91380254965
+  },
+  {
+   "first_block": 393750,
+   "last_block": 398124,
+   "blocks": 4375,
+   "first_time": 1453069593,
+   "last_time": 1455307297,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 113913288570
+  },
+  {
+   "first_block": 398125,
+   "last_block": 402499,
+   "blocks": 4375,
+   "first_time": 1455308520,
+   "last_time": 1457893239,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 138326665114
+  },
+  {
+   "first_block": 402500,
+   "last_block": 406874,
+   "blocks": 4375,
+   "first_time": 1457893548,
+   "last_time": 1460427041,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 126865089679
+  },
+  {
+   "first_block": 406875,
+   "last_block": 411249,
+   "blocks": 4375,
+   "first_time": 1460427687,
+   "last_time": 1462933720,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 152885172658
+  },
+  {
+   "first_block": 411250,
+   "last_block": 415624,
+   "blocks": 4375,
+   "first_time": 1462934169,
+   "last_time": 1465540986,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 160806120901
+  },
+  {
+   "first_block": 415625,
+   "last_block": 419999,
+   "blocks": 4375,
+   "first_time": 1465540984,
+   "last_time": 1468082513,
+   "subsidy_sats": 10937500000000,
+   "fee_sats": 185937607604
+  },
+  {
+   "first_block": 420000,
+   "last_block": 424374,
+   "blocks": 4375,
+   "first_time": 1468082773,
+   "last_time": 1470722533,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 194763891480
+  },
+  {
+   "first_block": 424375,
+   "last_block": 428749,
+   "blocks": 4375,
+   "first_time": 1470723150,
+   "last_time": 1473285731,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 193032755736
+  },
+  {
+   "first_block": 428750,
+   "last_block": 433124,
+   "blocks": 4375,
+   "first_time": 1473286305,
+   "last_time": 1475750555,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 176316911485
+  },
+  {
+   "first_block": 433125,
+   "last_block": 437499,
+   "blocks": 4375,
+   "first_time": 1475750704,
+   "last_time": 1478379661,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 232499132716
+  },
+  {
+   "first_block": 437500,
+   "last_block": 441874,
+   "blocks": 4375,
+   "first_time": 1478380083,
+   "last_time": 1480848168,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 261602899121
+  },
+  {
+   "first_block": 441875,
+   "last_block": 446249,
+   "blocks": 4375,
+   "first_time": 1480848601,
+   "last_time": 1483355478,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 276329905301
+  },
+  {
+   "first_block": 446250,
+   "last_block": 450624,
+   "blocks": 4375,
+   "first_time": 1483355538,
+   "last_time": 1485719729,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 308587161958
+  },
+  {
+   "first_block": 450625,
+   "last_block": 454999,
+   "blocks": 4375,
+   "first_time": 1485720481,
+   "last_time": 1488214422,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 449987216551
+  },
+  {
+   "first_block": 455000,
+   "last_block": 459374,
+   "blocks": 4375,
+   "first_time": 1488214548,
+   "last_time": 1490730117,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 673225088565
+  },
+  {
+   "first_block": 459375,
+   "last_block": 463749,
+   "blocks": 4375,
+   "first_time": 1490731397,
+   "last_time": 1493305394,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 622330504492
+  },
+  {
+   "first_block": 463750,
+   "last_block": 468124,
+   "blocks": 4375,
+   "first_time": 1493306898,
+   "last_time": 1495748523,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 935614686366
+  },
+  {
+   "first_block": 468125,
+   "last_block": 472499,
+   "blocks": 4375,
+   "first_time": 1495749484,
+   "last_time": 1498195915,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 1301118928871
+  },
+  {
+   "first_block": 472500,
+   "last_block": 476874,
+   "blocks": 4375,
+   "first_time": 1498196631,
+   "last_time": 1500652452,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 737461728125
+  },
+  {
+   "first_block": 476875,
+   "last_block": 481249,
+   "blocks": 4375,
+   "first_time": 1500652747,
+   "last_time": 1503146084,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 541877279836
+  },
+  {
+   "first_block": 481250,
+   "last_block": 485624,
+   "blocks": 4375,
+   "first_time": 1503146170,
+   "last_time": 1505597199,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 818715317583
+  },
+  {
+   "first_block": 485625,
+   "last_block": 489999,
+   "blocks": 4375,
+   "first_time": 1505597660,
+   "last_time": 1508090082,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 421479940633
+  },
+  {
+   "first_block": 490000,
+   "last_block": 494374,
+   "blocks": 4375,
+   "first_time": 1508090237,
+   "last_time": 1510690104,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 808450037236
+  },
+  {
+   "first_block": 494375,
+   "last_block": 498749,
+   "blocks": 4375,
+   "first_time": 1510691061,
+   "last_time": 1513002240,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 856307488597
+  },
+  {
+   "first_block": 498750,
+   "last_block": 503124,
+   "blocks": 4375,
+   "first_time": 1513002877,
+   "last_time": 1515390361,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 2038406517543
+  },
+  {
+   "first_block": 503125,
+   "last_block": 507499,
+   "blocks": 4375,
+   "first_time": 1515390471,
+   "last_time": 1517700600,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 1080494166472
+  },
+  {
+   "first_block": 507500,
+   "last_block": 511874,
+   "blocks": 4375,
+   "first_time": 1517700732,
+   "last_time": 1520116528,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 198961461361
+  },
+  {
+   "first_block": 511875,
+   "last_block": 516249,
+   "blocks": 4375,
+   "first_time": 1520116584,
+   "last_time": 1522657015,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 91139470478
+  },
+  {
+   "first_block": 516250,
+   "last_block": 520624,
+   "blocks": 4375,
+   "first_time": 1522657129,
+   "last_time": 1525118394,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 96333037839
+  },
+  {
+   "first_block": 520625,
+   "last_block": 524999,
+   "blocks": 4375,
+   "first_time": 1525118533,
+   "last_time": 1527624910,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 96680904061
+  },
+  {
+   "first_block": 525000,
+   "last_block": 529374,
+   "blocks": 4375,
+   "first_time": 1527625482,
+   "last_time": 1530045723,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 97656196020
+  },
+  {
+   "first_block": 529375,
+   "last_block": 533749,
+   "blocks": 4375,
+   "first_time": 1530045890,
+   "last_time": 1532593442,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 66243523600
+  },
+  {
+   "first_block": 533750,
+   "last_block": 538124,
+   "blocks": 4375,
+   "first_time": 1532594841,
+   "last_time": 1535040334,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 59036556786
+  },
+  {
+   "first_block": 538125,
+   "last_block": 542499,
+   "blocks": 4375,
+   "first_time": 1535040809,
+   "last_time": 1537594976,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 67147155191
+  },
+  {
+   "first_block": 542500,
+   "last_block": 546874,
+   "blocks": 4375,
+   "first_time": 1537595061,
+   "last_time": 1540222335,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 55764864675
+  },
+  {
+   "first_block": 546875,
+   "last_block": 551249,
+   "blocks": 4375,
+   "first_time": 1540222606,
+   "last_time": 1543018550,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 76901076085
+  },
+  {
+   "first_block": 551250,
+   "last_block": 555624,
+   "blocks": 4375,
+   "first_time": 1543018824,
+   "last_time": 1545855480,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 88016512797
+  },
+  {
+   "first_block": 555625,
+   "last_block": 559999,
+   "blocks": 4375,
+   "first_time": 1545856012,
+   "last_time": 1548387975,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 56178468395
+  },
+  {
+   "first_block": 560000,
+   "last_block": 564374,
+   "blocks": 4375,
+   "first_time": 1548389645,
+   "last_time": 1550964084,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 73647954779
+  },
+  {
+   "first_block": 564375,
+   "last_block": 568749,
+   "blocks": 4375,
+   "first_time": 1550964700,
+   "last_time": 1553528206,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 84945478370
+  },
+  {
+   "first_block": 568750,
+   "last_block": 573124,
+   "blocks": 4375,
+   "first_time": 1553528885,
+   "last_time": 1556168511,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 256735344770
+  },
+  {
+   "first_block": 573125,
+   "last_block": 577499,
+   "blocks": 4375,
+   "first_time": 1556169115,
+   "last_time": 1558668808,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 340544763209
+  },
+  {
+   "first_block": 577500,
+   "last_block": 581874,
+   "blocks": 4375,
+   "first_time": 1558669061,
+   "last_time": 1561214239,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 392661022686
+  },
+  {
+   "first_block": 581875,
+   "last_block": 586249,
+   "blocks": 4375,
+   "first_time": 1561215159,
+   "last_time": 1563645036,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 256123210143
+  },
+  {
+   "first_block": 586250,
+   "last_block": 590624,
+   "blocks": 4375,
+   "first_time": 1563645293,
+   "last_time": 1566112686,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 135523579810
+  },
+  {
+   "first_block": 590625,
+   "last_block": 594999,
+   "blocks": 4375,
+   "first_time": 1566112744,
+   "last_time": 1568568267,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 94746816175
+  },
+  {
+   "first_block": 595000,
+   "last_block": 599374,
+   "blocks": 4375,
+   "first_time": 1568568838,
+   "last_time": 1571086985,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 86804344172
+  },
+  {
+   "first_block": 599375,
+   "last_block": 603749,
+   "blocks": 4375,
+   "first_time": 1571087554,
+   "last_time": 1573741595,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 97534667325
+  },
+  {
+   "first_block": 603750,
+   "last_block": 608124,
+   "blocks": 4375,
+   "first_time": 1573741914,
+   "last_time": 1576345231,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 79253742382
+  },
+  {
+   "first_block": 608125,
+   "last_block": 612499,
+   "blocks": 4375,
+   "first_time": 1576346358,
+   "last_time": 1578825886,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 55030858847
+  },
+  {
+   "first_block": 612500,
+   "last_block": 616874,
+   "blocks": 4375,
+   "first_time": 1578826948,
+   "last_time": 1581394575,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 63014628428
+  },
+  {
+   "first_block": 616875,
+   "last_block": 621249,
+   "blocks": 4375,
+   "first_time": 1581394597,
+   "last_time": 1583956746,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 75456817938
+  },
+  {
+   "first_block": 621250,
+   "last_block": 625624,
+   "blocks": 4375,
+   "first_time": 1583958734,
+   "last_time": 1586704685,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 124382957900
+  },
+  {
+   "first_block": 625625,
+   "last_block": 629999,
+   "blocks": 4375,
+   "first_time": 1586704839,
+   "last_time": 1589225003,
+   "subsidy_sats": 5468750000000,
+   "fee_sats": 142030635959
+  },
+  {
+   "first_block": 630000,
+   "last_block": 634374,
+   "blocks": 4375,
+   "first_time": 1589225023,
+   "last_time": 1591963775,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 300638370064
+  },
+  {
+   "first_block": 634375,
+   "last_block": 638749,
+   "blocks": 4375,
+   "first_time": 1591963967,
+   "last_time": 1594458135,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 112368043539
+  },
+  {
+   "first_block": 638750,
+   "last_block": 643124,
+   "blocks": 4375,
+   "first_time": 1594458145,
+   "last_time": 1597098152,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 328780770045
+  },
+  {
+   "first_block": 643125,
+   "last_block": 647499,
+   "blocks": 4375,
+   "first_time": 1597099891,
+   "last_time": 1599671717,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 313518097474
+  },
+  {
+   "first_block": 647500,
+   "last_block": 651874,
+   "blocks": 4375,
+   "first_time": 1599671892,
+   "last_time": 1602196225,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 226930530204
+  },
+  {
+   "first_block": 651875,
+   "last_block": 656249,
+   "blocks": 4375,
+   "first_time": 1602196707,
+   "last_time": 1604978171,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 448074169884
+  },
+  {
+   "first_block": 656250,
+   "last_block": 660624,
+   "blocks": 4375,
+   "first_time": 1604978582,
+   "last_time": 1607518321,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 249659058022
+  },
+  {
+   "first_block": 660625,
+   "last_block": 664999,
+   "blocks": 4375,
+   "first_time": 1607519198,
+   "last_time": 1610040822,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 287832934409
+  },
+  {
+   "first_block": 665000,
+   "last_block": 669374,
+   "blocks": 4375,
+   "first_time": 1610042489,
+   "last_time": 1612612526,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 343819495353
+  },
+  {
+   "first_block": 669375,
+   "last_block": 673749,
+   "blocks": 4375,
+   "first_time": 1612612687,
+   "last_time": 1615229286,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 406062579372
+  },
+  {
+   "first_block": 673750,
+   "last_block": 678124,
+   "blocks": 4375,
+   "first_time": 1615229435,
+   "last_time": 1617779235,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 277898544264
+  },
+  {
+   "first_block": 678125,
+   "last_block": 682499,
+   "blocks": 4375,
+   "first_time": 1617779497,
+   "last_time": 1620443467,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 454427007570
+  },
+  {
+   "first_block": 682500,
+   "last_block": 686874,
+   "blocks": 4375,
+   "first_time": 1620444011,
+   "last_time": 1623199304,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 221811377669
+  },
+  {
+   "first_block": 686875,
+   "last_block": 691249,
+   "blocks": 4375,
+   "first_time": 1623199296,
+   "last_time": 1626422801,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 144054131004
+  },
+  {
+   "first_block": 691250,
+   "last_block": 695624,
+   "blocks": 4375,
+   "first_time": 1626424182,
+   "last_time": 1628897417,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 41274987732
+  },
+  {
+   "first_block": 695625,
+   "last_block": 699999,
+   "blocks": 4375,
+   "first_time": 1628897736,
+   "last_time": 1631332753,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 39103964991
+  },
+  {
+   "first_block": 700000,
+   "last_block": 704374,
+   "blocks": 4375,
+   "first_time": 1631333672,
+   "last_time": 1633867313,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 41007923858
+  },
+  {
+   "first_block": 704375,
+   "last_block": 708749,
+   "blocks": 4375,
+   "first_time": 1633868119,
+   "last_time": 1636353063,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 42744370870
+  },
+  {
+   "first_block": 708750,
+   "last_block": 713124,
+   "blocks": 4375,
+   "first_time": 1636353064,
+   "last_time": 1638925190,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 41552120473
+  },
+  {
+   "first_block": 713125,
+   "last_block": 717499,
+   "blocks": 4375,
+   "first_time": 1638925538,
+   "last_time": 1641506462,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 35314413250
+  },
+  {
+   "first_block": 717500,
+   "last_block": 721874,
+   "blocks": 4375,
+   "first_time": 1641506700,
+   "last_time": 1644045352,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 32037472315
+  },
+  {
+   "first_block": 721875,
+   "last_block": 726249,
+   "blocks": 4375,
+   "first_time": 1644046409,
+   "last_time": 1646647215,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 36684926876
+  },
+  {
+   "first_block": 726250,
+   "last_block": 730624,
+   "blocks": 4375,
+   "first_time": 1646647386,
+   "last_time": 1649209998,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 31963625789
+  },
+  {
+   "first_block": 730625,
+   "last_block": 734999,
+   "blocks": 4375,
+   "first_time": 1649210151,
+   "last_time": 1651745578,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 29414132698
+  },
+  {
+   "first_block": 735000,
+   "last_block": 739374,
+   "blocks": 4375,
+   "first_time": 1651746213,
+   "last_time": 1654414855,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 53990277518
+  },
+  {
+   "first_block": 739375,
+   "last_block": 743749,
+   "blocks": 4375,
+   "first_time": 1654414899,
+   "last_time": 1657046038,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 47882924302
+  },
+  {
+   "first_block": 743750,
+   "last_block": 748124,
+   "blocks": 4375,
+   "first_time": 1657047817,
+   "last_time": 1659728773,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 56955528242
+  },
+  {
+   "first_block": 748125,
+   "last_block": 752499,
+   "blocks": 4375,
+   "first_time": 1659728923,
+   "last_time": 1662251899,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 38023989921
+  },
+  {
+   "first_block": 752500,
+   "last_block": 756874,
+   "blocks": 4375,
+   "first_time": 1662252100,
+   "last_time": 1664805101,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 41648328321
+  },
+  {
+   "first_block": 756875,
+   "last_block": 761249,
+   "blocks": 4375,
+   "first_time": 1664806244,
+   "last_time": 1667299459,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 35724531016
+  },
+  {
+   "first_block": 761250,
+   "last_block": 765624,
+   "blocks": 4375,
+   "first_time": 1667299888,
+   "last_time": 1670003751,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 75549713305
+  },
+  {
+   "first_block": 765625,
+   "last_block": 769999,
+   "blocks": 4375,
+   "first_time": 1670004544,
+   "last_time": 1672651440,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 51211109456
+  },
+  {
+   "first_block": 770000,
+   "last_block": 774374,
+   "blocks": 4375,
+   "first_time": 1672651665,
+   "last_time": 1675110664,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 37105447879
+  },
+  {
+   "first_block": 774375,
+   "last_block": 778749,
+   "blocks": 4375,
+   "first_time": 1675110771,
+   "last_time": 1677644603,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 62678358963
+  },
+  {
+   "first_block": 778750,
+   "last_block": 783124,
+   "blocks": 4375,
+   "first_time": 1677645277,
+   "last_time": 1680148153,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 87374062777
+  },
+  {
+   "first_block": 783125,
+   "last_block": 787499,
+   "blocks": 4375,
+   "first_time": 1680148625,
+   "last_time": 1682779905,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 79913983638
+  },
+  {
+   "first_block": 787500,
+   "last_block": 791874,
+   "blocks": 4375,
+   "first_time": 1682780778,
+   "last_time": 1685326915,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 439230705711
+  },
+  {
+   "first_block": 791875,
+   "last_block": 796249,
+   "blocks": 4375,
+   "first_time": 1685327518,
+   "last_time": 1687934846,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 151610838604
+  },
+  {
+   "first_block": 796250,
+   "last_block": 800624,
+   "blocks": 4375,
+   "first_time": 1687934959,
+   "last_time": 1690544584,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 67221604548
+  },
+  {
+   "first_block": 800625,
+   "last_block": 804999,
+   "blocks": 4375,
+   "first_time": 1690544763,
+   "last_time": 1693106667,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 57882416964
+  },
+  {
+   "first_block": 805000,
+   "last_block": 809374,
+   "blocks": 4375,
+   "first_time": 1693107102,
+   "last_time": 1695698278,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 96274896025
+  },
+  {
+   "first_block": 809375,
+   "last_block": 813749,
+   "blocks": 4375,
+   "first_time": 1695698422,
+   "last_time": 1698222410,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 69050242654
+  },
+  {
+   "first_block": 813750,
+   "last_block": 818124,
+   "blocks": 4375,
+   "first_time": 1698222674,
+   "last_time": 1700753523,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 341269652065
+  },
+  {
+   "first_block": 818125,
+   "last_block": 822499,
+   "blocks": 4375,
+   "first_time": 1700754420,
+   "last_time": 1703300963,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 650464933720
+  },
+  {
+   "first_block": 822500,
+   "last_block": 826874,
+   "blocks": 4375,
+   "first_time": 1703301648,
+   "last_time": 1705949815,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 457100065626
+  },
+  {
+   "first_block": 826875,
+   "last_block": 831249,
+   "blocks": 4375,
+   "first_time": 1705950050,
+   "last_time": 1708426800,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 165652933535
+  },
+  {
+   "first_block": 831250,
+   "last_block": 835624,
+   "blocks": 4375,
+   "first_time": 1708427598,
+   "last_time": 1710994388,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 132959620145
+  },
+  {
+   "first_block": 835625,
+   "last_block": 839999,
+   "blocks": 4375,
+   "first_time": 1710994612,
+   "last_time": 1713571533,
+   "subsidy_sats": 2734375000000,
+   "fee_sats": 167390840044
+  },
+  {
+   "first_block": 840000,
+   "last_block": 844374,
+   "blocks": 4375,
+   "first_time": 1713571767,
+   "last_time": 1716253763,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 363396550418
+  },
+  {
+   "first_block": 844375,
+   "last_block": 848749,
+   "blocks": 4375,
+   "first_time": 1716254440,
+   "last_time": 1718885236,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 161192855142
+  },
+  {
+   "first_block": 848750,
+   "last_block": 853124,
+   "blocks": 4375,
+   "first_time": 1718885692,
+   "last_time": 1721520591,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 49374498909
+  },
+  {
+   "first_block": 853125,
+   "last_block": 857499,
+   "blocks": 4375,
+   "first_time": 1721521119,
+   "last_time": 1724088995,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 26730858827
+  },
+  {
+   "first_block": 857500,
+   "last_block": 861874,
+   "blocks": 4375,
+   "first_time": 1724089128,
+   "last_time": 1726683371,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 32390705249
+  },
+  {
+   "first_block": 861875,
+   "last_block": 866249,
+   "blocks": 4375,
+   "first_time": 1726683555,
+   "last_time": 1729287846,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 52007156784
+  },
+  {
+   "first_block": 866250,
+   "last_block": 870624,
+   "blocks": 4375,
+   "first_time": 1729287913,
+   "last_time": 1731795194,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 51813739024
+  },
+  {
+   "first_block": 870625,
+   "last_block": 874999,
+   "blocks": 4375,
+   "first_time": 1731796572,
+   "last_time": 1734351100,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 45568265955
+  },
+  {
+   "first_block": 875000,
+   "last_block": 879374,
+   "blocks": 4375,
+   "first_time": 1734351798,
+   "last_time": 1736954369,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 24942617620
+  },
+  {
+   "first_block": 879375,
+   "last_block": 883749,
+   "blocks": 4375,
+   "first_time": 1736958490,
+   "last_time": 1739547809,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 17949292725
+  },
+  {
+   "first_block": 883750,
+   "last_block": 888124,
+   "blocks": 4375,
+   "first_time": 1739547963,
+   "last_time": 1742174177,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 18994962171
+  },
+  {
+   "first_block": 888125,
+   "last_block": 892499,
+   "blocks": 4375,
+   "first_time": 1742174186,
+   "last_time": 1744697556,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 17201875266
+  },
+  {
+   "first_block": 892500,
+   "last_block": 896874,
+   "blocks": 4375,
+   "first_time": 1744697772,
+   "last_time": 1747342821,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 18975763261
+  },
+  {
+   "first_block": 896875,
+   "last_block": 901249,
+   "blocks": 4375,
+   "first_time": 1747345192,
+   "last_time": 1749927918,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 16812729053
+  },
+  {
+   "first_block": 901250,
+   "last_block": 905624,
+   "blocks": 4375,
+   "first_time": 1749928192,
+   "last_time": 1752557268,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 13881170996
+  },
+  {
+   "first_block": 905625,
+   "last_block": 909999,
+   "blocks": 4375,
+   "first_time": 1752557371,
+   "last_time": 1755162991,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 13822849904
+  },
+  {
+   "first_block": 910000,
+   "last_block": 914374,
+   "blocks": 4375,
+   "first_time": 1755163555,
+   "last_time": 1757686457,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 11380988308
+  },
+  {
+   "first_block": 914375,
+   "last_block": 918749,
+   "blocks": 4375,
+   "first_time": 1757688544,
+   "last_time": 1760287134,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 10843961209
+  },
+  {
+   "first_block": 918750,
+   "last_block": 923124,
+   "blocks": 4375,
+   "first_time": 1760288126,
+   "last_time": 1762849373,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 8647308630
+  },
+  {
+   "first_block": 923125,
+   "last_block": 927499,
+   "blocks": 4375,
+   "first_time": 1762850120,
+   "last_time": 1765497839,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 9212626233
+  },
+  {
+   "first_block": 927500,
+   "last_block": 931874,
+   "blocks": 4375,
+   "first_time": 1765498452,
+   "last_time": 1768156740,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 7748446702
+  },
+  {
+   "first_block": 931875,
+   "last_block": 936249,
+   "blocks": 4375,
+   "first_time": 1768157454,
+   "last_time": 1770917282,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 9236361347
+  },
+  {
+   "first_block": 936250,
+   "last_block": 940624,
+   "blocks": 4375,
+   "first_time": 1770917624,
+   "last_time": 1773486874,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 7625976396
+  },
+  {
+   "first_block": 940625,
+   "last_block": 944999,
+   "blocks": 4375,
+   "first_time": 1773488345,
+   "last_time": 1776151367,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 7296023204
+  },
+  {
+   "first_block": 945000,
+   "last_block": 949374,
+   "blocks": 4375,
+   "first_time": 1776152105,
+   "last_time": 1778769001,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 8439111219
+  },
+  {
+   "first_block": 949375,
+   "last_block": 953749,
+   "blocks": 4375,
+   "first_time": 1778769545,
+   "last_time": 1781503616,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 9663501015
+  },
+  {
+   "first_block": 953750,
+   "last_block": 958124,
+   "blocks": 4375,
+   "first_time": 1781503943,
+   "last_time": 1784103226,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 9292538189
+  },
+  {
+   "first_block": 958125,
+   "last_block": 962499,
+   "blocks": 4375,
+   "first_time": 1784103349,
+   "last_time": 1786752848,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 9899591354
+  },
+  {
+   "first_block": 962500,
+   "last_block": 966874,
+   "blocks": 4375,
+   "first_time": 1786754936,
+   "last_time": 1789333913,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 8736033485
+  },
+  {
+   "first_block": 966875,
+   "last_block": 971249,
+   "blocks": 4375,
+   "first_time": 1789333983,
+   "last_time": 1791897676,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 8762554819
+  },
+  {
+   "first_block": 971250,
+   "last_block": 975624,
+   "blocks": 4375,
+   "first_time": 1791898467,
+   "last_time": 1794538654,
+   "subsidy_sats": 1367187500000,
+   "fee_sats": 8147664974
+  }
+ ]
+}
