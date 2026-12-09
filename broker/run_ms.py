@@ -31,8 +31,8 @@ class MonthlyFeeDeltas(TypedDict):
     sum: int
 
 
-def fetch_pool_names(url: str = POOL_URL) -> dict[int, str]:
-    response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+def fetch_pool_names() -> dict[int, str]:
+    response = requests.get(POOL_URL, headers=HEADERS, timeout=TIMEOUT)
     response.raise_for_status()
     payload = cast(PoolNamesResponse, response.json())
     if isinstance(payload, dict):
@@ -85,8 +85,8 @@ def aggregate_pool_fees(
     return by_month
 
 
-def run(data_dir: Path = DATA_DIR, pool_url: str = POOL_URL,
+def run(data_dir: Path = DATA_DIR,
         month_output_path: Path = MONTH_OUTPUT_PATH) -> None:
-    by_month = aggregate_pool_fees(data_dir, fetch_pool_names(pool_url))
+    by_month = aggregate_pool_fees(data_dir, fetch_pool_names())
     month_output_path.write_text(json.dumps(by_month, indent=2) + "\n")
     print(f"wrote {month_output_path}")

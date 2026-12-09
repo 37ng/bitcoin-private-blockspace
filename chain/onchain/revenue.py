@@ -106,10 +106,10 @@ def fetch(raw_dir=RAW_DIR, dry=False, yes=False):
 
 # --- step 2: raw blocks + pools-v2.json -> revenue per pool --------------
 
-def fetch_pools(url=POOLS_URL):
-    pools = refresh_pools.convert(refresh_pools.fetch(url))
+def fetch_pools():
+    pools = refresh_pools.convert(refresh_pools.fetch())
     if not pools:
-        raise RuntimeError(f"{url} held no usable pools")
+        raise RuntimeError(f"{POOLS_URL} held no usable pools")
     return pools
 
 
@@ -219,10 +219,10 @@ def read_raw(raw_dir):
     return months
 
 
-def payload(months, pools_url):
+def payload(months):
     out = {
         "source": f"{config.SOURCE}.transactions",
-        "pools_source": pools_url,
+        "pools_source": POOLS_URL,
         "unit": "satoshis",
         "note": ("Miner revenue per calendar month (UTC). A block is credited "
                  "to a pool by its coinbase tag (longest pools-v2.json tag in "
@@ -253,15 +253,15 @@ def report(months):
               f"{m['fee_sats'] / SATS:>12.4f}")
 
 
-def export(out_path, raw_dir=RAW_DIR, pools_url=POOLS_URL):
+def export(out_path, raw_dir=RAW_DIR):
     raw = read_raw(raw_dir)
     if not raw:
         print(f"no raw month files in {raw_dir}; run fetch-onchain-blocks")
         return 1
-    pools = fetch_pools(pools_url)
-    print(f"{len(pools)} pools from {pools_url}")
+    pools = fetch_pools()
+    print(f"{len(pools)} pools from {POOLS_URL}")
     index = build_index(pools)
     months = [build_month(m, raw[m], index) for m in sorted(raw)]
     report(months)
-    write_json(payload(months, pools_url), out_path)
+    write_json(payload(months), out_path)
     return 0

@@ -85,12 +85,11 @@ def run_ms(module, argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path,
                         default=module.DATA_DIR)
-    parser.add_argument("--pool-url", default=module.POOL_URL)
     parser.add_argument("--month-out", type=Path,
                         default=module.MONTH_OUTPUT_PATH)
     args = parser.parse_args(argv)
 
-    module.run(args.data_dir, args.pool_url, args.month_out)
+    module.run(args.data_dir, args.month_out)
 
 
 def run_pipeline(module, argv):
@@ -186,12 +185,9 @@ def export_onchain_revenue(module, argv):
                         help="the YYYY-MM.json files fetch-onchain-blocks wrote")
     parser.add_argument("--out",
                         default=os.path.join(config.DATA_DIR, module.FILENAME))
-    parser.add_argument("--pools-url", default=module.POOLS_URL,
-                        help="pool list to name coinbase addresses with")
     args = parser.parse_args(argv)
 
-    return module.export(args.out, raw_dir=args.raw_dir,
-                         pools_url=args.pools_url)
+    return module.export(args.out, raw_dir=args.raw_dir)
 
 
 def sanity_check(module, argv):

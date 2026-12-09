@@ -47,7 +47,7 @@ def test_aggregate_pool_fees_starts_at_first_month(tmp_path):
         "2024-01"]
 
 
-def test_fetch_pool_names_uses_requested_url(monkeypatch):
+def test_fetch_pool_names_uses_pool_url(monkeypatch):
     class Response:
         def raise_for_status(self):
             pass
@@ -67,19 +67,19 @@ def test_fetch_pool_names_uses_requested_url(monkeypatch):
 
 def test_main_parses_run_ms_arguments():
     calls = []
-    module = SimpleNamespace(DATA_DIR=Path("default"), POOL_URL="default-url",
+    module = SimpleNamespace(DATA_DIR=Path("default"),
                              MONTH_OUTPUT_PATH=Path("months.json"),
                              run=lambda *args: calls.append(args))
 
-    main.run_ms(module, ["--data-dir", "custom", "--pool-url", "new-url",
+    main.run_ms(module, ["--data-dir", "custom",
                          "--month-out", "by-month.json"])
 
-    assert calls == [(Path("custom"), "new-url", Path("by-month.json"))]
+    assert calls == [(Path("custom"), Path("by-month.json"))]
 
 
 def test_run_writes_monthly_json(tmp_path, monkeypatch):
     monkeypatch.setattr(run_ms, "fetch_pool_names",
-                        lambda _url: {44: "AntPool", 111: "Foundry USA"})
+                        lambda: {44: "AntPool", 111: "Foundry USA"})
     monkeypatch.setattr(run_ms, "aggregate_pool_fees",
                         lambda _dir, _names: {
                             "2024-01": {"pools": {"Foundry USA": 20,
@@ -88,7 +88,7 @@ def test_run_writes_monthly_json(tmp_path, monkeypatch):
                         })
     month_output_path = tmp_path / "mempool-space-by-month.json"
 
-    run_ms.run(tmp_path, "pool-url", month_output_path)
+    run_ms.run(tmp_path, month_output_path)
 
     assert json.loads(month_output_path.read_text())["2024-01"]["sum"] == 25
     assert month_output_path.read_text().endswith("\n")
