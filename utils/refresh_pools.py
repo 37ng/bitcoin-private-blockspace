@@ -8,8 +8,8 @@ import pools
 SOURCE = "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json"
 
 
-def fetch(url):
-    response = requests.get(url, timeout=30,
+def fetch():
+    response = requests.get(SOURCE, timeout=30,
                             headers={"User-Agent": "private-blockspace-audit/1.0"})
     response.raise_for_status()
     return response.json()
@@ -46,11 +46,10 @@ def convert(payload):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--url", default=SOURCE)
     parser.add_argument("--print", dest="print_only", action="store_true")
     args = parser.parse_args()
 
-    fresh = convert(fetch(args.url))
+    fresh = convert(fetch())
     if not fresh:
         raise SystemExit("the downloaded list held no usable pools; "
                          "leaving pools.json as it is")

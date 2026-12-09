@@ -119,7 +119,7 @@ def test_export_reads_raw_files(tmp_path, monkeypatch):
     raw.mkdir()
     (raw / "2024-05.json").write_text(json.dumps(
         {"month": "2024-05", "blocks": [block(100, ["bc1alpha"])]}))
-    monkeypatch.setattr(revenue, "fetch_pools", lambda url: POOLS)
+    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
     out = tmp_path / "revenue.json"
 
     assert revenue.export(str(out), raw_dir=str(raw)) == 0
@@ -131,5 +131,5 @@ def test_export_reads_raw_files(tmp_path, monkeypatch):
 def test_fetch_pools_reads_upstream_shape(monkeypatch):
     upstream = [{"id": 1, "name": "Alpha", "addresses": ["bc1alpha"],
                  "tags": []}]
-    monkeypatch.setattr(revenue.refresh_pools, "fetch", lambda url: upstream)
+    monkeypatch.setattr(revenue.refresh_pools, "fetch", lambda: upstream)
     assert revenue.fetch_pools()["Alpha"]["addresses"] == ["bc1alpha"]
