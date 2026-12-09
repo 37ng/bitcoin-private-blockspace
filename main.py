@@ -28,8 +28,10 @@ GROUPS = [
          "write the monthly result files"),
         ("export-onchain-fee", "chain/export_onchain_monthly_fee.py",
          "publish the monthly on-chain fee file"),
+        ("fetch-onchain-blocks", "chain/onchain/revenue.py",
+         "raw blocks with coinbase addresses, from BigQuery"),
         ("export-onchain-revenue", "chain/onchain/revenue.py",
-         "monthly subsidy and fees per payout address"),
+         "monthly subsidy and fees per pool, from the raw blocks"),
         ("sanity-check", "chain/sanity_check.py",
          "pool attribution quality and monthly shares"),
         ("validate-mempool", "chain/validate_against_mempool.py",
@@ -145,7 +147,7 @@ def export_onchain_fee(module, argv):
     return module.export(args.out)
 
 
-def export_onchain_revenue(module, argv):
+def fetch_onchain_blocks(module, argv):
     parser = argparse.ArgumentParser(
         description="with no flag, cover START_DATE to END_DATE from config")
     parser.add_argument("--month", type=month, metavar="YYYY-MM",
@@ -154,14 +156,12 @@ def export_onchain_revenue(module, argv):
                         metavar="YYYY-MM", help="this month and later")
     parser.add_argument("--to", dest="to_month", type=month, metavar="YYYY-MM",
                         help="up to and including this month")
-    parser.add_argument("--out",
-                        default=os.path.join(config.DATA_DIR, module.FILENAME))
+    parser.add_argument("--raw-dir", default=module.RAW_DIR,
+                        help="where the YYYY-MM.json block files go")
     parser.add_argument("--dry-run", action="store_true",
                         help="report the bytes the query scans and stop")
     parser.add_argument("--yes", action="store_true",
                         help="do not ask before spending")
-    parser.add_argument("--pools-url", default=module.POOLS_URL,
-                        help="pool list to name payout addresses with")
     args = parser.parse_args(argv)
 
     if args.month and (args.from_month or args.to_month):
@@ -176,7 +176,21 @@ def export_onchain_revenue(module, argv):
             end = f"{year + mon // 12}-{mon % 12 + 1:02d}-01"
         config.set_window(start, end)
 
-    return module.export(args.out, dry=args.dry_run, yes=args.yes,
+    return module.fetch(args.raw_dir, dry=args.dry_run, yes=args.yes)
+
+
+def export_onchain_revenue(module, argv):
+    parser = argparse.ArgumentParser(
+        description="name pools from the raw block files and write the result")
+    parser.add_argument("--raw-dir", default=module.RAW_DIR,
+                        help="the YYYY-MM.json files fetch-onchain-blocks wrote")
+    parser.add_argument("--out",
+                        default=os.path.join(config.DATA_DIR, module.FILENAME))
+    parser.add_argument("--pools-url", default=module.POOLS_URL,
+                        help="pool list to name coinbase addresses with")
+    args = parser.parse_args(argv)
+
+    return module.export(args.out, raw_dir=args.raw_dir,
                          pools_url=args.pools_url)
 
 
@@ -211,6 +225,7 @@ HANDLERS = {
     "effective-fee": effective_fee,
     "export-results": export_results,
     "export-onchain-fee": export_onchain_fee,
+    "fetch-onchain-blocks": fetch_onchain_blocks,
     "export-onchain-revenue": export_onchain_revenue,
     "sanity-check": sanity_check,
     "validate-mempool": validate_mempool,
