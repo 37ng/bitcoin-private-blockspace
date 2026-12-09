@@ -2,14 +2,17 @@
 
 1. `fetch` runs `revenue.sql` against the public dataset and writes one raw
    file per month, `<raw dir>/YYYY-MM.json`: every block with its subsidy,
-   fees and raw coinbase payout addresses. No pool names yet.
+   fees, raw coinbase payout addresses and coinbase scriptSig (hex). No pool
+   names yet.
 2. `export` reads those files and mempool/mining-pools pools-v2.json (online),
    names each block's pool from its coinbase addresses, and writes
    `data/onchain_revenue.json`.
 
-A block is named only when its coinbase addresses point at exactly one pool.
-A block matching no pool, or more than one, is dropped from the per-pool
-figures and counted under `dropped`.
+A block's pool comes from its coinbase tag first: the longest pools-v2 tag
+found in the coinbase text, if that length points at one pool. Failing that,
+from its coinbase addresses, if they point at exactly one pool. A block
+named by neither is dropped from the per-pool figures and counted under
+`dropped`.
 """
 import glob
 import json
@@ -51,6 +54,7 @@ def block_record(row):
         "subsidy_sats": int(row["subsidy_sats"]),
         "fee_sats": int(row["fee_sats"] or 0),
         "coinbase_addresses": sorted(row["coinbase_addresses"] or []),
+        "coinbase_hex": row["coinbase_hex"] or "",
     }
 
 
@@ -109,6 +113,33 @@ def fetch_pools(url=POOLS_URL):
     return pools
 
 
+def tag_index(pools):
+    """lowercased tag -> set of pool names that use it."""
+    index = {}
+    for name, entry in pools.items():
+        for tag in entry["tags"]:
+            index.setdefault(tag.lower(), set()).add(name)
+    return index
+
+
+def coinbase_text(hex_str):
+    try:
+        raw = bytes.fromhex(hex_str or "")
+    except ValueError:
+        return ""
+    return raw.decode("latin-1").lower()
+
+
+def pool_by_tag(block, tags):
+    text = coinbase_text(block.get("coinbase_hex"))
+    found = [(len(tag), names) for tag, names in tags.items() if tag in text]
+    if not found:
+        return None
+    longest = max(n for n, _ in found)
+    names = set().union(*(names for n, names in found if n == longest))
+    return next(iter(names)) if len(names) == 1 else None
+
+
 def address_index(pools):
     """address -> set of pool names that list it."""
     index = {}
@@ -118,12 +149,27 @@ def address_index(pools):
     return index
 
 
-def pool_of(block, index):
+def pool_by_address(block, index):
     """The one pool the coinbase addresses point at, else None."""
     names = set()
     for addr in block["coinbase_addresses"]:
         names |= index.get(addr, set())
     return next(iter(names)) if len(names) == 1 else None
+
+
+def pool_of(block, index):
+    """(pool, "tag" | "address") or (None, None)."""
+    name = pool_by_tag(block, index["tags"])
+    if name:
+        return name, "tag"
+    name = pool_by_address(block, index["addresses"])
+    if name:
+        return name, "address"
+    return None, None
+
+
+def build_index(pools):
+    return {"tags": tag_index(pools), "addresses": address_index(pools)}
 
 
 def build_month(month, blocks, index):
@@ -135,15 +181,17 @@ def build_month(month, blocks, index):
         "blocks": len(blocks),
         "subsidy_sats": sum(b["subsidy_sats"] for b in blocks),
         "fee_sats": sum(b["fee_sats"] for b in blocks),
+        "matched_by": {"tag": 0, "address": 0},
         "dropped": {"blocks": 0, "subsidy_sats": 0, "fee_sats": 0},
         "pools": [],
     }
     by_pool = {}
     for b in blocks:
-        name = pool_of(b, index)
+        name, how = pool_of(b, index)
         if name is None:
             bucket = out["dropped"]
         else:
+            out["matched_by"][how] += 1
             bucket = by_pool.setdefault(name, {
                 "pool": name, "blocks": 0,
                 "first_block": b["height"], "last_block": b["height"],
@@ -151,7 +199,7 @@ def build_month(month, blocks, index):
             bucket["first_block"] = min(bucket["first_block"], b["height"])
             bucket["last_block"] = max(bucket["last_block"], b["height"])
             bucket["addresses"] |= {a for a in b["coinbase_addresses"]
-                                    if name in index.get(a, ())}
+                                    if name in index["addresses"].get(a, ())}
         bucket["blocks"] += 1
         bucket["subsidy_sats"] += b["subsidy_sats"]
         bucket["fee_sats"] += b["fee_sats"]
@@ -177,9 +225,12 @@ def payload(months, pools_url):
         "pools_source": pools_url,
         "unit": "satoshis",
         "note": ("Miner revenue per calendar month (UTC). A block is credited "
-                 "to a pool only when its coinbase output addresses match "
-                 "exactly one pool in pools-v2.json; other blocks are counted "
-                 "under `dropped` and left out of `pools`. Month totals "
+                 "to a pool by its coinbase tag (longest pools-v2.json tag in "
+                 "the coinbase scriptSig), else by its coinbase output "
+                 "addresses when they match exactly one pool; `matched_by` "
+                 "counts each route. Other blocks are counted under `dropped` "
+                 "and left out of `pools`; `addresses` lists only the payout "
+                 "addresses pools-v2.json gives that pool. Month totals "
                  "include every block. subsidy_sats follows the halving "
                  "schedule; fee_sats is the fees paid by the block's "
                  "non-coinbase transactions. Block numbers are heights."),
@@ -209,7 +260,7 @@ def export(out_path, raw_dir=RAW_DIR, pools_url=POOLS_URL):
         return 1
     pools = fetch_pools(pools_url)
     print(f"{len(pools)} pools from {pools_url}")
-    index = address_index(pools)
+    index = build_index(pools)
     months = [build_month(m, raw[m], index) for m in sorted(raw)]
     report(months)
     write_json(payload(months, pools_url), out_path)

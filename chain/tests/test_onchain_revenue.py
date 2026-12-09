@@ -12,14 +12,18 @@ import revenue
 POOLS = {
     "Alpha": {"tags": [], "addresses": ["bc1alpha", "bc1shared"]},
     "Beta": {"tags": ["/beta/"], "addresses": ["bc1beta", "bc1shared"]},
+    "Beta Pro": {"tags": ["/beta/pro/"], "addresses": []},
+    "Gamma": {"tags": ["gam"], "addresses": []},
+    "Gamma2": {"tags": ["GAM"], "addresses": []},
 }
-INDEX = revenue.address_index(POOLS)
+INDEX = revenue.build_index(POOLS)
 
 
-def block(height, addresses, fee=10, subsidy=312_500_000):
+def block(height, addresses, fee=10, subsidy=312_500_000, text=""):
     return {"height": height, "time": "2024-05-01T00:00:00Z",
             "subsidy_sats": subsidy, "fee_sats": fee,
-            "coinbase_addresses": addresses}
+            "coinbase_addresses": addresses,
+            "coinbase_hex": text.encode().hex()}
 
 
 @pytest.mark.parametrize("height,sats", [
@@ -42,11 +46,11 @@ def test_sql_renders_without_placeholders():
 def test_split_by_month_sorts_blocks():
     rows = [
         {"block_number": 2, "month": "2024-05", "time": "t", "subsidy_sats": 1,
-         "fee_sats": None, "coinbase_addresses": ["b", "a"]},
+         "fee_sats": None, "coinbase_addresses": ["b", "a"], "coinbase_hex": None},
         {"block_number": 1, "month": "2024-05", "time": "t", "subsidy_sats": 1,
-         "fee_sats": 5, "coinbase_addresses": None},
+         "fee_sats": 5, "coinbase_addresses": None, "coinbase_hex": "00"},
         {"block_number": 0, "month": "2024-04", "time": "t", "subsidy_sats": 1,
-         "fee_sats": 5, "coinbase_addresses": []},
+         "fee_sats": 5, "coinbase_addresses": [], "coinbase_hex": "00"},
     ]
     months = revenue.split_by_month(rows)
     assert [b["height"] for b in months["2024-05"]] == [1, 2]
@@ -62,8 +66,28 @@ def test_split_by_month_sorts_blocks():
     (["bc1unknown"], None),                   # no pool: bad block
     ([], None),
 ])
-def test_pool_of(addresses, pool):
-    assert revenue.pool_of(block(1, addresses), INDEX) == pool
+def test_pool_by_address(addresses, pool):
+    got = revenue.pool_of(block(1, addresses), INDEX)
+    assert got == ((pool, "address") if pool else (None, None))
+
+
+@pytest.mark.parametrize("text,pool", [
+    ("\x03abc/Beta/xyz", "Beta"),             # case-insensitive
+    ("mined by /beta/pro/", "Beta Pro"),       # longest tag wins
+    ("gam", None),                             # tag shared by two pools
+    ("nothing here", None),
+])
+def test_pool_by_tag(text, pool):
+    assert revenue.pool_by_tag(block(1, [], text=text), INDEX["tags"]) == pool
+
+
+def test_tag_wins_over_address():
+    b = block(1, ["bc1alpha"], text="/beta/")
+    assert revenue.pool_of(b, INDEX) == ("Beta", "tag")
+
+
+def test_bad_hex_is_no_text():
+    assert revenue.coinbase_text("zz") == ""
 
 
 def test_build_month_drops_unmatched_blocks():
@@ -73,18 +97,21 @@ def test_build_month_drops_unmatched_blocks():
         block(102, ["bc1alpha"], fee=30),
         block(103, ["bc1unknown"], fee=40),
         block(104, ["bc1shared"], fee=50),
+        block(105, ["bc1unknown"], fee=60, text="/beta/"),
     ]
     m = revenue.build_month("2024-05", blocks, INDEX)
 
-    assert (m["first_block"], m["last_block"], m["blocks"]) == (100, 104, 5)
-    assert m["fee_sats"] == 150
+    assert (m["first_block"], m["last_block"], m["blocks"]) == (100, 105, 6)
+    assert m["fee_sats"] == 210
+    assert m["matched_by"] == {"tag": 1, "address": 3}
     assert m["dropped"] == {"blocks": 2, "subsidy_sats": 625_000_000,
                             "fee_sats": 90}
-    alpha, beta = m["pools"]
+    beta, alpha = m["pools"]
     assert alpha == {"pool": "Alpha", "blocks": 2, "first_block": 100,
                      "last_block": 102, "subsidy_sats": 625_000_000,
                      "fee_sats": 40, "addresses": ["bc1alpha"]}
-    assert beta["pool"] == "Beta" and beta["addresses"] == ["bc1beta"]
+    assert beta["pool"] == "Beta" and beta["blocks"] == 2
+    assert beta["fee_sats"] == 80 and beta["addresses"] == ["bc1beta"]
 
 
 def test_export_reads_raw_files(tmp_path, monkeypatch):
