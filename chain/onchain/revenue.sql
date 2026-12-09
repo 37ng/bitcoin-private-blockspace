@@ -5,7 +5,8 @@
 -- A block is tied to the address its coinbase pays the most to (ties go to
 -- the lower output index). Outputs without an address, such as the
 -- OP_RETURN witness commitment, are skipped. A pool name is attached where
--- that address is listed in `utils/pools.json`; the address stays the key.
+-- that address is listed in mempool/mining-pools pools-v2.json, fetched at
+-- run time; the address stays the key.
 --
 --   subsidy_sats  the schedule: 50 BTC halved every 210,000 blocks
 --   fee_sats      the fees paid by the block's non-coinbase transactions

@@ -160,6 +160,8 @@ def export_onchain_revenue(module, argv):
                         help="report the bytes the query scans and stop")
     parser.add_argument("--yes", action="store_true",
                         help="do not ask before spending")
+    parser.add_argument("--pools-url", default=module.POOLS_URL,
+                        help="pool list to name payout addresses with")
     args = parser.parse_args(argv)
 
     if args.month and (args.from_month or args.to_month):
@@ -174,7 +176,8 @@ def export_onchain_revenue(module, argv):
             end = f"{year + mon // 12}-{mon % 12 + 1:02d}-01"
         config.set_window(start, end)
 
-    return module.export(args.out, dry=args.dry_run, yes=args.yes)
+    return module.export(args.out, dry=args.dry_run, yes=args.yes,
+                         pools_url=args.pools_url)
 
 
 def sanity_check(module, argv):
