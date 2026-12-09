@@ -122,10 +122,36 @@ def test_export_reads_raw_files(tmp_path, monkeypatch):
     monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
     out = tmp_path / "revenue.json"
 
-    assert revenue.export(str(out), raw_dir=str(raw)) == 0
+    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
     data = json.loads(out.read_text())
     assert data["first_month"] == data["last_month"] == "2024-05"
     assert data["months"][0]["pools"][0]["pool"] == "Alpha"
+
+
+def test_export_leaves_out_the_unfinished_month(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for month in ("2024-05", "2024-06"):
+        (raw / f"{month}.json").write_text(json.dumps(
+            {"month": month, "blocks": [block(100, ["bc1alpha"])]}))
+    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
+    out = tmp_path / "revenue.json"
+
+    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
+    data = json.loads(out.read_text())
+    assert [m["month"] for m in data["months"]] == ["2024-05"]
+    assert data["last_month"] == "2024-05"
+
+
+def test_export_with_only_an_unfinished_month_writes_nothing(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "2024-06.json").write_text(json.dumps(
+        {"month": "2024-06", "blocks": [block(100, ["bc1alpha"])]}))
+    out = tmp_path / "revenue.json"
+
+    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 1
+    assert not out.exists()
 
 
 def test_fetch_pools_reads_upstream_shape(monkeypatch):

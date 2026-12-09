@@ -19,6 +19,7 @@ import json
 import os
 import string
 import sys
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "utils"))
@@ -253,10 +254,22 @@ def report(months):
               f"{m['fee_sats'] / SATS:>12.4f}")
 
 
-def export(out_path, raw_dir=RAW_DIR):
-    raw = read_raw(raw_dir)
+def current_month():
+    return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+def complete_months(raw, before):
+    unfinished = sorted(m for m in raw if m >= before)
+    if unfinished:
+        print(f"skipping unfinished month(s): {', '.join(unfinished)}")
+    return {m: blocks for m, blocks in raw.items() if m < before}
+
+
+def export(out_path, raw_dir=RAW_DIR, before=None):
+    raw = complete_months(read_raw(raw_dir), before or current_month())
     if not raw:
-        print(f"no raw month files in {raw_dir}; run fetch-onchain-blocks")
+        print(f"no complete raw month files in {raw_dir}; "
+              "run fetch-onchain-blocks")
         return 1
     pools = fetch_pools()
     print(f"{len(pools)} pools from {POOLS_URL}")
