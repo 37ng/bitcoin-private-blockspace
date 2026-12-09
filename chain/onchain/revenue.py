@@ -5,6 +5,7 @@ returns into `data/onchain_revenue.json`, replacing any month already there.
 """
 import json
 import os
+import string
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "utils"))
 
 import bqio
 import config
+import refresh_pools
 
 SQL_PATH = os.path.join(HERE, "revenue.sql")
 FILENAME = "onchain_revenue.json"
@@ -24,8 +26,42 @@ def subsidy_sats(height):
     return 0 if halvings >= 64 else (50 * SATS) >> halvings
 
 
-def sql():
-    return bqio.render(SQL_PATH)
+POOLS_URL = refresh_pools.SOURCE
+
+
+def _sql_string(value):
+    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def pool_address_sql(pools):
+    """`pools` is upstream pools-v2.json, as `refresh_pools.convert` returns it.
+
+    An address claimed by more than one pool names no pool.
+    """
+    owners = {}
+    for name, entry in pools.items():
+        for addr in entry["addresses"]:
+            owners.setdefault(addr, set()).add(name)
+    rows = [f"STRUCT({_sql_string(next(iter(names)))} AS pool_name, "
+            f"{_sql_string(addr)} AS address)"
+            for addr, names in sorted(owners.items()) if len(names) == 1]
+    if not rows:
+        return "ARRAY<STRUCT<pool_name STRING, address STRING>>[]"
+    return "[\n    " + ",\n    ".join(rows) + "\n  ]"
+
+
+def fetch_pools(url=POOLS_URL):
+    pools = refresh_pools.convert(refresh_pools.fetch(url))
+    if not pools:
+        raise RuntimeError(f"{url} held no usable pools")
+    return pools
+
+
+def sql(pools):
+    with open(SQL_PATH) as fh:
+        text = fh.read()
+    values = dict(config.template_vars(), pool_addresses=pool_address_sql(pools))
+    return string.Template(text).substitute(values)
 
 
 def build(rows):
@@ -80,7 +116,8 @@ def payload(months):
         "unit": "satoshis",
         "note": ("Miner revenue per calendar month (UTC). A block is credited "
                  "to the address its coinbase pays the most; `pool` is the "
-                 "name pools.json gives that address, or null. subsidy_sats "
+                 "name mempool/mining-pools pools-v2.json gives that address, "
+                 "or null. subsidy_sats "
                  "follows the halving schedule; fee_sats is the fees paid by "
                  "the block's non-coinbase transactions. first_block and "
                  "last_block are block heights."),
@@ -116,8 +153,10 @@ def report(months):
               f"{m['subsidy_sats'] / SATS:>14.4f}{m['fee_sats'] / SATS:>12.4f}")
 
 
-def export(out_path, dry=False, yes=False):
-    query = sql()
+def export(out_path, dry=False, yes=False, pools_url=POOLS_URL):
+    pools = fetch_pools(pools_url)
+    print(f"{len(pools)} pools from {pools_url}")
+    query = sql(pools)
     scanned = bqio.dry_run(query)
     print(f"{config.START_DATE} to {config.END_DATE}: scans "
           f"{bqio.human_bytes(scanned)} (~${bqio.usd(scanned):.2f})")

@@ -30,10 +30,33 @@ def test_subsidy_schedule(height, sats):
     assert revenue.subsidy_sats(height) == sats
 
 
+POOLS = {
+    "Alpha": {"tags": [], "addresses": ["bc1alpha", "bc1shared"]},
+    "Beta": {"tags": ["/beta/"], "addresses": ["bc1beta", "bc1shared"]},
+}
+
+
 def test_sql_renders_without_placeholders():
-    sql = revenue.sql()
+    sql = revenue.sql(POOLS)
     assert "${" not in sql
     assert "crypto_bitcoin.transactions" in sql
+    assert "STRUCT('Alpha' AS pool_name, 'bc1alpha' AS address)" in sql
+
+
+def test_shared_address_names_no_pool():
+    text = revenue.pool_address_sql(POOLS)
+    assert "bc1beta" in text and "bc1shared" not in text
+
+
+def test_empty_pool_list_is_typed():
+    assert revenue.pool_address_sql({}).startswith("ARRAY<STRUCT<")
+
+
+def test_fetch_pools_reads_upstream_shape(monkeypatch):
+    upstream = [{"id": 1, "name": "Alpha", "addresses": ["bc1alpha"],
+                 "tags": []}]
+    monkeypatch.setattr(revenue.refresh_pools, "fetch", lambda url: upstream)
+    assert revenue.fetch_pools()["Alpha"]["addresses"] == ["bc1alpha"]
 
 
 def test_build_groups_by_month_and_sorts_pools():
