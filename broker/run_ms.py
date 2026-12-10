@@ -24,7 +24,7 @@ class PoolEntry(TypedDict, total=False):
 PoolNamesResponse: TypeAlias = dict[str, PoolEntry] | list[PoolEntry]
 
 
-class MonthlyFeeDeltas(TypedDict):
+class MonthlyBidBoosts(TypedDict):
     pools: dict[str, int]
     sum: int
 
@@ -55,7 +55,7 @@ def aggregate_pool_fees(
         data_dir: Path,
         pool_names: dict[int, str],
         first_month: str = FIRST_MONTH,
-) -> dict[str, MonthlyFeeDeltas]:
+) -> dict[str, MonthlyBidBoosts]:
     monthly_totals: dict[str, defaultdict[str, int]] = {}
     for path in sorted(data_dir.glob("*.json")):
         month = path.stem
@@ -72,10 +72,9 @@ def aggregate_pool_fees(
             pool_name = pool_names.get(record.get("minedByPoolUniqueId"))
             if pool_name is None:
                 continue
-            fee_delta = record.get("feeDelta") or 0
-            monthly_totals[month][pool_name] += fee_delta
+            monthly_totals[month][pool_name] += record.get("bidBoost") or 0
 
-    by_month: dict[str, MonthlyFeeDeltas] = {}
+    by_month: dict[str, MonthlyBidBoosts] = {}
     for month, totals in monthly_totals.items():
         pools = dict(sorted(totals.items(), key=lambda item: item[1],
                             reverse=True))

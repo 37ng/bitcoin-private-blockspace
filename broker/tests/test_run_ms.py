@@ -15,17 +15,17 @@ def test_aggregate_pool_fees_reads_every_month(tmp_path):
     (tmp_path / "2023-12.json").write_text("")
     (tmp_path / "2024-01.json").write_text(json.dumps([
         {"status": "completed", "minedByPoolUniqueId": 44,
-         "effectiveFee": 100, "feeDelta": 25},
+         "effectiveFee": 100, "bidBoost": 25},
         {"status": "failed", "minedByPoolUniqueId": 44,
-         "effectiveFee": 900, "feeDelta": 900},
+         "effectiveFee": 900, "bidBoost": 900},
     ]))
     (tmp_path / "2024-02.json").write_text(json.dumps([
         {"status": "completed_provisional", "minedByPoolUniqueId": 44,
-         "effectiveFee": 200, "feeDelta": 50},
+         "effectiveFee": 200, "bidBoost": 50},
            {"status": "provisionally_completed", "minedByPoolUniqueId": 44,
-            "effectiveFee": 400, "feeDelta": 100},
+            "effectiveFee": 400, "bidBoost": 100},
         {"status": "completed", "minedByPoolUniqueId": 999,
-         "effectiveFee": 300, "feeDelta": 75},
+         "effectiveFee": 300, "bidBoost": 75},
     ]))
 
     assert run_ms.aggregate_pool_fees(tmp_path, {44: "AntPool"},
@@ -38,7 +38,7 @@ def test_aggregate_pool_fees_reads_every_month(tmp_path):
 
 def test_aggregate_pool_fees_starts_at_first_month(tmp_path):
     record = [{"status": "completed", "minedByPoolUniqueId": 44,
-               "feeDelta": 10}]
+               "bidBoost": 10}]
     for month in ("2023-12", "2024-01"):
         (tmp_path / f"{month}.json").write_text(json.dumps(record))
 
