@@ -6,15 +6,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 import bqio
 import config
-from unionfind import package_transactions
+from cpfp import effective_rates
 
 SCHEMA = [
     ("tx_hash", "STRING"),
     ("block_number", "INTEGER"),
-    ("package_id", "STRING"),
-    ("package_tx_count", "INTEGER"),
-    ("package_fee", "INTEGER"),
-    ("package_vsize", "INTEGER"),
     ("effective_fee_rate", "FLOAT"),
     ("ancestor_count", "INTEGER"),
     ("ancestor_vsize", "INTEGER"),
@@ -25,7 +21,7 @@ FLUSH_ROWS = 1_000_000
 def package_rows(rows):
     for block_number, block_txs in itertools.groupby(
             rows, key=lambda r: r["block_number"]):
-        for pkg in package_transactions(block_txs):
+        for pkg in effective_rates(block_txs):
             pkg["block_number"] = block_number
             yield pkg
 

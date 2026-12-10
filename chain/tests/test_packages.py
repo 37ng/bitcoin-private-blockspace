@@ -1,121 +1,111 @@
+import pytest
+
+import config
 import packages
+from cpfp import effective_rates
 from tests.conftest import FIXTURE_TXS
 
 
-def run_fixture():
+def tx(tx_hash, fee, vsize, parents=()):
+    return {"tx_hash": tx_hash, "fee": fee, "virtual_size": vsize,
+            "parent_hashes": list(parents)}
+
+
+def rates(rows):
+    return {r["tx_hash"]: r["effective_fee_rate"] for r in effective_rates(rows)}
+
+
+def ancestors(rows):
+    return {r["tx_hash"]: (r["ancestor_count"], r["ancestor_vsize"])
+            for r in effective_rates(rows)}
+
+
+def test_fixture_rates():
     rows = [{"tx_hash": h, "block_number": b, "fee": f, "virtual_size": v,
              "parent_hashes": p} for h, b, f, v, p in FIXTURE_TXS]
-    return {r["tx_hash"]: r for r in packages.package_rows(rows)}
-
-
-def test_every_fixture_transaction_is_priced():
-    assert set(run_fixture()) == {t[0] for t in FIXTURE_TXS}
-
-
-def test_rates_match_the_hand_computed_values():
-    out = run_fixture()
-    expected = {
-        "a": 4.0, "b": 4.0, "c": 4.0,                  # chain
-        "p": 3.0, "c1": 3.0, "c2": 3.0, "c3": 3.0,     # fan
-        "s1": 5.0, "s2": 2.5,                          # singletons
-        "d_a": 3.0, "d_b": 3.0, "d_x": 1.0, "d_y": 1.0,  # disjoint chains
-        "m_p1": 3.0, "m_p2": 3.0, "m_c": 3.0,          # two parents
-        "o_child": 7.0,                                # parent outside block
+    out = {r["tx_hash"]: r["effective_fee_rate"] for r in packages.package_rows(rows)}
+    assert out == {
+        "a": 4.0, "b": 4.0, "c": 4.0,
+        "p": 2.5, "c1": 1.6, "c2": 2.1, "c3": 2.5,
+        "s1": 5.0, "s2": 2.5,
+        "d_a": 3.0, "d_b": 3.0, "d_x": 1.0, "d_y": 1.0,
+        "m_p1": 3.0, "m_p2": 3.0, "m_c": 3.0,
+        "o_child": 7.0,
     }
-    for tx_hash, rate in expected.items():
-        assert out[tx_hash]["effective_fee_rate"] == rate, tx_hash
 
 
-def test_packages_stay_inside_their_own_block():
-    out = run_fixture()
-    assert out["a"]["package_id"] != out["d_a"]["package_id"]
+def test_a_child_pays_for_its_parent_not_its_siblings():
+    out = rates([tx("p", 0, 100), tx("rich", 1000, 100, ["p"]),
+                 tx("poor", 10, 100, ["p"])])
+    assert out == {"p": 5.0, "rich": 5.0, "poor": 0.05}
+
+
+def test_a_cheap_child_does_not_lower_its_parent():
+    out = rates([tx("p", 1000, 100), tx("c", 0, 100, ["p"])])
+    assert out == {"p": 10.0, "c": 5.0}
+
+
+def test_row_order_does_not_matter():
+    rows = [tx("a", 100, 100), tx("b", 500, 100, ["a"]), tx("c", 600, 100, ["b"])]
+    assert effective_rates(rows) == effective_rates(list(reversed(rows)))
+
+
+def test_zero_vsize_yields_no_rate():
+    assert rates([tx("a", 100, 0)]) == {"a": None}
+
+
+@pytest.mark.parametrize("parents", [None, [], ()])
+def test_missing_parent_list_is_accepted(parents):
+    assert rates([{"tx_hash": "a", "fee": 100, "virtual_size": 100,
+                   "parent_hashes": parents}]) == {"a": 1.0}
 
 
 def test_grouping_splits_on_block_boundaries():
     rows = [
-        {"block_number": 1, "tx_hash": "a", "fee": 1, "virtual_size": 1,
+        {"block_number": 1, "tx_hash": "a", "fee": 0, "virtual_size": 1,
          "parent_hashes": []},
-        {"block_number": 1, "tx_hash": "b", "fee": 1, "virtual_size": 1,
-         "parent_hashes": ["a"]},
-        {"block_number": 2, "tx_hash": "c", "fee": 1, "virtual_size": 1,
+        {"block_number": 2, "tx_hash": "c", "fee": 10, "virtual_size": 1,
          "parent_hashes": ["a"]},
     ]
-    staged = {r["tx_hash"]: r for r in packages.package_rows(rows)}
-    assert staged["c"]["package_tx_count"] == 1
-    assert staged["a"]["package_tx_count"] == 2
-    assert staged["c"]["block_number"] == 2
+    out = {r["tx_hash"]: r for r in packages.package_rows(rows)}
+    assert out["a"]["effective_fee_rate"] == 0.0
+    assert out["c"]["block_number"] == 2
 
 
 def test_batches_split_and_keep_the_rest():
     assert list(packages.batches(range(5), size=2)) == [[0, 1], [2, 3], [4]]
 
 
-# --- ancestors ------------------------------------------------------------
-#
-# Mempool policy caps a transaction's unconfirmed ancestors. Everything in one
-# block was unconfirmed together, so an in-block ancestor chain longer than the
-# cap is a chain no default node would have relayed.
-
 def chain(length, vsize=100):
-    return [{"tx_hash": str(i), "block_number": 1, "fee": 10,
-             "virtual_size": vsize,
-             "parent_hashes": [str(i - 1)] if i else []}
+    return [tx(str(i), 10, vsize, [str(i - 1)] if i else [])
             for i in range(length)]
 
 
-def ancestors_of(rows):
-    from unionfind import package_transactions
-    return {r["tx_hash"]: (r["ancestor_count"], r["ancestor_vsize"])
-            for r in package_transactions(rows)}
-
-
 def test_a_transaction_counts_itself_as_an_ancestor():
-    out = ancestors_of(chain(3))
+    out = ancestors(chain(3))
     assert out["0"] == (1, 100)
     assert out["2"] == (3, 300)
 
 
-def test_the_count_stops_at_the_cap():
-    import unionfind
-    out = ancestors_of(chain(40))
-    assert out[str(unionfind.ANCESTOR_CAP - 1)][0] == unionfind.ANCESTOR_CAP
-    assert out["39"][0] == unionfind.ANCESTOR_CAP
-
-
-def test_the_cap_sits_one_over_the_limit_the_rules_use():
-    import config
-    import unionfind
-    assert unionfind.ANCESTOR_CAP == config.ANCESTOR_LIMIT + 1
-    out = ancestors_of(chain(30))
-    assert out["24"][0] == config.ANCESTOR_LIMIT       # 25 deep: still standard
-    assert out["25"][0] > config.ANCESTOR_LIMIT        # 26 deep: over the limit
+def test_ancestor_count_crosses_the_limit():
+    out = ancestors(chain(30))
+    assert out["24"][0] == config.ANCESTOR_LIMIT
+    assert out["25"][0] > config.ANCESTOR_LIMIT
 
 
 def test_children_are_not_ancestors():
-    rows = [{"tx_hash": "p", "block_number": 1, "fee": 1, "virtual_size": 50,
-             "parent_hashes": []}]
-    rows += [{"tx_hash": f"c{i}", "block_number": 1, "fee": 1,
-              "virtual_size": 10, "parent_hashes": ["p"]} for i in range(40)]
-    out = ancestors_of(rows)
+    rows = [tx("p", 1, 50)] + [tx(f"c{i}", 1, 10, ["p"]) for i in range(40)]
+    out = ancestors(rows)
     assert out["p"] == (1, 50)
     assert out["c0"] == (2, 60)
 
 
-def test_a_parent_outside_the_block_is_not_an_ancestor():
-    rows = [{"tx_hash": "x", "block_number": 1, "fee": 1, "virtual_size": 100,
-             "parent_hashes": ["confirmed_last_week"]}]
-    assert ancestors_of(rows)["x"] == (1, 100)
-
-
 def test_a_diamond_counts_each_ancestor_once():
-    rows = [
-        {"tx_hash": "top", "block_number": 1, "fee": 1, "virtual_size": 100,
-         "parent_hashes": []},
-        {"tx_hash": "l", "block_number": 1, "fee": 1, "virtual_size": 100,
-         "parent_hashes": ["top"]},
-        {"tx_hash": "r", "block_number": 1, "fee": 1, "virtual_size": 100,
-         "parent_hashes": ["top"]},
-        {"tx_hash": "bottom", "block_number": 1, "fee": 1, "virtual_size": 100,
-         "parent_hashes": ["l", "r"]},
-    ]
-    assert ancestors_of(rows)["bottom"] == (4, 400)
+    rows = [tx("a", 1, 10), tx("b", 1, 10, ["a"]), tx("c", 1, 10, ["a"]),
+            tx("d", 1, 10, ["b", "c"])]
+    assert ancestors(rows)["d"] == (4, 40)
+
+
+def test_a_long_chain_runs():
+    out = ancestors(chain(3000))
+    assert out["2999"][0] == 3000
