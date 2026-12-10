@@ -3,7 +3,6 @@ import importlib.util
 import os
 import sys
 from datetime import datetime
-from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.basename(__file__)
@@ -14,10 +13,8 @@ import config
 
 GROUPS = [
     ("broker", [
-        ("fetch-ms", "broker/fetch_ms.py",
-         "download acceleration history from mempool.space"),
         ("run-ms", "broker/run_ms.py",
-         "build the off-chain spend tables"),
+         "accelerator bidBoost per pool, for the onchain bars it lacks"),
     ]),
     ("chain", [
         ("run-pipeline", "chain/run_pipeline.py",
@@ -28,10 +25,8 @@ GROUPS = [
          "write the monthly result files"),
         ("export-onchain-fee", "chain/export_onchain_monthly_fee.py",
          "publish the monthly on-chain fee file"),
-        ("fetch-onchain-blocks", "chain/onchain/revenue.py",
-         "raw blocks with coinbase addresses, from BigQuery"),
-        ("export-onchain-revenue", "chain/onchain/revenue.py",
-         "subsidy and fees per pool in 4,375-block bars"),
+        ("run-onchain", "chain/onchain/revenue.py",
+         "subsidy and fees per pool, for the complete bars it lacks"),
         ("sanity-check", "chain/sanity_check.py",
          "pool attribution quality and monthly shares"),
         ("validate-mempool", "chain/validate_against_mempool.py",
@@ -56,40 +51,9 @@ def month(value):
     return value
 
 
-def fetch_ms(module, argv):
-    parser = argparse.ArgumentParser(
-        description="with no flag, fetch every month after the newest file in "
-                    "broker/data, up to the last complete month")
-    parser.add_argument("--month", type=month, metavar="YYYY-MM",
-                        help="fetch this month alone")
-    parser.add_argument("--from", dest="from_month", type=month,
-                        metavar="YYYY-MM", help="fetch this month and later")
-    parser.add_argument("--to", dest="to_month", type=month, metavar="YYYY-MM",
-                        help="stop after this month")
-    args = parser.parse_args(argv)
-
-    if args.month and (args.from_month or args.to_month):
-        parser.error("--month does not go with --from or --to")
-    if bool(args.from_month) != bool(args.to_month):
-        parser.error("--from and --to go together")
-
-    if args.month:
-        module.fetch_ms(args.month)
-    elif args.from_month:
-        module.fetch_ms_range(args.from_month, args.to_month)
-    else:
-        module.fetch_missing_ms()
-
-
 def run_ms(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path,
-                        default=module.DATA_DIR)
-    parser.add_argument("--out", type=Path,
-                        default=module.OUTPUT_PATH)
-    args = parser.parse_args(argv)
-
-    module.run(args.data_dir, args.out)
+    argparse.ArgumentParser().parse_args(argv)
+    module.run()
 
 
 def run_pipeline(module, argv):
@@ -146,47 +110,15 @@ def export_onchain_fee(module, argv):
     return module.export(args.out)
 
 
-def fetch_onchain_blocks(module, argv):
-    parser = argparse.ArgumentParser(
-        description="with no flag, cover START_DATE to END_DATE from config")
-    parser.add_argument("--month", type=month, metavar="YYYY-MM",
-                        help="this month alone")
-    parser.add_argument("--from", dest="from_month", type=month,
-                        metavar="YYYY-MM", help="this month and later")
-    parser.add_argument("--to", dest="to_month", type=month, metavar="YYYY-MM",
-                        help="up to and including this month")
-    parser.add_argument("--raw-dir", default=module.RAW_DIR,
-                        help="where the YYYY-MM.json block files go")
+def run_onchain(module, argv):
+    parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true",
-                        help="report the bytes the query scans and stop")
+                        help="report the bytes the bars would scan and stop")
     parser.add_argument("--yes", action="store_true",
                         help="do not ask before spending")
     args = parser.parse_args(argv)
 
-    if args.month and (args.from_month or args.to_month):
-        parser.error("--month does not go with --from or --to")
-    if args.month:
-        config.set_month(args.month)
-    elif args.from_month or args.to_month:
-        start = f"{args.from_month}-01" if args.from_month else config.START_DATE
-        end = config.END_DATE
-        if args.to_month:
-            year, mon = int(args.to_month[:4]), int(args.to_month[5:])
-            end = f"{year + mon // 12}-{mon % 12 + 1:02d}-01"
-        config.set_window(start, end)
-
-    return module.fetch(args.raw_dir, dry=args.dry_run, yes=args.yes)
-
-
-def export_onchain_revenue(module, argv):
-    parser = argparse.ArgumentParser(
-        description="name pools from the raw block files and write the result")
-    parser.add_argument("--raw-dir", default=module.RAW_DIR,
-                        help="the YYYY-MM.json files fetch-onchain-blocks wrote")
-    parser.add_argument("--out", default=module.OUTPUT_PATH)
-    args = parser.parse_args(argv)
-
-    return module.export(args.out, raw_dir=args.raw_dir)
+    return module.run(dry=args.dry_run, yes=args.yes)
 
 
 def sanity_check(module, argv):
@@ -214,14 +146,12 @@ def validate_mempool(module, argv):
 
 
 HANDLERS = {
-    "fetch-ms": fetch_ms,
     "run-ms": run_ms,
     "run-pipeline": run_pipeline,
     "effective-fee": effective_fee,
     "export-results": export_results,
     "export-onchain-fee": export_onchain_fee,
-    "fetch-onchain-blocks": fetch_onchain_blocks,
-    "export-onchain-revenue": export_onchain_revenue,
+    "run-onchain": run_onchain,
     "sanity-check": sanity_check,
     "validate-mempool": validate_mempool,
 }

@@ -38,24 +38,15 @@ def test_subsidy_schedule(height, sats):
 
 
 def test_sql_renders_without_placeholders():
-    sql = revenue.sql()
-    assert "${" not in sql
-    assert "crypto_bitcoin.transactions" in sql
-
-
-def test_split_by_month_sorts_blocks():
-    rows = [
-        {"block_number": 2, "month": "2024-05", "time": "t", "subsidy_sats": 1,
-         "fee_sats": None, "coinbase_addresses": ["b", "a"], "coinbase_hex": None},
-        {"block_number": 1, "month": "2024-05", "time": "t", "subsidy_sats": 1,
-         "fee_sats": 5, "coinbase_addresses": None, "coinbase_hex": "00"},
-        {"block_number": 0, "month": "2024-04", "time": "t", "subsidy_sats": 1,
-         "fee_sats": 5, "coinbase_addresses": [], "coinbase_hex": "00"},
-    ]
-    months = revenue.split_by_month(rows)
-    assert [b["height"] for b in months["2024-05"]] == [1, 2]
-    assert months["2024-05"][1]["coinbase_addresses"] == ["a", "b"]
-    assert months["2024-05"][1]["fee_sats"] == 0
+    for name, values in (
+            ("revenue", {"first_block": 0, "last_block": 4374,
+                         "first_month": "2009-01-01",
+                         "last_month": "2009-02-01"}),
+            ("bars", {"bar_blocks": 4375, "from_block": 0,
+                      "from_month": "2009-01-01"})):
+        sql = revenue.render(name, values)
+        assert "${" not in sql
+        assert "crypto_bitcoin" in sql
 
 
 @pytest.mark.parametrize("addresses,pool", [
@@ -112,35 +103,6 @@ def test_attribute_drops_unmatched_blocks():
     ]
 
 
-def write_raw(raw, month, blocks):
-    raw.mkdir(exist_ok=True)
-    (raw / f"{month}.json").write_text(json.dumps(
-        {"month": month, "blocks": blocks}))
-
-
-def test_export_leaves_out_the_unfinished_month(tmp_path, monkeypatch):
-    raw = tmp_path / "raw"
-    write_raw(raw, "2024-05", chain(4))
-    write_raw(raw, "2024-06", [dict(b, height=b["height"] + 4)
-                               for b in chain(4)])
-    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
-    monkeypatch.setattr(revenue, "BAR_BLOCKS", 2)
-    out = tmp_path / "revenue.json"
-
-    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
-    data = json.loads(out.read_text())
-    assert [b["last_block"] for b in data["bars"]] == [1, 3]
-
-
-def test_export_with_only_an_unfinished_month_writes_nothing(tmp_path):
-    raw = tmp_path / "raw"
-    write_raw(raw, "2024-06", [block(100, ["bc1alpha"])])
-    out = tmp_path / "revenue.json"
-
-    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 1
-    assert not out.exists()
-
-
 def test_fetch_pools_reads_upstream_shape(monkeypatch):
     upstream = [{"id": 1, "name": "Alpha", "addresses": ["bc1alpha"],
                  "tags": []}]
@@ -155,56 +117,78 @@ def chain(count, fee=1):
             for h in range(count)]
 
 
-def test_bars_group_by_height_and_drop_the_partial_last():
-    bars = revenue.build_bars(chain(10), INDEX, size=4)
-    assert [(b["first_block"], b["last_block"]) for b in bars] == [
-        (0, 3), (4, 7)]
-    assert all(b["blocks"] == 4 and b["fee_sats"] == 4 for b in bars)
-    assert bars[0]["first_time"] == 1714521600
+def bar(first):
+    return [dict(b, height=b["height"] + first,
+                 subsidy_sats=revenue.subsidy_sats(b["height"] + first))
+            for b in chain(revenue.BAR_BLOCKS)]
 
 
-def test_bars_refuse_a_gap_in_heights():
-    blocks = [b for b in chain(8) if b["height"] != 5]
+def test_bar_sums_its_blocks():
+    b = revenue.build_bar(bar(4375), INDEX)
+    assert (b["first_block"], b["last_block"], b["blocks"]) == (4375, 8749, 4375)
+    assert b["fee_sats"] == 4375
+    assert b["subsidy_sats"] == 4375 * 5_000_000_000
+    assert b["first_time"] == 1714521600
+
+
+def test_bar_refuses_a_gap_in_heights():
+    blocks = [b for b in bar(0) if b["height"] != 5]
     with pytest.raises(ValueError):
-        revenue.build_bars(blocks, INDEX, size=4)
+        revenue.build_bar(blocks, INDEX)
 
 
 def test_every_bar_holds_one_subsidy_across_a_halving():
     assert 210_000 % revenue.BAR_BLOCKS == 0
-    bars = revenue.build_bars(chain(210_000 + 2 * revenue.BAR_BLOCKS), INDEX)
-    for bar in bars:
-        assert bar["subsidy_sats"] == (
-            revenue.BAR_BLOCKS * revenue.subsidy_sats(bar["first_block"]))
-    assert bars[-1]["subsidy_sats"] == revenue.BAR_BLOCKS * 2_500_000_000
+    for first in (205_625, 210_000):
+        b = revenue.build_bar(bar(first), INDEX)
+        assert b["subsidy_sats"] == (
+            revenue.BAR_BLOCKS * revenue.subsidy_sats(first))
 
 
 def test_bar_pools_and_dropped_add_up_to_the_bar():
-    blocks = chain(6)
+    blocks = bar(0)
     blocks[0]["coinbase_addresses"] = ["bc1alpha"]
     blocks[1]["coinbase_hex"] = "/beta/".encode().hex()
     blocks[2]["coinbase_addresses"] = ["bc1alpha"]
-    bars = revenue.build_bars(blocks, INDEX, size=3)
+    b = revenue.build_bar(blocks, INDEX)
 
-    first, second = bars
-    assert [p["pool"] for p in first["pools"]] == ["Alpha", "Beta"]
-    assert first["pools"][0]["blocks"] == 2
-    assert first["dropped"]["blocks"] == 0
-    assert second["pools"] == [] and second["dropped"]["blocks"] == 3
-    for bar in bars:
-        for key in ("blocks", "subsidy_sats", "fee_sats"):
-            assert bar[key] == bar["dropped"][key] + sum(
-                p[key] for p in bar["pools"])
+    assert [p["pool"] for p in b["pools"]] == ["Alpha", "Beta"]
+    assert b["pools"][0]["blocks"] == 2
+    assert b["dropped"]["blocks"] == 4372
+    for key in ("blocks", "subsidy_sats", "fee_sats"):
+        assert b[key] == b["dropped"][key] + sum(p[key] for p in b["pools"])
 
 
-def test_export_writes_bars(tmp_path, monkeypatch):
-    raw = tmp_path / "raw"
-    write_raw(raw, "2024-05", chain(5))
-    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
-    monkeypatch.setattr(revenue, "BAR_BLOCKS", 2)
+def test_read_bars_refuses_a_gap(tmp_path):
+    path = tmp_path / "bars.json"
+    path.write_text(json.dumps({"bars": [{"first_block": 0},
+                                         {"first_block": 8750}]}))
+    with pytest.raises(ValueError):
+        revenue.read_bars(str(path))
+
+
+def test_run_appends_each_missing_bar(tmp_path, monkeypatch):
     out = tmp_path / "revenue.json"
+    raw = tmp_path / "raw"
+    todo = [{"first_block": f, "last_block": f + 4374, "blocks": 4375,
+             "first_month": "2009-01-01", "last_month": "2009-02-01"}
+            for f in (0, 4375)]
+    monkeypatch.setattr(revenue, "missing_bars", lambda bars: todo)
+    monkeypatch.setattr(revenue, "fetch_pools", lambda: POOLS)
+    monkeypatch.setattr(revenue.bqio, "dry_run", lambda q: 1)
+    rows = iter([bar(0), bar(4375)])
 
-    assert revenue.export(str(out), raw_dir=str(raw), before="2024-06") == 0
+    def run(query, label):
+        assert "BETWEEN 0 AND 4374" in query or "BETWEEN 4375 AND 8749" in query
+        return None, [{"block_number": b["height"], "time": b["time"],
+                       "subsidy_sats": b["subsidy_sats"],
+                       "fee_sats": b["fee_sats"], "coinbase_addresses": None,
+                       "coinbase_hex": None} for b in next(rows)]
+
+    monkeypatch.setattr(revenue.bqio, "run", run)
+
+    assert revenue.run(str(out), raw_dir=str(raw), yes=True) == 0
     data = json.loads(out.read_text())
-    assert data["bar_blocks"] == 2
-    assert [b["first_block"] for b in data["bars"]] == [0, 2]
-    assert data["bars"][0]["dropped"]["blocks"] == 2
+    assert [b["first_block"] for b in data["bars"]] == [0, 4375]
+    assert sorted(os.listdir(raw)) == ["0.json", "4375.json"]
+    assert revenue.read_raw(str(raw))["4375"][0]["height"] == 4375
