@@ -641,6 +641,65 @@
         "Braiins Pool": 0
       },
       "sum": 340508
+    },
+    {
+      "first_block": 962500,
+      "last_block": 966874,
+      "blocks": 4375,
+      "first_time": 1786754936,
+      "last_time": 1789333913,
+      "pools": {
+        "Foundry USA": 101960,
+        "AntPool": 66609,
+        "F2Pool": 23752,
+        "Binance Pool": 5188,
+        "SpiderPool": 3912,
+        "Luxor": 3842,
+        "CloverPool": 953,
+        "MARA Pool": 134,
+        "Braiins Pool": 0
+      },
+      "sum": 206350
+    },
+    {
+      "first_block": 966875,
+      "last_block": 971249,
+      "blocks": 4375,
+      "first_time": 1789333983,
+      "last_time": 1791897676,
+      "pools": {
+        "F2Pool": 76548,
+        "Foundry USA": 61182,
+        "AntPool": 47803,
+        "Binance Pool": 4427,
+        "Luxor": 2893,
+        "CloverPool": 2662,
+        "ULTIMUSPOOL": 871,
+        "SpiderPool": 3,
+        "MARA Pool": 0,
+        "Braiins Pool": 0,
+        "Poolin": 0
+      },
+      "sum": 196389
+    },
+    {
+      "first_block": 971250,
+      "last_block": 975624,
+      "blocks": 4375,
+      "first_time": 1791898467,
+      "last_time": 1794538654,
+      "pools": {
+        "AntPool": 85968,
+        "Foundry USA": 63803,
+        "F2Pool": 42826,
+        "Luxor": 1333,
+        "WhitePool": 479,
+        "MARA Pool": 0,
+        "Braiins Pool": 0,
+        "SpiderPool": 0,
+        "CloverPool": 0
+      },
+      "sum": 194409
     }
   ]
 }
