@@ -1,11 +1,9 @@
-import json
 import os
-import sqlite3
 import sys
 
-import pytest
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CHAIN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for folder in ("", "floor", "non-relayable", "assumed", "onchain"):
+    sys.path.insert(0, os.path.join(CHAIN, folder))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "utils"))
 
 # tx_hash, block, fee (sat), vsize (vB), parents
@@ -41,23 +39,3 @@ FIXTURE_TXS = [
     ("o_child", 105, 700, 100, ["not_in_this_block"]),
 ]
 
-
-@pytest.fixture(scope="session")
-def fixture_db(tmp_path_factory):
-    path = tmp_path_factory.mktemp("blockspace") / "fixture.db"
-    conn = sqlite3.connect(path)
-    conn.execute("""
-        CREATE TABLE tx_in_package (
-            tx_hash TEXT,
-            block_number INTEGER,
-            fee INTEGER,
-            virtual_size INTEGER,
-            parent_hashes TEXT
-        )
-    """)
-    conn.executemany(
-        "INSERT INTO tx_in_package VALUES (?, ?, ?, ?, ?)",
-        [(h, b, f, v, json.dumps(p)) for h, b, f, v, p in FIXTURE_TXS])
-    conn.commit()
-    conn.close()
-    return str(path)

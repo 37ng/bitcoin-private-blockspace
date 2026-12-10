@@ -1,9 +1,4 @@
-import argparse
-import json
-
 import requests
-
-import pools
 
 SOURCE = "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json"
 
@@ -41,45 +36,3 @@ def convert(payload):
             row["id"] = pool_id
         out[name] = row
     return out
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--print", dest="print_only", action="store_true")
-    args = parser.parse_args()
-
-    fresh = convert(fetch())
-    if not fresh:
-        raise SystemExit("the downloaded list held no usable pools; "
-                         "leaving pools.json as it is")
-
-    with_id = sum(1 for entry in fresh.values() if "id" in entry)
-    try:
-        current = {name for name, _t, _a in pools.load_pools()}
-    except RuntimeError:
-        current = set()  # the first run, with no pool list on disk yet
-    added = sorted(set(fresh) - current)
-    dropped = sorted(current - set(fresh))
-    print(f"{len(fresh)} pools upstream, {len(current)} in use, "
-          f"{with_id} with a pool id")
-    if added:
-        print(f"  new: {', '.join(added[:20])}"
-              f"{' ...' if len(added) > 20 else ''}")
-    if dropped:
-        print(f"  not upstream: {', '.join(dropped[:20])}"
-              f"{' ...' if len(dropped) > 20 else ''}")
-
-    if args.print_only:
-        return
-    path = pools.JSON_PATH
-    with open(path, "w") as fh:
-        json.dump(fresh, fh, indent=1, sort_keys=True)
-    print(f"wrote {path}")
-    print(f"{with_id} pool ids available to read the acceleration "
-          f"`pools` array")
-    print("re-run sql/02_blocks.sql, then main.py sanity-check")
-
-
-if __name__ == "__main__":
-    main()

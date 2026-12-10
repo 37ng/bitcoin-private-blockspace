@@ -20,26 +20,14 @@ GROUPS = [
          "build the off-chain spend tables"),
     ]),
     ("chain", [
-        ("run-pipeline", "chain/run_pipeline.py",
-         "the block space pipeline, end to end"),
-        ("effective-fee", "chain/effective_fee.py",
-         "the union-find pass on its own"),
-        ("export-results", "chain/export_results.py",
-         "write the monthly result files"),
-        ("export-onchain-fee", "chain/export_onchain_monthly_fee.py",
-         "publish the monthly on-chain fee file"),
         ("fetch-onchain-blocks", "chain/onchain/revenue.py",
          "raw blocks with coinbase addresses, from BigQuery"),
         ("export-onchain-revenue", "chain/onchain/revenue.py",
          "subsidy and fees per pool in 4,375-block bars"),
-        ("sanity-check", "chain/sanity_check.py",
-         "pool attribution quality and monthly shares"),
-        ("validate-mempool", "chain/validate_against_mempool.py",
-         "check low-fee blocks against mempool.space"),
+        ("run-bars", "chain/bars.py",
+         "floor, non-relayable and assumed per bar, from BigQuery"),
     ]),
     ("utils", [
-        ("refresh-pools", "utils/refresh_pools.py",
-         "update pools.json from upstream"),
         ("delete-dataset", "utils/delete_dataset.py",
          "drop the BigQuery working dataset"),
     ]),
@@ -92,58 +80,8 @@ def run_ms(module, argv):
     module.run(args.data_dir, args.out)
 
 
-def run_pipeline(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--dry-run", action="store_true",
-                        help="report bytes per step and stop")
-    parser.add_argument("--month", type=month, metavar="YYYY-MM",
-                        help="run one month end to end, then merge it into out/")
-    parser.add_argument("--from", dest="from_step", metavar="STEP",
-                        help="start at this step")
-    parser.add_argument("--only", metavar="STEP[,STEP]",
-                        help="run only these steps")
-    parser.add_argument("--yes", action="store_true",
-                        help="do not ask before spending")
-    parser.add_argument("--skip-checks", action="store_true")
-    args = parser.parse_args(argv)
-
-    module.run(month=args.month, only=args.only, from_step=args.from_step,
-               dry=args.dry_run, yes=args.yes, skip_checks=args.skip_checks)
 
 
-def effective_fee(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--chunk-blocks", type=int,
-                        default=config.UNIONFIND_CHUNK_BLOCKS)
-    parser.add_argument("--sqlite", help="run against a local database instead")
-    args = parser.parse_args(argv)
-
-    if args.sqlite:
-        source, writer = module.SqliteSource(args.sqlite), module.ListWriter()
-    else:
-        source, writer = module.BigQuerySource(), module.BigQueryWriter()
-    module.run(source, writer, chunk_blocks=args.chunk_blocks)
-
-
-def export_results(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default=config.OUT_DIR)
-    parser.add_argument("--replace", action="store_true",
-                        help="ignore what is already in --out and write only "
-                             "the months the working dataset holds")
-    args = parser.parse_args(argv)
-
-    print(f"writing to {args.out}/")
-    module.export_month(args.out, replace=args.replace)
-
-
-def export_onchain_fee(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out",
-                        default=os.path.join(config.DATA_DIR, module.FILENAME))
-    args = parser.parse_args(argv)
-
-    return module.export(args.out)
 
 
 def fetch_onchain_blocks(module, argv):
@@ -189,41 +127,23 @@ def export_onchain_revenue(module, argv):
     return module.export(args.out, raw_dir=args.raw_dir)
 
 
-def sanity_check(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--top", type=int, default=12,
-                        help="pools listed per month")
-    parser.add_argument("--months", type=int, default=12)
-    parser.add_argument("--all", action="store_true", help="every month")
+
+def run_bars(module, argv):
+    parser = argparse.ArgumentParser(
+        description="process 4,375-block bars, newest first, until the month's "
+                    "free tier would run out")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="report the next bar's scan and stop")
     args = parser.parse_args(argv)
 
-    module.attribution_quality()
-    module.monthly_shares(None if args.all else args.months, args.top)
-
-
-def validate_mempool(module, argv):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--sample", type=int, default=50)
-    parser.add_argument("--sleep", type=float, default=1.5,
-                        help="seconds between API calls")
-    parser.add_argument("--sensitivity", choices=["30", "50", "70"],
-                        default="50")
-    args = parser.parse_args(argv)
-
-    module.validate(args.sample, args.sleep, args.sensitivity)
-
+    return module.run(dry=args.dry_run)
 
 HANDLERS = {
     "fetch-ms": fetch_ms,
     "run-ms": run_ms,
-    "run-pipeline": run_pipeline,
-    "effective-fee": effective_fee,
-    "export-results": export_results,
-    "export-onchain-fee": export_onchain_fee,
     "fetch-onchain-blocks": fetch_onchain_blocks,
     "export-onchain-revenue": export_onchain_revenue,
-    "sanity-check": sanity_check,
-    "validate-mempool": validate_mempool,
+    "run-bars": run_bars,
 }
 
 

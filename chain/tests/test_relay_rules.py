@@ -5,7 +5,8 @@ import pytest
 import bqio
 import config
 
-SQL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sql")
+SQL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "non-relayable")
+WINDOW = {"scan_first": 0, "scan_last": 0, "first_month": "2024-01-01", "last_month": "2024-01-01"}
 
 FIXTURES_ENABLED = os.environ.get("BQ_FIXTURES") == "1"
 
@@ -57,9 +58,9 @@ DUST = {
 # --- lifting the step's own SQL -------------------------------------------
 
 def _fragment(alias):
-    sql = bqio.render(os.path.join(SQL_DIR, "01_tx_base.sql"))
+    sql = bqio.render(os.path.join(SQL_DIR, "tx_base.sql"), WINDOW)
     end = f"\n    ) AS {alias}"
-    assert end in sql, f"01_tx_base.sql no longer builds a `{alias}` struct"
+    assert end in sql, f"tx_base.sql no longer builds a `{alias}` struct"
     head = sql.split(end)[0]
     return head[head.rindex("\n    (\n") + 1:] + "\n    )"
 
@@ -179,15 +180,15 @@ def test_a_scriptsig_opening_with_a_real_opcode_is_not_push_only():
 #
 # Every rule below is gated on the release date of the Core version that
 # changed it, and only the rule in force on the day of the block is applied.
-# These run step 03's own SQL over an inline `tx_base`, so what is tested is
+# These run txs.sql over an inline `tx_base`, so what is tested is
 # the pipeline's text, not a description of it.
 
 TX_BASE_COLUMNS = [
     ("tx_hash", "STRING", "'tx'"),
     ("block_number", "INT64", "800000"),
     ("block_timestamp", "TIMESTAMP", "TIMESTAMP('2024-01-01')"),
-    ("block_month", "DATE", "DATE '2024-01-01'"),
     ("is_coinbase", "BOOL", "FALSE"),
+    ("is_pool_own", "BOOL", "FALSE"),
     ("fee", "INT64", "10000"),
     ("virtual_size", "INT64", "1000"),
     ("serialized_size", "INT64", "1000"),
@@ -215,7 +216,7 @@ def _tx_base_row(overrides):
 
 def reasons(*rows):
     fixture = "\n  UNION ALL ".join(_tx_base_row(r) for r in rows)
-    sql = bqio.render(os.path.join(SQL_DIR, "03_txs.sql"))
+    sql = bqio.render(os.path.join(SQL_DIR, "txs.sql"))
     body = sql[sql.index("\nAS\n") + 4:]
     body = body.replace(f"`{config.dst()}.tx_base`", f"(\n  {fixture}\n)")
     job, result = bqio.run(f"SELECT * FROM (\n{body}\n)", verbose=False)
@@ -226,7 +227,6 @@ def reasons(*rows):
 def at(date, **overrides):
     overrides.setdefault("tx_hash", f"'{date}'")
     overrides["block_timestamp"] = f"TIMESTAMP('{date}')"
-    overrides["block_month"] = f"DATE '{date[:8]}01'"
     return overrides
 
 
