@@ -1,8 +1,6 @@
--- On-chain miner revenue, one row per block, with the coinbase's raw payout
--- addresses and scriptSig. Pool naming happens afterwards in Python
+-- On-chain miner revenue for one bar, one row per block, with the coinbase's
+-- raw payout addresses and scriptSig. Pool naming happens afterwards in Python
 -- (`revenue.py`).
---
--- Reads `crypto_bitcoin.transactions` directly; no pipeline table is needed.
 --
 --   subsidy_sats        the schedule: 50 BTC halved every 210,000 blocks
 --   fee_sats            fees paid by the block's non-coinbase transactions
@@ -12,7 +10,6 @@ WITH scanned AS (
   SELECT
     t.block_number,
     t.block_timestamp,
-    t.block_timestamp_month AS block_month,
     IF(t.is_coinbase, 0, CAST(t.fee AS INT64)) AS fee_sats,
     IF(t.is_coinbase,
        ARRAY(SELECT DISTINCT a
@@ -20,14 +17,12 @@ WITH scanned AS (
              WHERE o.value > 0),
        ARRAY<STRING>[]) AS coinbase_addresses
   FROM `${src}.transactions` AS t
-  WHERE t.block_timestamp_month BETWEEN DATE '${start_month}' AND DATE '${end_month}'
-    AND t.block_timestamp >= TIMESTAMP('${start_date}')
-    AND t.block_timestamp <  TIMESTAMP('${end_date}')
+  WHERE t.block_timestamp_month BETWEEN DATE '${first_month}' AND DATE '${last_month}'
+    AND t.block_number BETWEEN ${first_block} AND ${last_block}
 ),
 per_block AS (
   SELECT
     block_number,
-    FORMAT_DATE('%Y-%m', ANY_VALUE(block_month))                 AS month,
     FORMAT_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', MIN(block_timestamp)) AS time,
     5000000000 >> DIV(block_number, 210000)                      AS subsidy_sats,
     SUM(fee_sats)                                                AS fee_sats,
@@ -41,5 +36,5 @@ SELECT
 FROM per_block AS p
 LEFT JOIN `${src}.blocks` AS b
   ON b.number = p.block_number
- AND b.timestamp_month BETWEEN DATE '${start_month}' AND DATE '${end_month}'
+ AND b.timestamp_month BETWEEN DATE '${first_month}' AND DATE '${last_month}'
 ORDER BY p.block_number

@@ -1,0 +1,272 @@
+[
+  {
+    "txid": "a734db39b25e04639f25096e788bc34e664a37a56b45c150f720f1f2e4583dfc",
+    "status": "completed",
+    "added": 1708956049,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 184,
+    "effectiveVsize": 181,
+    "feeDelta": 28000,
+    "blockHash": "000000000000000000021eeabbeae156f5e8709d28e31531879c98772b3ec9e3",
+    "blockHeight": 832135,
+    "bidBoost": 2358,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "a2b264fbdbbcc6aaa079fff0d5544e8c897bf57cbf82bf5deac87c8b147796bb",
+    "status": "completed",
+    "added": 1708945233,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 184,
+    "effectiveVsize": 181,
+    "feeDelta": 6000,
+    "blockHash": "00000000000000000000106f54ea6c40f24df13c383640ae14a33dbe17f43e53",
+    "blockHeight": 832123,
+    "bidBoost": 2599,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "d794d5d5c1aac7ff813841e55cbd0c582a222e5cc319c721453c592dd6534bca",
+    "status": "completed",
+    "added": 1708632303,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 551,
+    "effectiveVsize": 110,
+    "feeDelta": 10000,
+    "blockHash": "00000000000000000001b47bce3adb10379b1f1194a2e83752eede5ea77af1b7",
+    "blockHeight": 831579,
+    "bidBoost": 2089,
+    "boostVersion": "v1",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "8fc266d007b31baceff95e278de25ea8d2fd41d5d5f321e1d7b75475e1426150",
+    "status": "completed",
+    "added": 1710842242,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 6986,
+    "effectiveVsize": 606,
+    "feeDelta": 90000,
+    "blockHash": "000000000000000000015196ea61074d4acadb829207329519116c5a1f14aa86",
+    "blockHeight": 835341,
+    "bidBoost": 6440,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "90210458f2926d48deb164a4811b087b866620700f86e428e12fc36988701c1a",
+    "status": "completed",
+    "added": 1710829396,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 1785,
+    "effectiveVsize": 508,
+    "feeDelta": 50000,
+    "blockHash": "0000000000000000000107263c014498c08d0e15694c706ece1f2b59e6dffe6e",
+    "blockHeight": 835329,
+    "bidBoost": 8404,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "e72dc1da3a569609c1b53728af65d50aa43459ee77c049cd6bd9da5babf8e748",
+    "status": "completed",
+    "added": 1710818608,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 354,
+    "effectiveVsize": 110,
+    "feeDelta": 6000,
+    "blockHash": "000000000000000000014fe324326c3355738764fe0a284a0cca3cb224278c53",
+    "blockHeight": 835310,
+    "bidBoost": 2298,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "d4f87b63d220eb03bd6c1b0b82176b45b53d842fa13799a418e3b867d7670d1f",
+    "status": "completed",
+    "added": 1710583956,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 180,
+    "effectiveVsize": 178,
+    "feeDelta": 4500,
+    "blockHash": "00000000000000000000ccbdea6e13eb9d3a25bd0088606f2d7c64f557979135",
+    "blockHeight": 834910,
+    "bidBoost": 2027,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "f19cfc8b8f0a9bcd4e8067525e949cb8d7e3a98abc8bef9edb4ed70d1288d9a5",
+    "status": "completed",
+    "added": 1710234967,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 1031,
+    "effectiveVsize": 448,
+    "feeDelta": 35000,
+    "blockHash": "00000000000000000001c7c71a31b82ee45fbb15ff39c7b13b53331cc76e6b25",
+    "blockHeight": 834341,
+    "bidBoost": 5689,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "7d7f7380f942965cd559302b187ab42cfdfbc1f7c1310d0c8974200f6d578d5f",
+    "status": "completed",
+    "added": 1710148743,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 112,
+    "effectiveVsize": 110,
+    "feeDelta": 6000,
+    "blockHash": "000000000000000000028bf3b16954fde79ca92ffe124dcadf692d8052d23f21",
+    "blockHeight": 834187,
+    "bidBoost": 2241,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "0060336b9c6a938622926d91a822c85129477a635db779c09033319b1602b2c7",
+    "status": "completed",
+    "added": 1710059701,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 112,
+    "effectiveVsize": 110,
+    "feeDelta": 3500,
+    "blockHash": "00000000000000000000339e94722213a1ee4dfbac7fc6988533921273c6844e",
+    "blockHeight": 834022,
+    "bidBoost": 1442,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "5c04f7715d78d4d87fda9b40b6dbff61705d5db9f95dff3304593e5fb50f067d",
+    "status": "completed",
+    "added": 1709903168,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 371,
+    "effectiveVsize": 368,
+    "feeDelta": 20000,
+    "blockHash": "0000000000000000000355d6602ed3e8406523b8f304a472b6213e58c3ef782b",
+    "blockHeight": 833744,
+    "bidBoost": 8849,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "5b0d6fe6f805fee0f40fa5c70342512f4c91ed1271320acad14c845f08975d66",
+    "status": "completed",
+    "added": 1709787402,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 1045,
+    "effectiveVsize": 208,
+    "feeDelta": 6000,
+    "blockHash": "0000000000000000000223f9f2622d137c0c1725ed3c42d26377a18689e34242",
+    "blockHeight": 833517,
+    "bidBoost": 1668,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "2a41d09744c30898f210201d6d3ec44a9b8126c1cea6c0393e150fdda936ad92",
+    "status": "completed",
+    "added": 1709731150,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 473,
+    "effectiveVsize": 110,
+    "feeDelta": 35000,
+    "blockHash": "00000000000000000003825d93d7e906e236d33e51849dbfd94b2e06eb47ce2e",
+    "blockHeight": 833409,
+    "bidBoost": 4511,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "7ce64084ec366cded886aecd7674d6c86cf615e4113460cbf56e9ea412d7a5ce",
+    "status": "completed",
+    "added": 1709660001,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 534,
+    "effectiveVsize": 110,
+    "feeDelta": 35000,
+    "blockHash": "000000000000000000021b5d92fc5e79db15a84575cc838819d1e93d12c1ba93",
+    "blockHeight": 833292,
+    "bidBoost": 9537,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  },
+  {
+    "txid": "65b1e67a582ee41daca2e074b0937969e436ca1be01c4ef7534fbae757103150",
+    "status": "completed",
+    "added": 1709554064,
+    "lastUpdated": 1782884837,
+    "effectiveFee": 5852,
+    "effectiveVsize": 154,
+    "feeDelta": 7500,
+    "blockHash": "00000000000000000002bf67ec1493c9f274604a9a7a97e80cb3aa165f65f62c",
+    "blockHeight": 833100,
+    "bidBoost": 2905,
+    "boostVersion": "v2",
+    "pools": [
+      111
+    ],
+    "minedByPoolUniqueId": 111,
+    "canceled": 0
+  }
+]

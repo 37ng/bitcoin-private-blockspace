@@ -7,10 +7,16 @@ from typing import TypeAlias, TypedDict, cast
 
 import requests
 
+from fetch_ms import fetch
+
 POOL_URL = "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json"
 DATA_DIR = Path(__file__).parent / "data"
 ONCHAIN_PATH = Path(__file__).parents[1] / "chain" / "onchain" / "onchain_revenue_by_height.json"
 OUTPUT_PATH = Path(__file__).parents[1] / "data" / "mempool_space_by_height.json"
+# the first bar wholly inside the history, which starts 2023-12-04
+FIRST_BLOCK = 822_500
+# an acceleration is listed by the time it was added; none waited 5 days
+ADDED_BEFORE_BAR = 7 * 86400
 HEADERS = {"User-Agent": "bitcoin-private-blockspace/1.0 (research)"}
 TIMEOUT = 30
 
@@ -58,59 +64,59 @@ def fetch_pool_names() -> dict[int, str]:
     return pool_names
 
 
-def read_completed(data_dir: Path) -> list[dict]:
-    records = []
-    for path in sorted(data_dir.glob("*.json")):
-        content = path.read_text()
-        if not content.strip():
-            continue
-        records += [record for record in json.loads(content)
-                    if "completed" in str(record.get("status", ""))
-                    and record.get("blockHeight") is not None]
+def completed(records: list[dict]) -> list[dict]:
+    return [record for record in records
+            if "completed" in str(record.get("status", ""))]
+
+
+def bar_records(bar: dict, data_dir: Path) -> list[dict]:
+    path = data_dir / f"{bar['first_block']}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    records = [record for record in fetch(bar["first_time"] - ADDED_BEFORE_BAR,
+                                          bar["last_time"] + 1)
+               if record.get("blockHeight") is not None
+               and bar["first_block"] <= record["blockHeight"] <= bar["last_block"]]
+    data_dir.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(records, indent=2) + "\n")
     return records
 
 
-def aggregate_pool_fees(
-        records: list[dict],
-        onchain: dict,
-        pool_names: dict[int, str],
-) -> list[Bar]:
-    heights = [record["blockHeight"] for record in records]
-    if not heights:
-        return []
-    first_height, last_height = min(heights), max(heights)
-    size = onchain["bar_blocks"]
-    covered = [bar for bar in onchain["bars"]
-               if bar["first_block"] >= first_height
-               and bar["last_block"] <= last_height]
-    totals = {bar["first_block"]: defaultdict(int) for bar in covered}
-    for record in records:
+def aggregate_bar(bar: dict, records: list[dict],
+                  pool_names: dict[int, str]) -> Bar:
+    totals: defaultdict[str, int] = defaultdict(int)
+    for record in completed(records):
         pool_name = pool_names.get(record.get("minedByPoolUniqueId"))
-        if pool_name is None:
-            continue
-        first_block = record["blockHeight"] // size * size
-        if first_block in totals:
-            totals[first_block][pool_name] += record.get("bidBoost") or 0
+        if pool_name is not None:
+            totals[pool_name] += record.get("bidBoost") or 0
+    pools = dict(sorted(totals.items(), key=lambda item: item[1], reverse=True))
+    return cast(Bar, {key: bar[key] for key in BAR_KEYS}
+                | {"pools": pools, "sum": sum(pools.values())})
 
-    result: list[Bar] = []
-    for bar in covered:
-        pools = dict(sorted(totals[bar["first_block"]].items(),
-                            key=lambda item: item[1], reverse=True))
-        result.append({key: bar[key] for key in BAR_KEYS}
-                      | {"pools": pools, "sum": sum(pools.values())})
-    return result
+
+def missing_bars(onchain: dict, bars: list[Bar]) -> list[dict]:
+    after = bars[-1]["first_block"] if bars else FIRST_BLOCK - 1
+    return [bar for bar in onchain["bars"] if bar["first_block"] > after]
 
 
 def run(data_dir: Path = DATA_DIR,
         output_path: Path = OUTPUT_PATH,
         onchain_path: Path = ONCHAIN_PATH) -> None:
     onchain = json.loads(onchain_path.read_text())
-    bars = aggregate_pool_fees(read_completed(data_dir), onchain,
-                               fetch_pool_names())
-    payload = {"source": "mempool.space accelerator history (bidBoost)",
-               "pools_source": POOL_URL,
-               "unit": "satoshis",
-               "bar_blocks": onchain["bar_blocks"],
-               "bars": bars}
-    output_path.write_text(json.dumps(payload, indent=2) + "\n")
+    bars: list[Bar] = (json.loads(output_path.read_text())["bars"]
+                       if output_path.exists() else [])
+    todo = missing_bars(onchain, bars)
+    print(f"{len(bars)} bars in {output_path}; {len(todo)} to add")
+    if not todo:
+        return
+    pool_names = fetch_pool_names()
+    for bar in todo:
+        print(f"bar {bar['first_block']}-{bar['last_block']}")
+        bars.append(aggregate_bar(bar, bar_records(bar, data_dir), pool_names))
+        payload = {"source": "mempool.space accelerator history (bidBoost)",
+                   "pools_source": POOL_URL,
+                   "unit": "satoshis",
+                   "bar_blocks": onchain["bar_blocks"],
+                   "bars": bars}
+        output_path.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"wrote {output_path}")

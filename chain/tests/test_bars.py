@@ -12,7 +12,9 @@ BARS = [
     {"first_block": 4375, "last_block": 8749, "blocks": 4375,
      "first_time": 1233000600, "last_time": 1235700000},
 ]
-SQL_FILES = sorted(glob.glob(os.path.join(bars.HERE, "*", "*.sql")))
+# chain/onchain/ renders its own SQL (revenue.render), with its own values.
+SQL_FILES = sorted(p for p in glob.glob(os.path.join(bars.HERE, "*", "*.sql"))
+                   if os.path.basename(os.path.dirname(p)) != "onchain")
 
 
 def test_window_reaches_past_the_bar_for_the_neighbours():
