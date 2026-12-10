@@ -1,4 +1,5 @@
--- Relayable transactions whose effective fee rate is below the block's floor,
+-- Relayable transactions whose effective fee rate is below ${assumed_share} x the
+-- block's floor,
 -- the pool's own left out. payment: (floor - effective rate) x vsize.
 SELECT
   block_number,
@@ -20,6 +21,6 @@ FROM (
   WHERE t.block_number BETWEEN ${first_block} AND ${last_block}
     AND NOT t.is_coinbase AND NOT t.is_pool_own AND n.tx_hash IS NULL
 )
-WHERE rate < floor_fee_rate
+WHERE rate < ${assumed_share} * floor_fee_rate
 GROUP BY block_number
 ORDER BY block_number

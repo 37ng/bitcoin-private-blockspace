@@ -121,6 +121,8 @@ MAX_STANDARD_SCRIPTSIG_SIZE = 1_650
 # The floor of a block is derived from its neighbours, never from itself.
 NEIGHBOUR_OFFSETS = (-3, -2, -1, 1, 2, 3)
 FLOOR_PERCENTILE = 0.05
+# assumed: effective fee rate under this share of the floor
+ASSUMED_SHARE = 0.5
 
 # --- Pipeline mechanics --------------------------------------------------
 
@@ -174,5 +176,6 @@ def template_vars() -> dict:
         "bare_multisig_max_n": BARE_MULTISIG_MAX_N,
         "max_standard_scriptsig_size": MAX_STANDARD_SCRIPTSIG_SIZE,
         "floor_percentile": FLOOR_PERCENTILE,
+        "assumed_share": ASSUMED_SHARE,
         "neighbour_offsets": ", ".join(str(o) for o in NEIGHBOUR_OFFSETS),
     }
