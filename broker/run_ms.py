@@ -1,4 +1,4 @@
-# Process mempool.space API data to produce monthly aggregates.
+# Process mempool.space API data into the onchain 4,375-block bars.
 
 import json
 from collections import defaultdict
@@ -9,9 +9,8 @@ import requests
 
 POOL_URL = "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json"
 DATA_DIR = Path(__file__).parent / "data"
-MONTH_OUTPUT_PATH = Path(__file__).parents[1] / "data" / "mempool_space_by_month.json"
-# mempool.space history starts 2023-12-04; 2024-01 is the first full month.
-FIRST_MONTH = "2024-01"
+ONCHAIN_PATH = Path(__file__).parents[1] / "chain" / "onchain" / "onchain_revenue_by_height.json"
+OUTPUT_PATH = Path(__file__).parents[1] / "data" / "mempool_space_by_height.json"
 HEADERS = {"User-Agent": "bitcoin-private-blockspace/1.0 (research)"}
 TIMEOUT = 30
 
@@ -24,9 +23,17 @@ class PoolEntry(TypedDict, total=False):
 PoolNamesResponse: TypeAlias = dict[str, PoolEntry] | list[PoolEntry]
 
 
-class MonthlyFeeDeltas(TypedDict):
+class Bar(TypedDict):
+    first_block: int
+    last_block: int
+    blocks: int
+    first_time: int
+    last_time: int
     pools: dict[str, int]
     sum: int
+
+
+BAR_KEYS = ("first_block", "last_block", "blocks", "first_time", "last_time")
 
 
 def fetch_pool_names() -> dict[int, str]:
@@ -51,40 +58,59 @@ def fetch_pool_names() -> dict[int, str]:
     return pool_names
 
 
-def aggregate_pool_fees(
-        data_dir: Path,
-        pool_names: dict[int, str],
-        first_month: str = FIRST_MONTH,
-) -> dict[str, MonthlyFeeDeltas]:
-    monthly_totals: dict[str, defaultdict[str, int]] = {}
+def read_completed(data_dir: Path) -> list[dict]:
+    records = []
     for path in sorted(data_dir.glob("*.json")):
-        month = path.stem
-        if month < first_month:
-            continue
-        monthly_totals[month] = defaultdict(int)
         content = path.read_text()
         if not content.strip():
             continue
-        records = json.loads(content)
-        for record in records:
-            if "completed" not in str(record.get("status", "")):
-                continue
-            pool_name = pool_names.get(record.get("minedByPoolUniqueId"))
-            if pool_name is None:
-                continue
-            fee_delta = record.get("feeDelta") or 0
-            monthly_totals[month][pool_name] += fee_delta
+        records += [record for record in json.loads(content)
+                    if "completed" in str(record.get("status", ""))
+                    and record.get("blockHeight") is not None]
+    return records
 
-    by_month: dict[str, MonthlyFeeDeltas] = {}
-    for month, totals in monthly_totals.items():
-        pools = dict(sorted(totals.items(), key=lambda item: item[1],
-                            reverse=True))
-        by_month[month] = {"pools": pools, "sum": sum(pools.values())}
-    return by_month
+
+def aggregate_pool_fees(
+        records: list[dict],
+        onchain: dict,
+        pool_names: dict[int, str],
+) -> list[Bar]:
+    heights = [record["blockHeight"] for record in records]
+    if not heights:
+        return []
+    first_height, last_height = min(heights), max(heights)
+    size = onchain["bar_blocks"]
+    covered = [bar for bar in onchain["bars"]
+               if bar["first_block"] >= first_height
+               and bar["last_block"] <= last_height]
+    totals = {bar["first_block"]: defaultdict(int) for bar in covered}
+    for record in records:
+        pool_name = pool_names.get(record.get("minedByPoolUniqueId"))
+        if pool_name is None:
+            continue
+        first_block = record["blockHeight"] // size * size
+        if first_block in totals:
+            totals[first_block][pool_name] += record.get("bidBoost") or 0
+
+    result: list[Bar] = []
+    for bar in covered:
+        pools = dict(sorted(totals[bar["first_block"]].items(),
+                            key=lambda item: item[1], reverse=True))
+        result.append({key: bar[key] for key in BAR_KEYS}
+                      | {"pools": pools, "sum": sum(pools.values())})
+    return result
 
 
 def run(data_dir: Path = DATA_DIR,
-        month_output_path: Path = MONTH_OUTPUT_PATH) -> None:
-    by_month = aggregate_pool_fees(data_dir, fetch_pool_names())
-    month_output_path.write_text(json.dumps(by_month, indent=2) + "\n")
-    print(f"wrote {month_output_path}")
+        output_path: Path = OUTPUT_PATH,
+        onchain_path: Path = ONCHAIN_PATH) -> None:
+    onchain = json.loads(onchain_path.read_text())
+    bars = aggregate_pool_fees(read_completed(data_dir), onchain,
+                               fetch_pool_names())
+    payload = {"source": "mempool.space accelerator history (bidBoost)",
+               "pools_source": POOL_URL,
+               "unit": "satoshis",
+               "bar_blocks": onchain["bar_blocks"],
+               "bars": bars}
+    output_path.write_text(json.dumps(payload, indent=2) + "\n")
+    print(f"wrote {output_path}")
