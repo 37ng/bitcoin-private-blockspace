@@ -1,10 +1,7 @@
--- Step 03: the transaction table the analysis runs on.
+-- The in-block CPFP graph: an input that spends a transaction confirmed in
+-- the same block is an edge from child to parent.
 --
--- Two things happen here. First the in-block CPFP graph is built: an input
--- that spends a transaction confirmed in the same block is an edge from child
--- to parent. Step 04 groups those edges into packages in Python.
---
--- Second, each transaction is tested against the relay policy of its own day.
+-- Each transaction is also tested against the relay policy of its own day.
 -- A transaction a default node would refuse to relay could not have reached a
 -- miner through the public mempool, so it never entered the public auction and
 -- must not be counted as a discount later. Every test uses the rule in force
@@ -36,20 +33,14 @@
 -- network too. Only a sub-minimum transaction with no paying in-block child is
 -- unambiguously non-relayable, so that is what `nonrelay_sub_minrelay` records.
 --
--- `nonrelay_ancestor_limit` needs the ancestor closure of the CPFP graph, which
--- only exists once step 04 has built the packages. It is created FALSE here
--- and filled by step 04d, which is also the only step allowed to add to
--- `is_nonrelayable` afterwards.
+-- The ancestor limit needs the CPFP packages and is tested in
+-- nonrelayable.sql.
 CREATE OR REPLACE TABLE `${dst}.txs`
-PARTITION BY block_month
 CLUSTER BY block_number
-OPTIONS (
-  description = "Per-transaction facts, non-relayable reasons, CPFP parents, and effective fee rate."
-)
 AS
 WITH base AS (
   SELECT
-    tx_hash, block_number, block_timestamp, block_month, is_coinbase,
+    tx_hash, block_number, block_timestamp, is_coinbase, is_pool_own,
     fee, virtual_size, serialized_size, version, input_hashes,
     bare_multisig_max_n, op_return_count, op_return_max_bytes,
     op_return_total_bytes, nonstandard_outputs, dust_outputs,
@@ -117,15 +108,12 @@ with_reasons AS (
     COALESCE(c.child_count, 0) AS child_count,
     COALESCE(c.has_paying_child, FALSE) AS has_paying_child,
     (p.tx_hash IS NOT NULL) AS has_in_block_parent,
-    -- true when the transaction has any relative in its own block, so step 04
-    -- reads only these rows into Python
+    -- only these rows go to the union-find in Python
     (p.tx_hash IS NOT NULL OR c.tx_hash IS NOT NULL) AS in_package,
 
     -- Non-relayable reasons. A coinbase transaction never has one: it is
     -- never relayed and never bids for space. Every reason is COALESCEd to
-    -- FALSE, so a missing field in the source can only under-report -- a NULL
-    -- reaching `is_nonrelayable` would quietly drop the transaction from the
-    -- denominator in step 07b.
+    -- FALSE, so a missing field in the source can only under-report.
     COALESCE(NOT b.is_coinbase AND b.nonstandard_outputs > 0, FALSE)
       AS nonrelay_nonstandard_script,
     COALESCE(NOT b.is_coinbase AND b.bare_multisig_max_n > ${bare_multisig_max_n}, FALSE)
@@ -183,25 +171,14 @@ SELECT
   tx_hash,
   block_number,
   block_timestamp,
-  block_month,
   is_coinbase,
+  is_pool_own,
   fee,
   virtual_size,
-  serialized_size,
   version,
   raw_fee_rate,
-  min_relay_rate,
-  bare_multisig_max_n,
-  op_return_count,
-  op_return_max_bytes,
-  op_return_total_bytes,
-  nonstandard_outputs,
-  dust_outputs,
-  max_scriptsig_bytes,
   parent_hashes,
-  child_count,
-  has_paying_child,
-  has_in_block_parent,
+  in_package,
 
   nonrelay_nonstandard_script,
   nonrelay_bare_multisig,
@@ -215,26 +192,9 @@ SELECT
   nonrelay_scriptsig_size,
   nonrelay_scriptsig_nonpush,
   nonrelay_sub_minrelay,
-  -- Filled by step 04d, once the CPFP packages exist.
-  FALSE AS nonrelay_ancestor_limit,
 
   (nonrelay_nonstandard_script OR nonrelay_bare_multisig OR nonrelay_op_return
    OR nonrelay_multi_op_return OR nonrelay_dust OR nonrelay_version OR nonrelay_truc
    OR nonrelay_oversized OR nonrelay_undersized OR nonrelay_scriptsig_size
-   OR nonrelay_scriptsig_nonpush OR nonrelay_sub_minrelay) AS is_nonrelayable,
-
-  in_package,
-
-  -- A transaction with no in-block relative is its own package, so its
-  -- effective rate is already known and is written here. Step 05 fills the
-  -- rest from the union-find output. Coinbase stays NULL: it pays no fee and
-  -- is excluded from every fee-rate statistic.
-  IF(NOT in_package AND NOT is_coinbase, raw_fee_rate, NULL) AS effective_fee_rate,
-  IF(NOT in_package AND NOT is_coinbase, tx_hash, NULL) AS package_id,
-  IF(NOT in_package AND NOT is_coinbase, 1, NULL) AS package_tx_count,
-
-  -- the low-fee columns, filled by step 06b
-  CAST(NULL AS BOOL) AS low_fee_30,
-  CAST(NULL AS BOOL) AS low_fee_50,
-  CAST(NULL AS BOOL) AS low_fee_70
+   OR nonrelay_scriptsig_nonpush OR nonrelay_sub_minrelay) AS is_nonrelayable
 FROM with_reasons

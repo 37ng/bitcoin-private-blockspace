@@ -7,12 +7,6 @@ PROJECT = os.environ.get("BQ_PROJECT", "bitcoin-private-blockspace")
 DATASET = os.environ.get("BQ_DATASET", "blockspace")
 LOCATION = os.environ.get("BQ_LOCATION", "US")
 
-# The mempool.space history comes from its API, not the
-# `crypto_bitcoin` public dataset, and it is slow to (re)crawl. It lives in
-# its own dataset so `delete_dataset.py` -- which drops `DATASET` between
-# months -- can never take it out with the disposable pipeline tables.
-MS_DATASET = os.environ.get("BQ_MS_DATASET", "ms")
-
 SOURCE = "bigquery-public-data.crypto_bitcoin"
 
 # --- Study window --------------------------------------------------------
@@ -22,11 +16,6 @@ SOURCE = "bigquery-public-data.crypto_bitcoin"
 START_DATE = os.environ.get("START_DATE", "2024-01-01")
 # Open-ended by default: "now" is whatever the public dataset holds.
 END_DATE = os.environ.get("END_DATE", "2100-01-01")
-
-# The source dataset is partitioned by month, and the pipeline aggregates by
-# month. So a run should cover exactly one month: set MONTH (env var) or pass
-# `--month YYYY-MM` to `main.py run-pipeline`.
-MONTH = os.environ.get("MONTH")
 
 
 def month_of(date_str: str) -> str:
@@ -46,9 +35,6 @@ def set_month(month_str: str) -> None:
     end = f"{year + (month // 12)}-{month % 12 + 1:02d}-01"
     set_window(start, end)
 
-
-if MONTH:
-    set_month(MONTH)
 
 # --- Policy dates and standardness limits --------------------------------
 # A transaction is "non-relayable" when a default-configured node of the day
@@ -130,82 +116,29 @@ BARE_MULTISIG_MAX_N = 3
 # The scriptSig of every input must fit in this, and must be push-only.
 MAX_STANDARD_SCRIPTSIG_SIZE = 1_650
 
-# --- Block floor and fullness --------------------------------------------
+# --- Block floor ---------------------------------------------------------
 
 # The floor of a block is derived from its neighbours, never from itself.
 NEIGHBOUR_OFFSETS = (-3, -2, -1, 1, 2, 3)
 FLOOR_PERCENTILE = 0.05
 
-# A block is weight-full at or above this weight. The maximum is 4,000,000 WU
-# but a block cannot always fit one more transaction, so the test has slack.
-BLOCK_WEIGHT_FULL = 3_900_000
-# ...and it counts as full only when demand was sustained around it.
-FULL_NEIGHBOURS_REQUIRED = 4  # of the 6 neighbours
-
-# --- Low-fee sensitivity --------------------------------------------------
-
-SENSITIVITIES = (0.3, 0.5, 0.7)
-FULLNESS_GRID = (3_850_000, 3_900_000, 3_950_000)
-
-PRIMARY_SENSITIVITY = 0.5  # headline number; always report the grid with it
-
-# --- Revenue bands -------------------------------------------------------
-# The two bounds on what low-fee space was worth. See `07_revenue_bands.sql`
-# for what each band means. They live here because step 07 and step 07c both
-# compute them, and a formula written twice is a formula that drifts.
-#
-# Both expressions assume the step aliases `txs` as `t` and `blocks` as `b`.
-LOWER_BAND_SATS = ("GREATEST(b.floor_fee_rate - t.effective_fee_rate, 0)"
-                   " * t.virtual_size")
-UPPER_BAND_SATS = "b.median_fee_rate * t.virtual_size"
-
-# A full block with no floor can hold no low-fee transaction, so it belongs in
-# no denominator. `is_full` is set from weight and neighbour count alone and
-# does not imply a floor, so every share must test for both.
-FULL_AND_PRICED = "b.is_full AND b.floor_fee_rate IS NOT NULL"
-
-# The space every low-fee share is measured against. The low-fee test never
-# fires on non-relayable traffic (step 06b): it never entered the public
-# auction, so its price says nothing about a discount. Space that can never
-# reach the numerator would only deflate the share, so it stays out of the
-# denominator too. Step 08 applies the same three tests under its own aliases.
-LOW_FEE_DENOMINATOR = FULL_AND_PRICED + " AND NOT t.is_nonrelayable"
-
 # --- Pipeline mechanics --------------------------------------------------
-
-# Blocks per chunk when the union-find step streams transactions to Python.
-UNIONFIND_CHUNK_BLOCKS = int(os.environ.get("UNIONFIND_CHUNK_BLOCKS", "5000"))
-# Package rows held in memory before a load job is sent.
-UNIONFIND_FLUSH_ROWS = int(os.environ.get("UNIONFIND_FLUSH_ROWS", "1000000"))
 
 # Price used only to print an estimate before a run. BigQuery on-demand
 # pricing, US multi-region, USD per TiB scanned.
 USD_PER_TIB = 6.25
+FREE_TIER_BYTES = 1024 ** 4
 
 OUT_DIR = os.environ.get("OUT_DIR", "out")
-CACHE_DIR = os.environ.get("CACHE_DIR", ".cache")
-
-# `out/` and `.cache/` are working directories and are gitignored. `data/` is
-# not: it holds the small, checked-in files that the write-up and any chart
-# read, so a reader can reproduce a figure without BigQuery credentials. It is
-# resolved from this file rather than the working directory, so a script run
-# from anywhere writes to the same place.
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.environ.get("DATA_DIR", os.path.join(REPO_ROOT, "data"))
 
 
 def dst() -> str:
     return f"{PROJECT}.{DATASET}"
 
 
-def ms_dst() -> str:
-    return f"{PROJECT}.{MS_DATASET}"
-
-
 def template_vars() -> dict:
     return {
         "dst": dst(),
-        "ms_dst": ms_dst(),
         "src": SOURCE,
         "start_date": START_DATE,
         "start_month": month_of(START_DATE),
@@ -241,17 +174,5 @@ def template_vars() -> dict:
         "bare_multisig_max_n": BARE_MULTISIG_MAX_N,
         "max_standard_scriptsig_size": MAX_STANDARD_SCRIPTSIG_SIZE,
         "floor_percentile": FLOOR_PERCENTILE,
-        "block_weight_full": BLOCK_WEIGHT_FULL,
-        "full_neighbours_required": FULL_NEIGHBOURS_REQUIRED,
         "neighbour_offsets": ", ".join(str(o) for o in NEIGHBOUR_OFFSETS),
-        "sens_low": SENSITIVITIES[0],
-        "sens_mid": SENSITIVITIES[1],
-        "sens_high": SENSITIVITIES[2],
-        "primary_sensitivity": PRIMARY_SENSITIVITY,
-        "sensitivity_grid": ", ".join(str(s) for s in SENSITIVITIES),
-        "fullness_grid": ", ".join(str(w) for w in FULLNESS_GRID),
-        "lower_band_sats": LOWER_BAND_SATS,
-        "upper_band_sats": UPPER_BAND_SATS,
-        "full_and_priced": FULL_AND_PRICED,
-        "low_fee_denominator": LOW_FEE_DENOMINATOR,
     }
