@@ -85,11 +85,11 @@ def run_ms(module, argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path,
                         default=module.DATA_DIR)
-    parser.add_argument("--month-out", type=Path,
-                        default=module.MONTH_OUTPUT_PATH)
+    parser.add_argument("--out", type=Path,
+                        default=module.OUTPUT_PATH)
     args = parser.parse_args(argv)
 
-    module.run(args.data_dir, args.month_out)
+    module.run(args.data_dir, args.out)
 
 
 def run_pipeline(module, argv):

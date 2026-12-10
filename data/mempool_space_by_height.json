@@ -1,0 +1,646 @@
+{
+  "source": "mempool.space accelerator history (bidBoost)",
+  "pools_source": "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json",
+  "unit": "satoshis",
+  "bar_blocks": 4375,
+  "bars": [
+    {
+      "first_block": 822500,
+      "last_block": 826874,
+      "blocks": 4375,
+      "first_time": 1703301648,
+      "last_time": 1705949815,
+      "pools": {
+        "Foundry USA": 6615751
+      },
+      "sum": 6615751
+    },
+    {
+      "first_block": 826875,
+      "last_block": 831249,
+      "blocks": 4375,
+      "first_time": 1705950050,
+      "last_time": 1708426800,
+      "pools": {
+        "Foundry USA": 226482480
+      },
+      "sum": 226482480
+    },
+    {
+      "first_block": 831250,
+      "last_block": 835624,
+      "blocks": 4375,
+      "first_time": 1708427598,
+      "last_time": 1710994388,
+      "pools": {
+        "Foundry USA": 63057
+      },
+      "sum": 63057
+    },
+    {
+      "first_block": 835625,
+      "last_block": 839999,
+      "blocks": 4375,
+      "first_time": 1710994612,
+      "last_time": 1713571533,
+      "pools": {
+        "Foundry USA": 4968868
+      },
+      "sum": 4968868
+    },
+    {
+      "first_block": 840000,
+      "last_block": 844374,
+      "blocks": 4375,
+      "first_time": 1713571767,
+      "last_time": 1716253763,
+      "pools": {
+        "Foundry USA": 1111806
+      },
+      "sum": 1111806
+    },
+    {
+      "first_block": 844375,
+      "last_block": 848749,
+      "blocks": 4375,
+      "first_time": 1716254440,
+      "last_time": 1718885236,
+      "pools": {
+        "Foundry USA": 506633,
+        "SpiderPool": 94074
+      },
+      "sum": 600707
+    },
+    {
+      "first_block": 848750,
+      "last_block": 853124,
+      "blocks": 4375,
+      "first_time": 1718885692,
+      "last_time": 1721520591,
+      "pools": {
+        "Foundry USA": 1186234,
+        "SpiderPool": 80236,
+        "MARA Pool": 53811,
+        "SBI Crypto": 5166,
+        "OCEAN": 797
+      },
+      "sum": 1326244
+    },
+    {
+      "first_block": 853125,
+      "last_block": 857499,
+      "blocks": 4375,
+      "first_time": 1721521119,
+      "last_time": 1724088995,
+      "pools": {
+        "Foundry USA": 689541,
+        "SpiderPool": 133159,
+        "MARA Pool": 89031,
+        "SBI Crypto": 35682
+      },
+      "sum": 947413
+    },
+    {
+      "first_block": 857500,
+      "last_block": 861874,
+      "blocks": 4375,
+      "first_time": 1724089128,
+      "last_time": 1726683371,
+      "pools": {
+        "Foundry USA": 3381994,
+        "SBI Crypto": 298119,
+        "MARA Pool": 94907,
+        "SpiderPool": 53067,
+        "F2Pool": 19873,
+        "OCEAN": 733,
+        "AntPool": 288
+      },
+      "sum": 3848981
+    },
+    {
+      "first_block": 861875,
+      "last_block": 866249,
+      "blocks": 4375,
+      "first_time": 1726683555,
+      "last_time": 1729287846,
+      "pools": {
+        "AntPool": 4089801,
+        "Foundry USA": 2629106,
+        "SpiderPool": 909318,
+        "F2Pool": 874955,
+        "Binance Pool": 756046,
+        "MARA Pool": 581627,
+        "Luxor": 521164,
+        "Braiins Pool": 496945,
+        "CloverPool": 110501,
+        "SBI Crypto": 38314,
+        "ULTIMUSPOOL": 23230,
+        "Poolin": 12100,
+        "WhitePool": 8495,
+        "OCEAN": 0
+      },
+      "sum": 11051602
+    },
+    {
+      "first_block": 866250,
+      "last_block": 870624,
+      "blocks": 4375,
+      "first_time": 1729287913,
+      "last_time": 1731795194,
+      "pools": {
+        "Foundry USA": 3611669,
+        "AntPool": 3035229,
+        "F2Pool": 1423835,
+        "MARA Pool": 928428,
+        "Poolin": 911711,
+        "Binance Pool": 599883,
+        "SpiderPool": 354706,
+        "Braiins Pool": 235912,
+        "Luxor": 138850,
+        "ULTIMUSPOOL": 123242,
+        "SBI Crypto": 71829,
+        "CloverPool": 21816,
+        "WhitePool": 6861,
+        "OCEAN": 153
+      },
+      "sum": 11464124
+    },
+    {
+      "first_block": 870625,
+      "last_block": 874999,
+      "blocks": 4375,
+      "first_time": 1731796572,
+      "last_time": 1734351100,
+      "pools": {
+        "AntPool": 3043096,
+        "F2Pool": 1872373,
+        "Foundry USA": 1509916,
+        "SpiderPool": 338329,
+        "Luxor": 239752,
+        "Braiins Pool": 178206,
+        "CloverPool": 111919,
+        "Binance Pool": 73947,
+        "WhitePool": 48986,
+        "MARA Pool": 46282,
+        "ULTIMUSPOOL": 18115,
+        "Poolin": 16749,
+        "SBI Crypto": 13472,
+        "OCEAN": 0
+      },
+      "sum": 7511142
+    },
+    {
+      "first_block": 875000,
+      "last_block": 879374,
+      "blocks": 4375,
+      "first_time": 1734351798,
+      "last_time": 1736954369,
+      "pools": {
+        "AntPool": 291876,
+        "Foundry USA": 273203,
+        "F2Pool": 170373,
+        "SpiderPool": 128033,
+        "SBI Crypto": 73055,
+        "Braiins Pool": 49544,
+        "Luxor": 21216,
+        "WhitePool": 10163,
+        "Binance Pool": 7066,
+        "Poolin": 2852,
+        "MARA Pool": 2800,
+        "CloverPool": 950,
+        "ULTIMUSPOOL": 701
+      },
+      "sum": 1031832
+    },
+    {
+      "first_block": 879375,
+      "last_block": 883749,
+      "blocks": 4375,
+      "first_time": 1736958490,
+      "last_time": 1739547809,
+      "pools": {
+        "Foundry USA": 269382,
+        "AntPool": 224273,
+        "F2Pool": 119070,
+        "Luxor": 68707,
+        "Braiins Pool": 24944,
+        "SpiderPool": 22413,
+        "Binance Pool": 12532,
+        "SBI Crypto": 6439,
+        "CloverPool": 5136,
+        "WhitePool": 4439,
+        "MARA Pool": 3958,
+        "Poolin": 750,
+        "ULTIMUSPOOL": 657,
+        "OCEAN": 0
+      },
+      "sum": 762700
+    },
+    {
+      "first_block": 883750,
+      "last_block": 888124,
+      "blocks": 4375,
+      "first_time": 1739547963,
+      "last_time": 1742174177,
+      "pools": {
+        "AntPool": 605197,
+        "Foundry USA": 403785,
+        "F2Pool": 268126,
+        "Luxor": 66639,
+        "Braiins Pool": 59264,
+        "Binance Pool": 45251,
+        "OCEAN": 41086,
+        "Poolin": 36055,
+        "SpiderPool": 28459,
+        "WhitePool": 18084,
+        "MARA Pool": 17930,
+        "SBI Crypto": 9007,
+        "CloverPool": 6382,
+        "ULTIMUSPOOL": 1872
+      },
+      "sum": 1607137
+    },
+    {
+      "first_block": 888125,
+      "last_block": 892499,
+      "blocks": 4375,
+      "first_time": 1742174186,
+      "last_time": 1744697556,
+      "pools": {
+        "AntPool": 727524,
+        "Foundry USA": 622891,
+        "F2Pool": 331397,
+        "MARA Pool": 92909,
+        "SBI Crypto": 74760,
+        "Luxor": 43139,
+        "WhitePool": 8713,
+        "SpiderPool": 8283,
+        "Binance Pool": 7194,
+        "Poolin": 4669,
+        "Braiins Pool": 2679,
+        "CloverPool": 979,
+        "OCEAN": 224,
+        "ULTIMUSPOOL": 149
+      },
+      "sum": 1925510
+    },
+    {
+      "first_block": 892500,
+      "last_block": 896874,
+      "blocks": 4375,
+      "first_time": 1744697772,
+      "last_time": 1747342821,
+      "pools": {
+        "AntPool": 431432,
+        "Foundry USA": 290522,
+        "F2Pool": 142536,
+        "SBI Crypto": 73374,
+        "MARA Pool": 28340,
+        "Binance Pool": 27992,
+        "SpiderPool": 21224,
+        "Luxor": 20617,
+        "Poolin": 12742,
+        "Braiins Pool": 8321,
+        "CloverPool": 7378,
+        "WhitePool": 3540,
+        "ULTIMUSPOOL": 1304,
+        "OCEAN": 229
+      },
+      "sum": 1069551
+    },
+    {
+      "first_block": 896875,
+      "last_block": 901249,
+      "blocks": 4375,
+      "first_time": 1747345192,
+      "last_time": 1749927918,
+      "pools": {
+        "Foundry USA": 225871,
+        "AntPool": 172443,
+        "Luxor": 156480,
+        "F2Pool": 113709,
+        "MARA Pool": 107503,
+        "SpiderPool": 60643,
+        "Braiins Pool": 16323,
+        "SBI Crypto": 6715,
+        "CloverPool": 5509,
+        "WhitePool": 4460,
+        "ULTIMUSPOOL": 2865,
+        "Poolin": 209,
+        "Binance Pool": 101,
+        "OCEAN": 0
+      },
+      "sum": 872831
+    },
+    {
+      "first_block": 901250,
+      "last_block": 905624,
+      "blocks": 4375,
+      "first_time": 1749928192,
+      "last_time": 1752557268,
+      "pools": {
+        "Foundry USA": 120919,
+        "AntPool": 87581,
+        "F2Pool": 65582,
+        "SBI Crypto": 50236,
+        "SpiderPool": 33663,
+        "Binance Pool": 19140,
+        "MARA Pool": 13240,
+        "Luxor": 8299,
+        "WhitePool": 5289,
+        "CloverPool": 1604,
+        "ULTIMUSPOOL": 1603,
+        "Braiins Pool": 1031
+      },
+      "sum": 408187
+    },
+    {
+      "first_block": 905625,
+      "last_block": 909999,
+      "blocks": 4375,
+      "first_time": 1752557371,
+      "last_time": 1755162991,
+      "pools": {
+        "AntPool": 288970,
+        "Foundry USA": 90562,
+        "SpiderPool": 79960,
+        "MARA Pool": 77679,
+        "F2Pool": 59611,
+        "Braiins Pool": 18612,
+        "Luxor": 16735,
+        "WhitePool": 11173,
+        "CloverPool": 3973,
+        "ULTIMUSPOOL": 1813,
+        "Binance Pool": 1641,
+        "SBI Crypto": 1084,
+        "Poolin": 663
+      },
+      "sum": 652476
+    },
+    {
+      "first_block": 910000,
+      "last_block": 914374,
+      "blocks": 4375,
+      "first_time": 1755163555,
+      "last_time": 1757686457,
+      "pools": {
+        "F2Pool": 68600,
+        "Foundry USA": 57982,
+        "SpiderPool": 50950,
+        "AntPool": 26831,
+        "SBI Crypto": 20000,
+        "Binance Pool": 16033,
+        "WhitePool": 8859,
+        "Luxor": 8363,
+        "Braiins Pool": 7280,
+        "MARA Pool": 134,
+        "CloverPool": 16,
+        "ULTIMUSPOOL": 0
+      },
+      "sum": 265048
+    },
+    {
+      "first_block": 914375,
+      "last_block": 918749,
+      "blocks": 4375,
+      "first_time": 1757688544,
+      "last_time": 1760287134,
+      "pools": {
+        "Foundry USA": 104147,
+        "AntPool": 62297,
+        "F2Pool": 61086,
+        "Luxor": 28019,
+        "SpiderPool": 11010,
+        "Braiins Pool": 8291,
+        "Binance Pool": 5805,
+        "WhitePool": 5120,
+        "ULTIMUSPOOL": 4216,
+        "SBI Crypto": 1931,
+        "MARA Pool": 1453,
+        "CloverPool": 110
+      },
+      "sum": 293485
+    },
+    {
+      "first_block": 918750,
+      "last_block": 923124,
+      "blocks": 4375,
+      "first_time": 1760288126,
+      "last_time": 1762849373,
+      "pools": {
+        "AntPool": 22474,
+        "Luxor": 17117,
+        "F2Pool": 16554,
+        "Foundry USA": 9993,
+        "SpiderPool": 7579,
+        "SBI Crypto": 507,
+        "MARA Pool": 427,
+        "WhitePool": 119,
+        "ULTIMUSPOOL": 109,
+        "Binance Pool": 2,
+        "Braiins Pool": 0,
+        "CloverPool": 0,
+        "Poolin": 0
+      },
+      "sum": 74881
+    },
+    {
+      "first_block": 923125,
+      "last_block": 927499,
+      "blocks": 4375,
+      "first_time": 1762850120,
+      "last_time": 1765497839,
+      "pools": {
+        "Foundry USA": 61675,
+        "CloverPool": 38272,
+        "F2Pool": 32017,
+        "AntPool": 24330,
+        "SpiderPool": 7588,
+        "Luxor": 7009,
+        "Binance Pool": 3395,
+        "WhitePool": 2987,
+        "MARA Pool": 1791,
+        "Poolin": 915,
+        "Braiins Pool": 274,
+        "SBI Crypto": 145
+      },
+      "sum": 180398
+    },
+    {
+      "first_block": 927500,
+      "last_block": 931874,
+      "blocks": 4375,
+      "first_time": 1765498452,
+      "last_time": 1768156740,
+      "pools": {
+        "Foundry USA": 24146,
+        "AntPool": 10480,
+        "Luxor": 7294,
+        "SpiderPool": 4660,
+        "CloverPool": 4146,
+        "F2Pool": 1724,
+        "MARA Pool": 1476,
+        "Braiins Pool": 1401,
+        "WhitePool": 1022,
+        "Binance Pool": 460,
+        "SBI Crypto": 43,
+        "Poolin": 0,
+        "ULTIMUSPOOL": 0
+      },
+      "sum": 56852
+    },
+    {
+      "first_block": 931875,
+      "last_block": 936249,
+      "blocks": 4375,
+      "first_time": 1768157454,
+      "last_time": 1770917282,
+      "pools": {
+        "AntPool": 266915,
+        "Foundry USA": 201813,
+        "F2Pool": 46364,
+        "Binance Pool": 11317,
+        "Braiins Pool": 5534,
+        "SpiderPool": 3359,
+        "Luxor": 2615,
+        "SBI Crypto": 1705,
+        "CloverPool": 316,
+        "MARA Pool": 153,
+        "WhitePool": 0,
+        "Poolin": 0
+      },
+      "sum": 540091
+    },
+    {
+      "first_block": 936250,
+      "last_block": 940624,
+      "blocks": 4375,
+      "first_time": 1770917624,
+      "last_time": 1773486874,
+      "pools": {
+        "Foundry USA": 28654,
+        "SpiderPool": 10667,
+        "AntPool": 10220,
+        "F2Pool": 7467,
+        "Luxor": 1738,
+        "SBI Crypto": 603,
+        "MARA Pool": 493,
+        "WhitePool": 419,
+        "CloverPool": 34,
+        "Poolin": 6,
+        "Braiins Pool": 0,
+        "Binance Pool": 0,
+        "ULTIMUSPOOL": 0
+      },
+      "sum": 60301
+    },
+    {
+      "first_block": 940625,
+      "last_block": 944999,
+      "blocks": 4375,
+      "first_time": 1773488345,
+      "last_time": 1776151367,
+      "pools": {
+        "Foundry USA": 22149,
+        "AntPool": 13185,
+        "CloverPool": 5177,
+        "SpiderPool": 4601,
+        "F2Pool": 3214,
+        "Luxor": 1623,
+        "SBI Crypto": 559,
+        "Binance Pool": 295,
+        "ULTIMUSPOOL": 29,
+        "Braiins Pool": 4,
+        "MARA Pool": 0
+      },
+      "sum": 50836
+    },
+    {
+      "first_block": 945000,
+      "last_block": 949374,
+      "blocks": 4375,
+      "first_time": 1776152105,
+      "last_time": 1778769001,
+      "pools": {
+        "Foundry USA": 63832,
+        "AntPool": 40224,
+        "F2Pool": 14663,
+        "Binance Pool": 11522,
+        "Luxor": 8172,
+        "SpiderPool": 6512,
+        "SBI Crypto": 1337,
+        "CloverPool": 208,
+        "Braiins Pool": 170,
+        "WhitePool": 12,
+        "MARA Pool": 0,
+        "ULTIMUSPOOL": 0,
+        "Poolin": 0
+      },
+      "sum": 146652
+    },
+    {
+      "first_block": 949375,
+      "last_block": 953749,
+      "blocks": 4375,
+      "first_time": 1778769545,
+      "last_time": 1781503616,
+      "pools": {
+        "Foundry USA": 132415,
+        "F2Pool": 99022,
+        "AntPool": 56541,
+        "SpiderPool": 18470,
+        "Luxor": 5568,
+        "Binance Pool": 4304,
+        "SBI Crypto": 2435,
+        "Braiins Pool": 1169,
+        "MARA Pool": 981,
+        "ULTIMUSPOOL": 102
+      },
+      "sum": 321007
+    },
+    {
+      "first_block": 953750,
+      "last_block": 958124,
+      "blocks": 4375,
+      "first_time": 1781503943,
+      "last_time": 1784103226,
+      "pools": {
+        "AntPool": 164850,
+        "Luxor": 92490,
+        "Foundry USA": 62327,
+        "Binance Pool": 32280,
+        "F2Pool": 22395,
+        "SpiderPool": 11494,
+        "SBI Crypto": 7998,
+        "MARA Pool": 5893,
+        "Braiins Pool": 5389,
+        "WhitePool": 1829,
+        "CloverPool": 109,
+        "Poolin": 0,
+        "ULTIMUSPOOL": 0
+      },
+      "sum": 407054
+    },
+    {
+      "first_block": 958125,
+      "last_block": 962499,
+      "blocks": 4375,
+      "first_time": 1784103349,
+      "last_time": 1786752848,
+      "pools": {
+        "Foundry USA": 104201,
+        "F2Pool": 89341,
+        "AntPool": 84062,
+        "Binance Pool": 24290,
+        "Luxor": 16460,
+        "CloverPool": 12828,
+        "SpiderPool": 8082,
+        "WhitePool": 749,
+        "SBI Crypto": 427,
+        "MARA Pool": 68,
+        "Braiins Pool": 0
+      },
+      "sum": 340508
+    }
+  ]
+}
