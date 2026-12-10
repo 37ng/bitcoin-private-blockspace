@@ -6,7 +6,7 @@
 
 - `chain/floor/` floor fee rate of each block.
 - `chain/non-relayable/` detects non-relayable txs; payment = max(0, floor x vsize - fee).
-- `chain/assumed/` relayable txs paying below half the floor, aggregated.
+- `chain/assumed/` relayable txs paying below 0.7 x the floor, aggregated.
 
 # workflow
 

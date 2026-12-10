@@ -122,7 +122,7 @@ MAX_STANDARD_SCRIPTSIG_SIZE = 1_650
 NEIGHBOUR_OFFSETS = (-3, -2, -1, 1, 2, 3)
 FLOOR_PERCENTILE = 0.05
 # assumed: effective fee rate under this share of the floor
-ASSUMED_SHARE = 0.5
+ASSUMED_SHARE = 0.7
 
 # --- Pipeline mechanics --------------------------------------------------
 
