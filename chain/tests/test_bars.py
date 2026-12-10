@@ -15,26 +15,26 @@ BARS = [
 SQL_FILES = sorted(glob.glob(os.path.join(bars.HERE, "*", "*.sql")))
 
 
-def test_select_takes_bars_by_first_block():
-    assert bars.select(BARS, 0, 4375) == BARS
-    assert bars.select(BARS, 4375, 4375) == BARS[1:]
+def test_window_reaches_past_the_bar_for_the_neighbours():
+    w = bars.window(BARS[0])
+    assert (w["first_block"], w["last_block"]) == (0, 4374)
+    assert (w["scan_first"], w["scan_last"]) == (0, 4377)
+    assert (w["first_month"], w["last_month"]) == ("2009-01-01", "2009-01-01")
+    assert bars.window(BARS[1])["scan_first"] == 4372
 
 
-def test_select_refuses_a_height_inside_a_bar():
-    with pytest.raises(SystemExit):
-        bars.select(BARS, 100, 4375)
-
-
-def test_window_reaches_past_the_bars_for_the_neighbours():
-    w = bars.window(BARS)
-    assert (w["first_block"], w["last_block"]) == (0, 8749)
-    assert (w["scan_first"], w["scan_last"]) == (0, 8752)
-    assert (w["first_month"], w["last_month"]) == ("2009-01-01", "2009-02-01")
+def test_todo_is_newest_first_and_skips_bars_in_both_outputs(monkeypatch):
+    done = {"non-relayable": [{"first_block": 4375}, {"first_block": 0}],
+            "assumed": [{"first_block": 4375}]}
+    monkeypatch.setattr(bars, "read_output", lambda f: done[f])
+    assert bars.todo(BARS) == [BARS[0]]
+    done["assumed"] = []
+    assert bars.todo(BARS) == [BARS[1], BARS[0]]
 
 
 @pytest.mark.parametrize("path", SQL_FILES, ids=os.path.basename)
 def test_every_sql_renders(path):
-    assert "${" not in bqio.render(path, bars.window(BARS))
+    assert "${" not in bqio.render(path, bars.window(BARS[0]))
 
 
 def test_bar_record_splits_payment_by_pool():

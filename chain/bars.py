@@ -1,4 +1,3 @@
-import glob
 import json
 import os
 import sys
@@ -17,6 +16,9 @@ import revenue
 ONCHAIN_PATH = os.path.join(HERE, "onchain", "onchain_revenue_by_height.json")
 MARGIN = max(abs(o) for o in config.NEIGHBOUR_OFFSETS)
 TABLES = ("tx_base", "txs", "packages", "nonrelayable", "floor")
+FLOOR_DIR = os.path.join(config.OUT_DIR, "floor")
+# a bar's queries together scan about this many times its tx_base scan
+BAR_COST = 3
 OUTPUTS = {
     "non-relayable": "non_relayable_by_height.json",
     "assumed": "assumed_by_height.json",
@@ -27,21 +29,9 @@ def sql(folder, name):
     return os.path.join(HERE, folder, f"{name}.sql")
 
 
-def raw_dir(folder):
-    return os.path.join(config.OUT_DIR, folder)
-
-
 def onchain_bars():
     with open(ONCHAIN_PATH) as fh:
         return json.load(fh)["bars"]
-
-
-def select(bars, first, last):
-    starts = [b["first_block"] for b in bars]
-    for height in (first, last):
-        if height not in starts:
-            sys.exit(f"{height} is not the first block of a bar")
-    return [b for b in bars if first <= b["first_block"] <= last]
 
 
 def month(unix, days):
@@ -49,14 +39,14 @@ def month(unix, days):
     return day.strftime("%Y-%m-01")
 
 
-def window(bars):
+def window(bar):
     return {
-        "first_block": bars[0]["first_block"],
-        "last_block": bars[-1]["last_block"],
-        "scan_first": max(bars[0]["first_block"] - MARGIN, 0),
-        "scan_last": bars[-1]["last_block"] + MARGIN,
-        "first_month": month(bars[0]["first_time"], -1),
-        "last_month": month(bars[-1]["last_time"], 1),
+        "first_block": bar["first_block"],
+        "last_block": bar["last_block"],
+        "scan_first": max(bar["first_block"] - MARGIN, 0),
+        "scan_last": bar["last_block"] + MARGIN,
+        "first_month": month(bar["first_time"], -1),
+        "last_month": month(bar["last_time"], 1),
     }
 
 
@@ -78,33 +68,25 @@ def fetch_blocks(folder, extra):
              for k, v in row.items()} for row in result]
 
 
-def write_raw(folder, bars, rows):
-    os.makedirs(raw_dir(folder), exist_ok=True)
-    for bar in bars:
-        lo, hi = bar["first_block"], bar["last_block"]
-        blocks = [r for r in rows if lo <= r["block_number"] <= hi]
-        path = os.path.join(raw_dir(folder), f"{lo}.json")
-        with open(path, "w") as fh:
-            json.dump(blocks, fh)
-        print(f"    wrote {path} ({len(blocks):,} blocks)")
+def output_path(folder):
+    return os.path.join(HERE, folder, OUTPUTS[folder])
 
 
-def read_raw(folder):
-    raw = {}
-    for path in glob.glob(os.path.join(raw_dir(folder), "*.json")):
-        with open(path) as fh:
-            raw[int(os.path.basename(path)[:-5])] = json.load(fh)
-    return raw
+def read_output(folder):
+    if not os.path.exists(output_path(folder)):
+        return []
+    with open(output_path(folder)) as fh:
+        return json.load(fh)["bars"]
 
 
-def pools_by_height(heights):
-    index = revenue.build_index(revenue.fetch_pools())
-    out = {}
-    for blocks in revenue.read_raw(revenue.RAW_DIR).values():
-        for block in blocks:
-            if block["height"] in heights:
-                out[block["height"]] = revenue.pool_of(block, index)[0]
-    return out
+def write_output(folder, records):
+    revenue.write_json({
+        "source": f"{config.SOURCE}.transactions",
+        "pools_source": revenue.POOLS_URL,
+        "unit": "satoshis",
+        "bar_blocks": revenue.BAR_BLOCKS,
+        "bars": sorted(records, key=lambda r: r["first_block"]),
+    }, output_path(folder))
 
 
 def bar_record(bar, blocks, pool_of):
@@ -127,42 +109,57 @@ def bar_record(bar, blocks, pool_of):
     }
 
 
-def export():
-    bars = {b["first_block"]: b for b in onchain_bars()}
-    raws = {folder: read_raw(folder) for folder in OUTPUTS}
-    heights = {b["block_number"] for raw in raws.values()
-               for blocks in raw.values() for b in blocks}
-    pool_of = pools_by_height(heights)
-    for folder, filename in OUTPUTS.items():
-        records = [bar_record(bars[first], raws[folder][first], pool_of)
-                   for first in sorted(raws[folder]) if first in bars]
-        revenue.write_json({
-            "source": f"{config.SOURCE}.transactions",
-            "pools_source": revenue.POOLS_URL,
-            "unit": "satoshis",
-            "bar_blocks": revenue.BAR_BLOCKS,
-            "bars": records,
-        }, os.path.join(HERE, folder, filename))
+def todo(bars):
+    done = set.intersection(*({r["first_block"] for r in read_output(f)}
+                              for f in OUTPUTS))
+    return [b for b in reversed(bars) if b["first_block"] not in done]
 
 
-def run(first, last, dry=False, yes=False):
-    bars = select(onchain_bars(), first, last)
-    extra = window(bars)
-    print(f"{len(bars)} bar(s), blocks {extra['first_block']}-{extra['last_block']}")
-    bqio.ensure_dataset()
+def affordable(bar):
+    extra = window(bar)
     scan = bqio.render(sql("non-relayable", "tx_base"), extra)
     scanned = bqio.dry_run(scan[scan.index("\nAS\n") + 4:])
     used = bqio.month_usage()
-    print(f"tx_base scans {bqio.human_bytes(scanned)}; "
-          f"{bqio.human_bytes(used)} of {bqio.human_bytes(config.FREE_TIER_BYTES)} "
-          f"used this month")
-    if dry:
-        return 0
-    if not yes and not bqio.confirm("run it?"):
-        print("not run (pass --yes when not on a terminal)")
-        return 1
+    print(f"\nbar {bar['first_block']}-{bar['last_block']}: scan "
+          f"{bqio.human_bytes(scanned)}, {bqio.human_bytes(used)} of "
+          f"{bqio.human_bytes(config.FREE_TIER_BYTES)} used this month")
+    return used + BAR_COST * scanned <= config.FREE_TIER_BYTES
+
+
+def process(bar, pool_of):
+    extra = window(bar)
     build(extra)
-    for folder in ("floor", *OUTPUTS):
-        write_raw(folder, bars, fetch_blocks(folder, extra))
-    export()
+    floor = fetch_blocks("floor", extra)
+    os.makedirs(FLOOR_DIR, exist_ok=True)
+    with open(os.path.join(FLOOR_DIR, f"{bar['first_block']}.json"), "w") as fh:
+        json.dump(floor, fh)
+    records = {f: bar_record(bar, fetch_blocks(f, extra), pool_of) for f in OUTPUTS}
+    for folder, record in records.items():
+        kept = [r for r in read_output(folder)
+                if r["first_block"] != bar["first_block"]]
+        write_output(folder, kept + [record])
+
+
+def pools_of(blocks, index):
+    return {b["height"]: revenue.pool_of(b, index)[0] for b in blocks}
+
+
+def run(dry=False):
+    bars = todo(onchain_bars())
+    print(f"{len(bars)} bar(s) to go")
+    if not bars:
+        return 0
+    bqio.ensure_dataset()
+    if dry:
+        affordable(bars[0])
+        return 0
+    index = revenue.build_index(revenue.fetch_pools())
+    onchain = {b["height"]: b for blocks in revenue.read_raw(revenue.RAW_DIR).values()
+               for b in blocks}
+    for bar in bars:
+        if not affordable(bar):
+            print("the free tier would run out; run again next month")
+            return 0
+        heights = range(bar["first_block"], bar["last_block"] + 1)
+        process(bar, pools_of([onchain[h] for h in heights], index))
     return 0

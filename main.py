@@ -25,7 +25,7 @@ GROUPS = [
         ("export-onchain-revenue", "chain/onchain/revenue.py",
          "subsidy and fees per pool in 4,375-block bars"),
         ("run-bars", "chain/bars.py",
-         "floor, non-relayable and assumed, from BigQuery, per bar"),
+         "floor, non-relayable and assumed per bar, from BigQuery"),
     ]),
     ("utils", [
         ("delete-dataset", "utils/delete_dataset.py",
@@ -130,19 +130,13 @@ def export_onchain_revenue(module, argv):
 
 def run_bars(module, argv):
     parser = argparse.ArgumentParser(
-        description="BAR is the first block of a 4,375-block onchain bar")
-    parser.add_argument("--from", dest="first", type=int, required=True,
-                        metavar="BAR")
-    parser.add_argument("--to", dest="last", type=int, metavar="BAR",
-                        help="the last bar to run; --from alone runs one")
+        description="process 4,375-block bars, newest first, until the month's "
+                    "free tier would run out")
     parser.add_argument("--dry-run", action="store_true",
-                        help="report the bytes the scan takes and stop")
-    parser.add_argument("--yes", action="store_true",
-                        help="do not ask before spending")
+                        help="report the next bar's scan and stop")
     args = parser.parse_args(argv)
 
-    return module.run(args.first, args.last or args.first,
-                      dry=args.dry_run, yes=args.yes)
+    return module.run(dry=args.dry_run)
 
 HANDLERS = {
     "fetch-ms": fetch_ms,
