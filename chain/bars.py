@@ -16,6 +16,7 @@ import revenue
 
 ONCHAIN_PATH = os.path.join(HERE, "onchain", "onchain_revenue_by_height.json")
 MARGIN = max(abs(o) for o in config.NEIGHBOUR_OFFSETS)
+TABLES = ("tx_base", "txs", "packages", "nonrelayable", "floor")
 OUTPUTS = {
     "non-relayable": "non_relayable_by_height.json",
     "assumed": "assumed_by_height.json",
@@ -60,6 +61,8 @@ def window(bars):
 
 
 def build(extra):
+    for table in TABLES:
+        bqio.client().delete_table(f"{config.dst()}.{table}", not_found_ok=True)
     for folder, name in (("non-relayable", "tx_base"), ("non-relayable", "txs")):
         bqio.run(bqio.render(sql(folder, name), extra), name)
     bqio.client().delete_table(f"{config.dst()}.tx_base")
@@ -147,7 +150,8 @@ def run(first, last, dry=False, yes=False):
     extra = window(bars)
     print(f"{len(bars)} bar(s), blocks {extra['first_block']}-{extra['last_block']}")
     bqio.ensure_dataset()
-    scanned = bqio.dry_run(bqio.render(sql("non-relayable", "tx_base"), extra))
+    scan = bqio.render(sql("non-relayable", "tx_base"), extra)
+    scanned = bqio.dry_run(scan[scan.index("\nAS\n") + 4:])
     used = bqio.month_usage()
     print(f"tx_base scans {bqio.human_bytes(scanned)}; "
           f"{bqio.human_bytes(used)} of {bqio.human_bytes(config.FREE_TIER_BYTES)} "
