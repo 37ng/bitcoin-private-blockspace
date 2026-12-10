@@ -1,18 +1,11 @@
--- Step 01: scans the public transactions dataset once to collect transaction
--- identity, fees, inputs, and output/input details.
 CREATE OR REPLACE TABLE `${dst}.tx_base`
-PARTITION BY block_month
 CLUSTER BY block_number
-OPTIONS (
-  description = "Raw per-transaction extract from crypto_bitcoin, ${start_date} onward."
-)
 AS
 WITH scanned AS (
   SELECT
     t.`hash` AS tx_hash,
     t.block_number,
     t.block_timestamp,
-    t.block_timestamp_month AS block_month,
     t.is_coinbase,
     CAST(t.fee AS INT64) AS fee,          -- satoshis
     t.virtual_size,                        -- vbytes
@@ -20,18 +13,18 @@ WITH scanned AS (
     COALESCE(t.version, ${tx_version_min}) AS version,
 
     -- Hashes this transaction spends. A parent in the same block makes a CPFP
-    -- edge; the join that finds those happens in step 03.
+    -- edge.
     ARRAY(
       SELECT DISTINCT i.spent_transaction_hash
       FROM UNNEST(t.inputs) AS i
       WHERE i.spent_transaction_hash IS NOT NULL
     ) AS input_hashes,
 
-    -- Payout addresses, kept for coinbase transactions only. Step 02 uses
-    -- them as the fallback route to a pool name.
     IF(t.is_coinbase,
        ARRAY(SELECT DISTINCT a FROM UNNEST(t.outputs) AS o, UNNEST(o.addresses) AS a),
        ARRAY<STRING>[]) AS coinbase_addresses,
+    ARRAY(SELECT DISTINCT a FROM UNNEST(t.inputs) AS i, UNNEST(i.addresses) AS a)
+      AS input_addresses,
 
     -- One pass over the outputs, classifying each scriptPubKey once and
     -- reducing to the counts the relay rules ask about.
@@ -82,8 +75,7 @@ WITH scanned AS (
           SELECT
             CAST(o.value AS INT64) AS value,
             DIV(COALESCE(LENGTH(o.script_hex), 0), 2) AS script_bytes,
-            -- OP_RETURN. Whether the rest is push-only is not checked; see
-            -- the note at the top of this file.
+            -- OP_RETURN. Whether the rest is push-only is not checked.
             COALESCE(STARTS_WITH(o.script_hex, '6a'), FALSE) AS is_op_return,
             REGEXP_CONTAINS(o.script_hex, r'^76a914[0-9a-f]{40}88ac\z') AS is_p2pkh,
             REGEXP_CONTAINS(o.script_hex, r'^a914[0-9a-f]{40}87\z') AS is_p2sh,
@@ -143,22 +135,29 @@ WITH scanned AS (
     ) AS ins
 
   FROM `${src}.transactions` AS t
-  WHERE t.block_timestamp_month BETWEEN DATE '${start_month}' AND DATE '${end_month}'
-    AND t.block_timestamp >= TIMESTAMP('${start_date}')
-    AND t.block_timestamp <  TIMESTAMP('${end_date}')
+  WHERE t.block_timestamp_month BETWEEN DATE '${first_month}' AND DATE '${last_month}'
+    AND t.block_number BETWEEN ${scan_first} AND ${scan_last}
+),
+coinbase AS (
+  SELECT block_number, ARRAY_CONCAT_AGG(coinbase_addresses) AS addresses
+  FROM scanned
+  WHERE is_coinbase
+  GROUP BY block_number
 )
 SELECT
   tx_hash,
   block_number,
   block_timestamp,
-  block_month,
   is_coinbase,
+  -- spends from an address its own block's coinbase pays: the pool's own
+  NOT is_coinbase AND EXISTS(
+    SELECT 1 FROM UNNEST(input_addresses) AS a
+    WHERE a IN UNNEST(c.addresses)) AS is_pool_own,
   fee,
   virtual_size,
   serialized_size,
   version,
   input_hashes,
-  coinbase_addresses,
   outs.bare_multisig_max_n,
   outs.op_return_count,
   outs.op_return_max_bytes,
@@ -169,3 +168,4 @@ SELECT
   ins.max_scriptsig_bytes,
   ins.opens_with_nonpush_opcode
 FROM scanned
+LEFT JOIN coinbase AS c USING (block_number)

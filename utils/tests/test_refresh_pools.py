@@ -6,7 +6,6 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pools
 import refresh_pools as rp
 
 # The list form, as served today.
@@ -77,69 +76,3 @@ def test_the_pool_unique_id_is_kept():
 def test_an_entry_without_an_id_carries_none():
     out = rp.convert([{"name": "Nameless Id", "tags": ["/x/"]}])
     assert "id" not in out["Nameless Id"]
-
-
-def _write_known(tmp_path, monkeypatch, payload):
-    path = tmp_path / "pools.json"
-    path.write_text(json.dumps(rp.convert(payload)))
-    monkeypatch.setattr(pools, "JSON_PATH", str(path))
-
-
-def test_the_id_map_reads_back_from_the_written_file(tmp_path, monkeypatch):
-    _write_known(tmp_path, monkeypatch, LIST_PAYLOAD)
-    assert pools.load_pool_ids() == {111: "Foundry USA", 44: "AntPool"}
-
-
-def test_the_id_map_needs_a_refreshed_file(tmp_path, monkeypatch):
-    monkeypatch.setattr(pools, "JSON_PATH", str(tmp_path / "absent.json"))
-    with pytest.raises(RuntimeError, match="refresh_pools.py"):
-        pools.load_pool_ids()
-    with pytest.raises(RuntimeError, match="refresh_pools.py"):
-        pools.pool_id_struct_sql()
-
-
-def test_the_id_map_becomes_a_sql_lookup(tmp_path, monkeypatch):
-    _write_known(tmp_path, monkeypatch, LIST_PAYLOAD)
-    sql = pools.pool_id_struct_sql()
-    assert "STRUCT('Foundry USA' AS pool_name, 111 AS pool_unique_id)" in sql
-    assert "STRUCT('AntPool' AS pool_name, 44 AS pool_unique_id)" in sql
-
-
-def test_writing_the_id_map_leaves_coinbase_attribution_alone(tmp_path,
-                                                              monkeypatch):
-    _write_known(tmp_path, monkeypatch, LIST_PAYLOAD)
-    assert pools.load_pools() == [
-        ("AntPool", ["/AntPool/"], []),
-        ("Foundry USA", ["/Foundry USA Pool"], ["bc1qfoundry"]),
-    ]
-
-
-# --- the downloaded file is the only source -----------------------------
-
-def test_the_downloaded_file_is_the_whole_table(tmp_path, monkeypatch):
-    _write_known(tmp_path, monkeypatch, LIST_PAYLOAD)
-    sql = pools.tag_struct_sql()
-    assert sql.count("STRUCT(") == 2
-    assert "'/antpool/' AS tag" in sql
-
-
-def test_a_missing_file_says_what_to_run(tmp_path, monkeypatch):
-    monkeypatch.setattr(pools, "JSON_PATH", str(tmp_path / "absent.json"))
-    with pytest.raises(RuntimeError, match="refresh_pools.py"):
-        pools.load_pools()
-
-
-def test_an_empty_file_says_what_to_run(tmp_path, monkeypatch):
-    path = tmp_path / "pools.json"
-    path.write_text("{}")
-    monkeypatch.setattr(pools, "JSON_PATH", str(path))
-    with pytest.raises(RuntimeError, match="refresh_pools.py"):
-        pools.load_pools()
-
-
-def test_the_committed_file_is_present_and_usable():
-    names = [name for name, _t, _a in pools.load_pools()]
-    assert len(names) > 100
-    assert "Foundry USA" in names and "AntPool" in names
-    assert pools.load_pool_ids()[111] == "Foundry USA"
-    assert pools.load_pool_ids()[44] == "AntPool"

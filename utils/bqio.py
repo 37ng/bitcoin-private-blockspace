@@ -4,7 +4,6 @@ import sys
 import time
 
 import config
-import pools
 
 _client = None
 
@@ -19,13 +18,7 @@ def client():
 
 
 def sql_vars(extra=None):
-    v = config.template_vars()
-    v["pool_tags"] = pools.tag_struct_sql()
-    v["pool_addresses"] = pools.address_struct_sql()
-    v["pool_ids"] = pools.pool_id_struct_sql()
-    if extra:
-        v.update(extra)
-    return v
+    return {**config.template_vars(), **(extra or {})}
 
 
 def render(path, extra=None):
@@ -35,10 +28,6 @@ def render(path, extra=None):
         return string.Template(text).substitute(sql_vars(extra))
     except KeyError as exc:
         raise KeyError(f"{os.path.basename(path)}: no value for {exc}") from exc
-
-
-def render_string(text, extra=None):
-    return string.Template(text).substitute(sql_vars(extra))
 
 
 def human_bytes(n):
@@ -65,7 +54,27 @@ def dry_run(sql):
     return job.total_bytes_processed
 
 
+def month_usage():
+    """Bytes billed to this user's queries since the start of the month."""
+    return list(client().query(f"""
+      SELECT COALESCE(SUM(total_bytes_billed), 0)
+      FROM `region-{config.LOCATION.lower()}`.INFORMATION_SCHEMA.JOBS_BY_USER
+      WHERE creation_time >= TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), MONTH)
+        AND job_type = 'QUERY'
+    """).result())[0][0]
+
+
+def within_free_tier(sql, label):
+    scanned = dry_run(sql) or 0
+    used = int(month_usage())
+    if used + scanned > config.FREE_TIER_BYTES:
+        sys.exit(f"{label}: {human_bytes(scanned)} on top of {human_bytes(used)} "
+                 f"used this month passes the free tier; stopped")
+    return scanned
+
+
 def run(sql, label="query", verbose=True):
+    within_free_tier(sql, label)
     started = time.time()
     job = client().query(sql)
     result = job.result()
@@ -76,38 +85,15 @@ def run(sql, label="query", verbose=True):
     return job, result
 
 
-def run_file(path, label=None, extra=None, verbose=True):
-    return run(render(path, extra),
-               label or os.path.basename(path), verbose=verbose)
-
-
-def scalar(sql):
-    for row in client().query(sql).result():
-        return row[0]
-    return None
-
-
-def rows(sql):
-    return list(client().query(sql).result())
-
-
-def stream(sql):
+def stream(sql, label="query"):
+    within_free_tier(sql, label)
     return client().query(sql).result()
 
 
-def table_exists(table):
-    from google.cloud.exceptions import NotFound
-    try:
-        client().get_table(f"{config.dst()}.{table}")
-        return True
-    except NotFound:
-        return False
-
-
-def ensure_dataset(dataset=None):
+def ensure_dataset():
     from google.cloud import bigquery
     from google.cloud.exceptions import NotFound
-    ref = f"{config.PROJECT}.{dataset or config.DATASET}"
+    ref = config.dst()
     try:
         client().get_dataset(ref)
     except NotFound:
