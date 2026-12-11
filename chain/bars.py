@@ -14,6 +14,7 @@ import packages
 import revenue
 
 ONCHAIN_PATH = os.path.join(HERE, "onchain", "onchain_revenue_by_height.json")
+ACCELERATIONS_DIR = os.path.join(HERE, "..", "broker", "data")
 MARGIN = max(abs(o) for o in config.NEIGHBOUR_OFFSETS)
 TABLES = ("tx_base", "txs", "packages", "nonrelayable", "floor")
 FLOOR_DIR = os.path.join(config.OUT_DIR, "floor")
@@ -39,8 +40,19 @@ def month(unix, days):
     return day.strftime("%Y-%m-01")
 
 
+def accelerated(first_block):
+    path = os.path.join(ACCELERATIONS_DIR, f"{first_block}.json")
+    if not os.path.exists(path):
+        return "ARRAY<STRING>[]"
+    with open(path) as fh:
+        txids = sorted({a["txid"] for a in json.load(fh)
+                        if a["status"] == "completed"})
+    return "ARRAY<STRING>[" + ", ".join(f"'{t}'" for t in txids) + "]"
+
+
 def window(bar):
     return {
+        "accelerated": accelerated(bar["first_block"]),
         "first_block": bar["first_block"],
         "last_block": bar["last_block"],
         "scan_first": max(bar["first_block"] - MARGIN, 0),

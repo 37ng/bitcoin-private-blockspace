@@ -1,6 +1,6 @@
 -- Relayable transactions whose effective fee rate is below ${assumed_share} x the
--- block's floor,
--- the pool's own left out. payment: (floor - effective rate) x vsize.
+-- block's floor, the pool's own and mempool.space accelerations left out.
+-- payment: (floor - effective rate) x vsize.
 SELECT
   block_number,
   COUNT(*) AS txs,
@@ -20,6 +20,7 @@ FROM (
   LEFT JOIN `${dst}.nonrelayable` AS n USING (tx_hash, block_number)
   WHERE t.block_number BETWEEN ${first_block} AND ${last_block}
     AND NOT t.is_coinbase AND NOT t.is_pool_own AND n.tx_hash IS NULL
+    AND t.tx_hash NOT IN UNNEST(${accelerated})
 )
 WHERE rate < ${assumed_share} * floor_fee_rate
 GROUP BY block_number

@@ -53,3 +53,12 @@ def test_bar_record_splits_payment_by_pool():
     assert record["sum"] == 750
     assert (record["txs"], record["vbytes"], record["fee_sats"]) == (5, 600, 15)
     assert record["first_block"] == 0 and record["blocks"] == 4375
+
+
+def test_accelerated_reads_completed_txids(tmp_path, monkeypatch):
+    (tmp_path / "4375.json").write_text(
+        '[{"txid": "bb", "status": "completed"}, {"txid": "aa", "status": "completed"},'
+        ' {"txid": "cc", "status": "failed"}]')
+    monkeypatch.setattr(bars, "ACCELERATIONS_DIR", str(tmp_path))
+    assert bars.accelerated(4375) == "ARRAY<STRING>['aa', 'bb']"
+    assert bars.accelerated(0) == "ARRAY<STRING>[]"
