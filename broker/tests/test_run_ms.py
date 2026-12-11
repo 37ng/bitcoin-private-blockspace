@@ -14,14 +14,15 @@ ONCHAIN = {"bar_blocks": 10, "bars": [
     for b in (0, 10, 20, 30)]}
 
 
-def test_aggregate_bar_sums_completed_bid_boost_per_pool():
+def test_aggregate_bar_sums_bid_boost_per_pool_and_user_payments():
     records = [
         {"status": "completed", "minedByPoolUniqueId": 44, "bidBoost": 25,
          "feeDelta": 2000},
         {"status": "completed_provisional", "minedByPoolUniqueId": 111,
          "bidBoost": 50},
         {"status": "completed", "minedByPoolUniqueId": 44, "bidBoost": 100},
-        {"status": "completed", "minedByPoolUniqueId": 999, "bidBoost": 75},
+        {"status": "completed", "minedByPoolUniqueId": 999, "bidBoost": 75,
+         "feeDelta": 3000, "effectiveVsize": 1001},
         {"status": "failed", "minedByPoolUniqueId": 44, "bidBoost": 9},
     ]
 
@@ -30,7 +31,8 @@ def test_aggregate_bar_sums_completed_bid_boost_per_pool():
 
     assert bar == {"first_block": 10, "last_block": 19, "blocks": 10,
                    "first_time": 6000, "last_time": 11400,
-                   "pools": {"AntPool": 125, "Foundry USA": 50}, "sum": 175}
+                   "pools": {"AntPool": 125, "Foundry USA": 50}, "sum": 175,
+                   "bid": 5000, "paid": 5000 + 4 * 75_000 + 50_000}
 
 
 def test_bar_records_fetches_once_and_keeps_the_bar_heights(tmp_path, monkeypatch):
