@@ -5,6 +5,47 @@
  "bar_blocks": 4375,
  "bars": [
   {
+   "first_block": 861875,
+   "last_block": 866249,
+   "blocks": 4375,
+   "first_time": 1726683555,
+   "last_time": 1729287846,
+   "txs": 77,
+   "vbytes": 3023949,
+   "fee_sats": 8751766,
+   "pools": {
+    "F2Pool": 9915270,
+    "AntPool": 212596,
+    "MARA Pool": 181,
+    "Binance Pool": 0,
+    "Braiins Pool": 0
+   },
+   "dropped": 0,
+   "sum": 10128047
+  },
+  {
+   "first_block": 866250,
+   "last_block": 870624,
+   "blocks": 4375,
+   "first_time": 1729287913,
+   "last_time": 1731795194,
+   "txs": 162,
+   "vbytes": 5224711,
+   "fee_sats": 27336996,
+   "pools": {
+    "F2Pool": 11367915,
+    "MARA Pool": 842207,
+    "SECPOOL": 396253,
+    "ViaBTC": 92731,
+    "Binance Pool": 65026,
+    "AntPool": 50549,
+    "MaxiPool": 0,
+    "Poolin": 0
+   },
+   "dropped": 0,
+   "sum": 12814681
+  },
+  {
    "first_block": 870625,
    "last_block": 874999,
    "blocks": 4375,
