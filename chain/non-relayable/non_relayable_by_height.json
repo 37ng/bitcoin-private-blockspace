@@ -5,6 +5,40 @@
  "bar_blocks": 4375,
  "bars": [
   {
+   "first_block": 870625,
+   "last_block": 874999,
+   "blocks": 4375,
+   "first_time": 1731796572,
+   "last_time": 1734351100,
+   "txs": 130,
+   "vbytes": 8618750,
+   "fee_sats": 82742215,
+   "pools": {
+    "F2Pool": 12777764,
+    "AntPool": 6919696,
+    "MARA Pool": 0
+   },
+   "dropped": 0,
+   "sum": 19697460
+  },
+  {
+   "first_block": 875000,
+   "last_block": 879374,
+   "blocks": 4375,
+   "first_time": 1734351798,
+   "last_time": 1736954369,
+   "txs": 63,
+   "vbytes": 9284001,
+   "fee_sats": 15664236,
+   "pools": {
+    "F2Pool": 6101308,
+    "MARA Pool": 594179,
+    "AntPool": 0
+   },
+   "dropped": 0,
+   "sum": 6695487
+  },
+  {
    "first_block": 879375,
    "last_block": 883749,
    "blocks": 4375,
