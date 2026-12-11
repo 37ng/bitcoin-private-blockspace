@@ -134,8 +134,8 @@ def affordable(bar):
     used = bqio.month_usage()
     print(f"\nbar {bar['first_block']}-{bar['last_block']}: scan "
           f"{bqio.human_bytes(scanned)}, {bqio.human_bytes(used)} of "
-          f"{bqio.human_bytes(config.FREE_TIER_BYTES)} used this month")
-    return used + BAR_COST * scanned <= config.FREE_TIER_BYTES
+          f"{bqio.human_bytes(config.MONTH_LIMIT_BYTES)} used this month")
+    return used + BAR_COST * scanned <= config.MONTH_LIMIT_BYTES
 
 
 def process(bar, pool_of):
@@ -170,7 +170,7 @@ def run(dry=False):
                for b in blocks}
     for bar in bars:
         if not affordable(bar):
-            print("the free tier would run out; run again next month")
+            print("the monthly limit would run out; run again next month")
             return 0
         heights = range(bar["first_block"], bar["last_block"] + 1)
         process(bar, pools_of([onchain[h] for h in heights], index))

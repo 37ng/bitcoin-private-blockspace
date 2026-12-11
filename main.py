@@ -47,7 +47,7 @@ def run_onchain(module, argv):
 def run_bars(module, argv):
     parser = argparse.ArgumentParser(
         description="process 4,375-block bars, newest first, until the month's "
-                    "free tier would run out")
+                    "limit would run out")
     parser.add_argument("--dry-run", action="store_true",
                         help="report the next bar's scan and stop")
     args = parser.parse_args(argv)

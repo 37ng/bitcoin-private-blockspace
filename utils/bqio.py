@@ -67,9 +67,9 @@ def month_usage():
 def within_free_tier(sql, label):
     scanned = dry_run(sql) or 0
     used = int(month_usage())
-    if used + scanned > config.FREE_TIER_BYTES:
+    if used + scanned > config.MONTH_LIMIT_BYTES:
         sys.exit(f"{label}: {human_bytes(scanned)} on top of {human_bytes(used)} "
-                 f"used this month passes the free tier; stopped")
+                 f"used this month passes the monthly limit; stopped")
     return scanned
 
 
