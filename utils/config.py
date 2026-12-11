@@ -129,7 +129,7 @@ ASSUMED_SHARE = 0.7
 # Price used only to print an estimate before a run. BigQuery on-demand
 # pricing, US multi-region, USD per TiB scanned.
 USD_PER_TIB = 6.25
-FREE_TIER_BYTES = 1024 ** 4
+MONTH_LIMIT_BYTES = 4 * 1024 ** 4
 
 OUT_DIR = os.environ.get("OUT_DIR", "out")
 

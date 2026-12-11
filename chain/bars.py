@@ -14,6 +14,7 @@ import packages
 import revenue
 
 ONCHAIN_PATH = os.path.join(HERE, "onchain", "onchain_revenue_by_height.json")
+ACCELERATIONS_DIR = os.path.join(HERE, "..", "broker", "data")
 MARGIN = max(abs(o) for o in config.NEIGHBOUR_OFFSETS)
 TABLES = ("tx_base", "txs", "packages", "nonrelayable", "floor")
 FLOOR_DIR = os.path.join(config.OUT_DIR, "floor")
@@ -39,8 +40,19 @@ def month(unix, days):
     return day.strftime("%Y-%m-01")
 
 
+def accelerated(first_block):
+    path = os.path.join(ACCELERATIONS_DIR, f"{first_block}.json")
+    if not os.path.exists(path):
+        return "ARRAY<STRING>[]"
+    with open(path) as fh:
+        txids = sorted({a["txid"] for a in json.load(fh)
+                        if a["status"] == "completed"})
+    return "ARRAY<STRING>[" + ", ".join(f"'{t}'" for t in txids) + "]"
+
+
 def window(bar):
     return {
+        "accelerated": accelerated(bar["first_block"]),
         "first_block": bar["first_block"],
         "last_block": bar["last_block"],
         "scan_first": max(bar["first_block"] - MARGIN, 0),
@@ -122,8 +134,8 @@ def affordable(bar):
     used = bqio.month_usage()
     print(f"\nbar {bar['first_block']}-{bar['last_block']}: scan "
           f"{bqio.human_bytes(scanned)}, {bqio.human_bytes(used)} of "
-          f"{bqio.human_bytes(config.FREE_TIER_BYTES)} used this month")
-    return used + BAR_COST * scanned <= config.FREE_TIER_BYTES
+          f"{bqio.human_bytes(config.MONTH_LIMIT_BYTES)} used this month")
+    return used + BAR_COST * scanned <= config.MONTH_LIMIT_BYTES
 
 
 def process(bar, pool_of):
@@ -158,7 +170,7 @@ def run(dry=False):
                for b in blocks}
     for bar in bars:
         if not affordable(bar):
-            print("the free tier would run out; run again next month")
+            print("the monthly limit would run out; run again next month")
             return 0
         heights = range(bar["first_block"], bar["last_block"] + 1)
         process(bar, pools_of([onchain[h] for h in heights], index))

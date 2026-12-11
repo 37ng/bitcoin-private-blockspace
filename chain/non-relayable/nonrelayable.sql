@@ -1,4 +1,5 @@
--- Non-relayable transactions, the pool's own left out.
+-- Non-relayable transactions, the pool's own and mempool.space accelerations
+-- left out.
 --
 -- The ancestor limit is the one rule that needs the CPFP packages. Every
 -- transaction in one block was unconfirmed at the same moment, so one with
@@ -30,6 +31,7 @@ WITH flagged AS (
   FROM `${dst}.txs` AS t
   LEFT JOIN `${dst}.packages` AS p USING (tx_hash, block_number)
   WHERE NOT t.is_coinbase AND NOT t.is_pool_own
+    AND t.tx_hash NOT IN UNNEST(${accelerated})
 )
 SELECT
   tx_hash,
