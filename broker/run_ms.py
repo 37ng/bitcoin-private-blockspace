@@ -17,6 +17,11 @@ OUTPUT_PATH = Path(__file__).parents[1] / "data" / "mempool_space_by_height.json
 FIRST_BLOCK = 822_500
 # an acceleration is listed by the time it was added; none waited 5 days
 ADDED_BEFORE_BAR = 7 * 86400
+# mempool.space accelerate checkout: cost = feeDelta + mempoolBaseFee + vsizeFee;
+# the history API omits the last two, so use the estimate API's 2026-12 quotes
+BASE_FEE = 75_000
+VSIZE_FEE = 50_000
+VSIZE_FEE_ABOVE = 1_000
 HEADERS = {"User-Agent": "bitcoin-private-blockspace/1.0 (research)"}
 TIMEOUT = 30
 
@@ -37,6 +42,8 @@ class Bar(TypedDict):
     last_time: int
     pools: dict[str, int]
     sum: int
+    bid: int
+    paid: int
 
 
 BAR_KEYS = ("first_block", "last_block", "blocks", "first_time", "last_time")
@@ -82,16 +89,24 @@ def bar_records(bar: dict, data_dir: Path) -> list[dict]:
     return records
 
 
+def paid(record: dict) -> int:
+    size_fee = VSIZE_FEE if record.get("effectiveVsize", 0) > VSIZE_FEE_ABOVE else 0
+    return (record.get("feeDelta") or 0) + BASE_FEE + size_fee
+
+
 def aggregate_bar(bar: dict, records: list[dict],
                   pool_names: dict[int, str]) -> Bar:
     totals: defaultdict[str, int] = defaultdict(int)
-    for record in completed(records):
+    done = completed(records)
+    for record in done:
         pool_name = pool_names.get(record.get("minedByPoolUniqueId"))
         if pool_name is not None:
             totals[pool_name] += record.get("bidBoost") or 0
     pools = dict(sorted(totals.items(), key=lambda item: item[1], reverse=True))
     return cast(Bar, {key: bar[key] for key in BAR_KEYS}
-                | {"pools": pools, "sum": sum(pools.values())})
+                | {"pools": pools, "sum": sum(pools.values()),
+                   "bid": sum(record.get("feeDelta") or 0 for record in done),
+                   "paid": sum(paid(record) for record in done)})
 
 
 def missing_bars(onchain: dict, bars: list[Bar]) -> list[dict]:
@@ -113,7 +128,8 @@ def run(data_dir: Path = DATA_DIR,
     for bar in todo:
         print(f"bar {bar['first_block']}-{bar['last_block']}")
         bars.append(aggregate_bar(bar, bar_records(bar, data_dir), pool_names))
-        payload = {"source": "mempool.space accelerator history (bidBoost)",
+        payload = {"source": "mempool.space accelerator history (pools: bidBoost, "
+                             "bid: feeDelta, paid: feeDelta + service fee)",
                    "pools_source": POOL_URL,
                    "unit": "satoshis",
                    "bar_blocks": onchain["bar_blocks"],

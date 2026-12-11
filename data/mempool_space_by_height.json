@@ -1,5 +1,5 @@
 {
-  "source": "mempool.space accelerator history (bidBoost)",
+  "source": "mempool.space accelerator history (pools: bidBoost, bid: feeDelta, paid: feeDelta + service fee)",
   "pools_source": "https://raw.githubusercontent.com/mempool/mining-pools/master/pools-v2.json",
   "unit": "satoshis",
   "bar_blocks": 4375,
@@ -13,7 +13,9 @@
       "pools": {
         "Foundry USA": 6615751
       },
-      "sum": 6615751
+      "sum": 6615751,
+      "bid": 14460500,
+      "paid": 17210500
     },
     {
       "first_block": 826875,
@@ -24,7 +26,9 @@
       "pools": {
         "Foundry USA": 226482480
       },
-      "sum": 226482480
+      "sum": 226482480,
+      "bid": 392748500,
+      "paid": 475473500
     },
     {
       "first_block": 831250,
@@ -35,7 +39,9 @@
       "pools": {
         "Foundry USA": 63057
       },
-      "sum": 63057
+      "sum": 63057,
+      "bid": 342500,
+      "paid": 1467500
     },
     {
       "first_block": 835625,
@@ -46,7 +52,9 @@
       "pools": {
         "Foundry USA": 4968868
       },
-      "sum": 4968868
+      "sum": 4968868,
+      "bid": 48814750,
+      "paid": 70389750
     },
     {
       "first_block": 840000,
@@ -57,7 +65,9 @@
       "pools": {
         "Foundry USA": 1111806
       },
-      "sum": 1111806
+      "sum": 1111806,
+      "bid": 4509500,
+      "paid": 11559500
     },
     {
       "first_block": 844375,
@@ -69,7 +79,9 @@
         "Foundry USA": 506633,
         "SpiderPool": 94074
       },
-      "sum": 600707
+      "sum": 600707,
+      "bid": 2230250,
+      "paid": 10580250
     },
     {
       "first_block": 848750,
@@ -84,7 +96,9 @@
         "SBI Crypto": 5166,
         "OCEAN": 797
       },
-      "sum": 1326244
+      "sum": 1326244,
+      "bid": 5015950,
+      "paid": 35565950
     },
     {
       "first_block": 853125,
@@ -98,7 +112,9 @@
         "MARA Pool": 89031,
         "SBI Crypto": 35682
       },
-      "sum": 947413
+      "sum": 947413,
+      "bid": 10486500,
+      "paid": 109636500
     },
     {
       "first_block": 857500,
@@ -115,7 +131,9 @@
         "OCEAN": 733,
         "AntPool": 288
       },
-      "sum": 3848981
+      "sum": 3848981,
+      "bid": 18330250,
+      "paid": 134680250
     },
     {
       "first_block": 861875,
@@ -139,7 +157,9 @@
         "WhitePool": 8495,
         "OCEAN": 0
       },
-      "sum": 11051602
+      "sum": 11051602,
+      "bid": 37692877,
+      "paid": 217467877
     },
     {
       "first_block": 866250,
@@ -163,7 +183,9 @@
         "WhitePool": 6861,
         "OCEAN": 153
       },
-      "sum": 11464124
+      "sum": 11464124,
+      "bid": 39229810,
+      "paid": 234979810
     },
     {
       "first_block": 870625,
@@ -187,7 +209,9 @@
         "SBI Crypto": 13472,
         "OCEAN": 0
       },
-      "sum": 7511142
+      "sum": 7511142,
+      "bid": 24412200,
+      "paid": 205412200
     },
     {
       "first_block": 875000,
@@ -210,7 +234,9 @@
         "CloverPool": 950,
         "ULTIMUSPOOL": 701
       },
-      "sum": 1031832
+      "sum": 1031832,
+      "bid": 6901313,
+      "paid": 93101313
     },
     {
       "first_block": 879375,
@@ -234,7 +260,9 @@
         "ULTIMUSPOOL": 657,
         "OCEAN": 0
       },
-      "sum": 762700
+      "sum": 762700,
+      "bid": 7394050,
+      "paid": 110444050
     },
     {
       "first_block": 883750,
@@ -258,7 +286,9 @@
         "CloverPool": 6382,
         "ULTIMUSPOOL": 1872
       },
-      "sum": 1607137
+      "sum": 1607137,
+      "bid": 11217752,
+      "paid": 167092752
     },
     {
       "first_block": 888125,
@@ -282,7 +312,9 @@
         "OCEAN": 224,
         "ULTIMUSPOOL": 149
       },
-      "sum": 1925510
+      "sum": 1925510,
+      "bid": 10385382,
+      "paid": 109785382
     },
     {
       "first_block": 892500,
@@ -306,7 +338,9 @@
         "ULTIMUSPOOL": 1304,
         "OCEAN": 229
       },
-      "sum": 1069551
+      "sum": 1069551,
+      "bid": 8680643,
+      "paid": 124730643
     },
     {
       "first_block": 896875,
@@ -330,7 +364,9 @@
         "Binance Pool": 101,
         "OCEAN": 0
       },
-      "sum": 872831
+      "sum": 872831,
+      "bid": 7270938,
+      "paid": 80895938
     },
     {
       "first_block": 901250,
@@ -352,7 +388,9 @@
         "ULTIMUSPOOL": 1603,
         "Braiins Pool": 1031
       },
-      "sum": 408187
+      "sum": 408187,
+      "bid": 4786518,
+      "paid": 76336518
     },
     {
       "first_block": 905625,
@@ -375,7 +413,9 @@
         "SBI Crypto": 1084,
         "Poolin": 663
       },
-      "sum": 652476
+      "sum": 652476,
+      "bid": 12811125,
+      "paid": 73511125
     },
     {
       "first_block": 910000,
@@ -397,7 +437,9 @@
         "CloverPool": 16,
         "ULTIMUSPOOL": 0
       },
-      "sum": 265048
+      "sum": 265048,
+      "bid": 3329103,
+      "paid": 39654103
     },
     {
       "first_block": 914375,
@@ -419,7 +461,9 @@
         "MARA Pool": 1453,
         "CloverPool": 110
       },
-      "sum": 293485
+      "sum": 293485,
+      "bid": 2968870,
+      "paid": 47418870
     },
     {
       "first_block": 918750,
@@ -442,7 +486,9 @@
         "CloverPool": 0,
         "Poolin": 0
       },
-      "sum": 74881
+      "sum": 74881,
+      "bid": 1974468,
+      "paid": 35049468
     },
     {
       "first_block": 923125,
@@ -464,7 +510,9 @@
         "Braiins Pool": 274,
         "SBI Crypto": 145
       },
-      "sum": 180398
+      "sum": 180398,
+      "bid": 3056088,
+      "paid": 48381088
     },
     {
       "first_block": 927500,
@@ -487,7 +535,9 @@
         "Poolin": 0,
         "ULTIMUSPOOL": 0
       },
-      "sum": 56852
+      "sum": 56852,
+      "bid": 2664539,
+      "paid": 34389539
     },
     {
       "first_block": 931875,
@@ -509,7 +559,9 @@
         "WhitePool": 0,
         "Poolin": 0
       },
-      "sum": 540091
+      "sum": 540091,
+      "bid": 5805313,
+      "paid": 79180313
     },
     {
       "first_block": 936250,
@@ -532,7 +584,9 @@
         "Binance Pool": 0,
         "ULTIMUSPOOL": 0
       },
-      "sum": 60301
+      "sum": 60301,
+      "bid": 2924830,
+      "paid": 45774830
     },
     {
       "first_block": 940625,
@@ -553,7 +607,9 @@
         "Braiins Pool": 4,
         "MARA Pool": 0
       },
-      "sum": 50836
+      "sum": 50836,
+      "bid": 2585677,
+      "paid": 40810677
     },
     {
       "first_block": 945000,
@@ -576,7 +632,9 @@
         "ULTIMUSPOOL": 0,
         "Poolin": 0
       },
-      "sum": 146652
+      "sum": 146652,
+      "bid": 3806481,
+      "paid": 47356481
     },
     {
       "first_block": 949375,
@@ -596,7 +654,9 @@
         "MARA Pool": 981,
         "ULTIMUSPOOL": 102
       },
-      "sum": 321007
+      "sum": 321007,
+      "bid": 25714697,
+      "paid": 101089697
     },
     {
       "first_block": 953750,
@@ -619,7 +679,9 @@
         "Poolin": 0,
         "ULTIMUSPOOL": 0
       },
-      "sum": 407054
+      "sum": 407054,
+      "bid": 246692676,
+      "paid": 366892676
     },
     {
       "first_block": 958125,
@@ -640,7 +702,9 @@
         "MARA Pool": 68,
         "Braiins Pool": 0
       },
-      "sum": 340508
+      "sum": 340508,
+      "bid": 4210386,
+      "paid": 70285386
     },
     {
       "first_block": 962500,
@@ -659,7 +723,9 @@
         "MARA Pool": 134,
         "Braiins Pool": 0
       },
-      "sum": 206350
+      "sum": 206350,
+      "bid": 2704634,
+      "paid": 47804634
     },
     {
       "first_block": 966875,
@@ -680,7 +746,9 @@
         "Braiins Pool": 0,
         "Poolin": 0
       },
-      "sum": 196389
+      "sum": 196389,
+      "bid": 2981779,
+      "paid": 40881779
     },
     {
       "first_block": 971250,
@@ -699,7 +767,9 @@
         "SpiderPool": 0,
         "CloverPool": 0
       },
-      "sum": 194409
+      "sum": 194409,
+      "bid": 2607049,
+      "paid": 40632049
     }
   ]
 }
