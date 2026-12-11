@@ -87,7 +87,9 @@ def run(sql, label="query", verbose=True):
 
 def stream(sql, label="query"):
     within_free_tier(sql, label)
-    return client().query(sql).result()
+    for frame in client().query(sql).result().to_dataframe_iterable():
+        frame = frame.astype(object).where(frame.notna(), None)
+        yield from frame.to_dict("records")
 
 
 def ensure_dataset():

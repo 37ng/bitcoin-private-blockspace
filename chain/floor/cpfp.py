@@ -52,8 +52,10 @@ def _parents_first(rows):
 
 def _as_row(tx):
     get = tx.get if hasattr(tx, "get") else lambda k, d=None: tx[k]
-    parents = get("parent_hashes") or []
-    if isinstance(parents, str):
+    parents = get("parent_hashes")
+    if parents is None:
+        parents = []
+    elif isinstance(parents, str):
         parents = json.loads(parents) if parents.strip() else []
     return {
         "tx_hash": get("tx_hash"),
