@@ -14,7 +14,8 @@ WITH p05 AS (
                       ${floor_percentile})
         OVER (PARTITION BY t.block_number) AS p05
     FROM `${dst}.txs` AS t
-    LEFT JOIN `${dst}.packages` AS p USING (tx_hash, block_number)
+    LEFT JOIN `${dst}.packages` AS p
+    ON p.tx_id = FARM_FINGERPRINT(t.tx_hash) AND p.block_number = t.block_number
     WHERE NOT t.is_coinbase AND NOT t.is_pool_own AND NOT t.is_nonrelayable
       AND t.raw_fee_rate IS NOT NULL
   )

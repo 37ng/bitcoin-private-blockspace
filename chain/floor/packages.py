@@ -9,7 +9,7 @@ import config
 from cpfp import effective_rates
 
 SCHEMA = [
-    ("tx_hash", "STRING"),
+    ("tx_id", "INTEGER"),
     ("block_number", "INTEGER"),
     ("effective_fee_rate", "FLOAT"),
     ("ancestor_count", "INTEGER"),
@@ -51,7 +51,8 @@ def load(rows, table, first):
 def run():
     table = f"{config.dst()}.packages"
     rows = bqio.stream(
-        f"SELECT tx_hash, block_number, fee, virtual_size, parent_hashes "
+        f"SELECT FARM_FINGERPRINT(tx_hash) AS tx_id, block_number, fee, virtual_size, "
+        f"ARRAY(SELECT FARM_FINGERPRINT(h) FROM UNNEST(parent_hashes) AS h) AS parent_ids "
         f"FROM `{config.dst()}.txs` WHERE in_package AND NOT is_coinbase "
         f"ORDER BY block_number", "packages")
     written = 0

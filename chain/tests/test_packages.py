@@ -6,24 +6,24 @@ from cpfp import effective_rates
 from tests.conftest import FIXTURE_TXS
 
 
-def tx(tx_hash, fee, vsize, parents=()):
-    return {"tx_hash": tx_hash, "fee": fee, "virtual_size": vsize,
-            "parent_hashes": list(parents)}
+def tx(tx_id, fee, vsize, parents=()):
+    return {"tx_id": tx_id, "fee": fee, "virtual_size": vsize,
+            "parent_ids": list(parents)}
 
 
 def rates(rows):
-    return {r["tx_hash"]: r["effective_fee_rate"] for r in effective_rates(rows)}
+    return {r["tx_id"]: r["effective_fee_rate"] for r in effective_rates(rows)}
 
 
 def ancestors(rows):
-    return {r["tx_hash"]: (r["ancestor_count"], r["ancestor_vsize"])
+    return {r["tx_id"]: (r["ancestor_count"], r["ancestor_vsize"])
             for r in effective_rates(rows)}
 
 
 def test_fixture_rates():
-    rows = [{"tx_hash": h, "block_number": b, "fee": f, "virtual_size": v,
-             "parent_hashes": p} for h, b, f, v, p in FIXTURE_TXS]
-    out = {r["tx_hash"]: r["effective_fee_rate"] for r in packages.package_rows(rows)}
+    rows = [{"tx_id": h, "block_number": b, "fee": f, "virtual_size": v,
+             "parent_ids": p} for h, b, f, v, p in FIXTURE_TXS]
+    out = {r["tx_id"]: r["effective_fee_rate"] for r in packages.package_rows(rows)}
     assert out == {
         "a": 4.0, "b": 4.0, "c": 4.0,
         "p": 2.5, "c1": 1.6, "c2": 2.1, "c3": 2.5,
@@ -56,18 +56,18 @@ def test_zero_vsize_yields_no_rate():
 
 @pytest.mark.parametrize("parents", [None, [], ()])
 def test_missing_parent_list_is_accepted(parents):
-    assert rates([{"tx_hash": "a", "fee": 100, "virtual_size": 100,
-                   "parent_hashes": parents}]) == {"a": 1.0}
+    assert rates([{"tx_id": "a", "fee": 100, "virtual_size": 100,
+                   "parent_ids": parents}]) == {"a": 1.0}
 
 
 def test_grouping_splits_on_block_boundaries():
     rows = [
-        {"block_number": 1, "tx_hash": "a", "fee": 0, "virtual_size": 1,
-         "parent_hashes": []},
-        {"block_number": 2, "tx_hash": "c", "fee": 10, "virtual_size": 1,
-         "parent_hashes": ["a"]},
+        {"block_number": 1, "tx_id": "a", "fee": 0, "virtual_size": 1,
+         "parent_ids": []},
+        {"block_number": 2, "tx_id": "c", "fee": 10, "virtual_size": 1,
+         "parent_ids": ["a"]},
     ]
-    out = {r["tx_hash"]: r for r in packages.package_rows(rows)}
+    out = {r["tx_id"]: r for r in packages.package_rows(rows)}
     assert out["a"]["effective_fee_rate"] == 0.0
     assert out["c"]["block_number"] == 2
 
