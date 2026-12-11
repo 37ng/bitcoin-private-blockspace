@@ -4,7 +4,10 @@ import json
 def effective_rates(txs):
     """Per tx: in-block ancestors (itself included), their vsize, and the
     effective fee rate, the best ancestor-set rate of any tx that needs it."""
-    rows = {r["tx_id"]: r for r in map(_as_row, txs)}
+    listed = [_as_row(t) for t in txs]
+    rows = {r["tx_id"]: r for r in listed}
+    if len(rows) != len(listed):
+        raise ValueError("two txs in one block share a tx_id")
     ancestors = {}
     for tx_id in _parents_first(rows):
         found = {tx_id}

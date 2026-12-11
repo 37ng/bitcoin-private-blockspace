@@ -109,3 +109,8 @@ def test_a_diamond_counts_each_ancestor_once():
 def test_a_long_chain_runs():
     out = ancestors(chain(3000))
     assert out["2999"][0] == 3000
+
+
+def test_a_shared_id_in_one_block_fails_loudly():
+    with pytest.raises(ValueError):
+        effective_rates([tx(1, 10, 100), tx(1, 20, 100)])
