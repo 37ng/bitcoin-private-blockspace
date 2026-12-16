@@ -21,7 +21,25 @@
     "Braiins Pool": 0
    },
    "dropped": 0,
-   "sum": 10128047
+   "sum": 10128047,
+   "reasons": {
+    "OP_RETURN": 1714,
+    "dust": 40333,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 10085998,
+    "ancestor limit": 2
+   },
+   "reason_txs": {
+    "OP_RETURN": 4,
+    "dust": 22,
+    "script": 0,
+    "size": 1,
+    "version": 0,
+    "fee rate": 50,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 866250,
@@ -43,7 +61,25 @@
     "Poolin": 0
    },
    "dropped": 0,
-   "sum": 12814681
+   "sum": 12814681,
+   "reasons": {
+    "OP_RETURN": 842753,
+    "dust": 115575,
+    "script": 0,
+    "size": 396252,
+    "version": 0,
+    "fee rate": 11460099,
+    "ancestor limit": 2
+   },
+   "reason_txs": {
+    "OP_RETURN": 4,
+    "dust": 115,
+    "script": 0,
+    "size": 5,
+    "version": 0,
+    "fee rate": 37,
+    "ancestor limit": 1
+   }
   },
   {
    "first_block": 870625,
@@ -60,7 +96,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 19697460
+   "sum": 19697460,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 85458,
+    "script": 0,
+    "size": 6326982,
+    "version": 0,
+    "fee rate": 13285017,
+    "ancestor limit": 3
+   },
+   "reason_txs": {
+    "OP_RETURN": 15,
+    "dust": 56,
+    "script": 0,
+    "size": 9,
+    "version": 0,
+    "fee rate": 50,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 875000,
@@ -77,7 +131,25 @@
     "AntPool": 0
    },
    "dropped": 0,
-   "sum": 6695487
+   "sum": 6695487,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 34842,
+    "script": 0,
+    "size": 594179,
+    "version": 0,
+    "fee rate": 6066467,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 4,
+    "dust": 6,
+    "script": 0,
+    "size": 21,
+    "version": 0,
+    "fee rate": 31,
+    "ancestor limit": 1
+   }
   },
   {
    "first_block": 879375,
@@ -98,7 +170,25 @@
     "WhitePool": 0
    },
    "dropped": 0,
-   "sum": 4395369
+   "sum": 4395369,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 12340,
+    "script": 0,
+    "size": 578681,
+    "version": 0,
+    "fee rate": 3804348,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 3,
+    "dust": 392,
+    "script": 14423,
+    "size": 26,
+    "version": 0,
+    "fee rate": 46,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 883750,
@@ -116,7 +206,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 4738922
+   "sum": 4738922,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 0,
+    "script": 0,
+    "size": 602318,
+    "version": 0,
+    "fee rate": 4136607,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 12,
+    "dust": 9,
+    "script": 0,
+    "size": 9,
+    "version": 0,
+    "fee rate": 37,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 888125,
@@ -141,7 +249,25 @@
     "BitFuFuPool": 239
    },
    "dropped": 0,
-   "sum": 3419700
+   "sum": 3419700,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 16322,
+    "script": 0,
+    "size": 470567,
+    "version": 0,
+    "fee rate": 2932809,
+    "ancestor limit": 2
+   },
+   "reason_txs": {
+    "OP_RETURN": 6,
+    "dust": 65,
+    "script": 0,
+    "size": 11,
+    "version": 0,
+    "fee rate": 1681,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 892500,
@@ -166,7 +292,25 @@
     "BitFuFuPool": 427
    },
    "dropped": 0,
-   "sum": 6566446
+   "sum": 6566446,
+   "reasons": {
+    "OP_RETURN": 10480,
+    "dust": 2091213,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 4464596,
+    "ancestor limit": 157
+   },
+   "reason_txs": {
+    "OP_RETURN": 11936,
+    "dust": 3441,
+    "script": 0,
+    "size": 5,
+    "version": 0,
+    "fee rate": 3416,
+    "ancestor limit": 18
+   }
   },
   {
    "first_block": 896875,
@@ -190,7 +334,25 @@
     "Poolin": 37927
    },
    "dropped": 0,
-   "sum": 7501370
+   "sum": 7501370,
+   "reasons": {
+    "OP_RETURN": 48567,
+    "dust": 142503,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 7310294,
+    "ancestor limit": 6
+   },
+   "reason_txs": {
+    "OP_RETURN": 316,
+    "dust": 960,
+    "script": 6965,
+    "size": 7,
+    "version": 0,
+    "fee rate": 13320,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 901250,
@@ -218,7 +380,25 @@
     "ViaBTC": 62
    },
    "dropped": 0,
-   "sum": 38910086
+   "sum": 38910086,
+   "reasons": {
+    "OP_RETURN": 62635,
+    "dust": 4414,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 38843029,
+    "ancestor limit": 8
+   },
+   "reason_txs": {
+    "OP_RETURN": 61,
+    "dust": 437,
+    "script": 0,
+    "size": 4,
+    "version": 0,
+    "fee rate": 205460,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 905625,
@@ -248,7 +428,25 @@
     "Poolin": 90235
    },
    "dropped": 1585127,
-   "sum": 295263782
+   "sum": 295263782,
+   "reasons": {
+    "OP_RETURN": 10606,
+    "dust": 167,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 295251002,
+    "ancestor limit": 2007
+   },
+   "reason_txs": {
+    "OP_RETURN": 43,
+    "dust": 16,
+    "script": 0,
+    "size": 11,
+    "version": 0,
+    "fee rate": 2101038,
+    "ancestor limit": 13
+   }
   },
   {
    "first_block": 910000,
@@ -281,7 +479,25 @@
     "TrustPool": 949
    },
    "dropped": 7577088,
-   "sum": 551270448
+   "sum": 551270448,
+   "reasons": {
+    "OP_RETURN": 3234,
+    "dust": 801,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 551249525,
+    "ancestor limit": 16888
+   },
+   "reason_txs": {
+    "OP_RETURN": 29,
+    "dust": 25,
+    "script": 0,
+    "size": 9,
+    "version": 0,
+    "fee rate": 3725418,
+    "ancestor limit": 7
+   }
   },
   {
    "first_block": 914375,
@@ -302,7 +518,25 @@
     "WhitePool": 0
    },
    "dropped": 0,
-   "sum": 1267819
+   "sum": 1267819,
+   "reasons": {
+    "OP_RETURN": 442,
+    "dust": 31086,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1236287,
+    "ancestor limit": 4
+   },
+   "reason_txs": {
+    "OP_RETURN": 17,
+    "dust": 29,
+    "script": 0,
+    "size": 4,
+    "version": 0,
+    "fee rate": 90,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 918750,
@@ -320,7 +554,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 1229903
+   "sum": 1229903,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 0,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1229904,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 57,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 359,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 923125,
@@ -346,7 +598,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 1334803
+   "sum": 1334803,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 55910,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1278893,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 51,
+    "script": 0,
+    "size": 9,
+    "version": 0,
+    "fee rate": 403,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 927500,
@@ -372,7 +642,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 1026050
+   "sum": 1026050,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 111,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1025947,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 18,
+    "script": 1,
+    "size": 9,
+    "version": 0,
+    "fee rate": 594,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 931875,
@@ -398,7 +686,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 1287142
+   "sum": 1287142,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 8031,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1279112,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 19,
+    "script": 0,
+    "size": 4,
+    "version": 0,
+    "fee rate": 216,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 936250,
@@ -424,7 +730,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 507861
+   "sum": 507861,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 334,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 507514,
+    "ancestor limit": 13
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 9,
+    "script": 0,
+    "size": 11,
+    "version": 2,
+    "fee rate": 344,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 940625,
@@ -450,7 +774,25 @@
     "MARA Pool": 37
    },
    "dropped": 0,
-   "sum": 489489
+   "sum": 489489,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 36,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 489468,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 9,
+    "script": 0,
+    "size": 1,
+    "version": 3,
+    "fee rate": 423,
+    "ancestor limit": 1
+   }
   },
   {
    "first_block": 945000,
@@ -475,7 +817,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 1441032
+   "sum": 1441032,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 0,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1441030,
+    "ancestor limit": 2
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 4,
+    "script": 0,
+    "size": 5,
+    "version": 0,
+    "fee rate": 1691,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 949375,
@@ -498,7 +858,25 @@
     "MARA Pool": 0
    },
    "dropped": 0,
-   "sum": 1609487
+   "sum": 1609487,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 0,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1609490,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 1,
+    "dust": 9,
+    "script": 1,
+    "size": 1,
+    "version": 0,
+    "fee rate": 305,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 953750,
@@ -517,7 +895,25 @@
     "Binance Pool": 28
    },
    "dropped": 0,
-   "sum": 1406447
+   "sum": 1406447,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 33,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1406415,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 5,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 170,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 958125,
@@ -538,7 +934,25 @@
     "CloverPool": 132
    },
    "dropped": 0,
-   "sum": 1292808
+   "sum": 1292808,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 0,
+    "script": 0,
+    "size": 17075,
+    "version": 5644,
+    "fee rate": 1270086,
+    "ancestor limit": 3
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 7,
+    "script": 0,
+    "size": 9,
+    "version": 4,
+    "fee rate": 53,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 962500,
@@ -556,7 +970,25 @@
     "SpiderPool": 108
    },
    "dropped": 0,
-   "sum": 1184860
+   "sum": 1184860,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 161772,
+    "script": 0,
+    "size": 0,
+    "version": 0,
+    "fee rate": 1023088,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 61,
+    "script": 0,
+    "size": 1,
+    "version": 0,
+    "fee rate": 34,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 966875,
@@ -573,7 +1005,25 @@
     "AntPool": 0
    },
    "dropped": 0,
-   "sum": 803869
+   "sum": 803869,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 0,
+    "script": 0,
+    "size": 994,
+    "version": 0,
+    "fee rate": 802873,
+    "ancestor limit": 2
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 67,
+    "script": 4,
+    "size": 18,
+    "version": 0,
+    "fee rate": 32,
+    "ancestor limit": 0
+   }
   },
   {
    "first_block": 971250,
@@ -593,7 +1043,25 @@
     "MARA Pool": 817
    },
    "dropped": 0,
-   "sum": 8226028
+   "sum": 8226028,
+   "reasons": {
+    "OP_RETURN": 0,
+    "dust": 2186251,
+    "script": 816,
+    "size": 0,
+    "version": 0,
+    "fee rate": 6038966,
+    "ancestor limit": 0
+   },
+   "reason_txs": {
+    "OP_RETURN": 0,
+    "dust": 98211,
+    "script": 55,
+    "size": 1,
+    "version": 0,
+    "fee rate": 302644,
+    "ancestor limit": 0
+   }
   }
  ]
 }
