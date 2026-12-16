@@ -5,8 +5,7 @@
 `chain/` reads data from bitcoin chain. Every output is in 4,375-block bars, aligned with `chain/onchain/`; one bar is the smallest run.
 
 - `chain/floor/` floor fee rate of each block.
-- `chain/non-relayable/` detects non-relayable txs; payment = max(0, floor x vsize - fee).
-  `run-reasons` adds each bar's payment per refusal reason ("reasons"); a tx failing several tests goes to the first group, the ancestor limit gets the remainder.
+- `chain/non-relayable/` relay-rule SQL that flags non-relayable txs, only so floor and assumed can leave them out (no output of its own).
 - `chain/assumed/` relayable txs paying below 0.7 x the floor, aggregated.
 
 # workflow
