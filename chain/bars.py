@@ -21,7 +21,6 @@ FLOOR_DIR = os.path.join(config.OUT_DIR, "floor")
 # a bar's queries together scan about this many times its tx_base scan
 BAR_COST = 3
 OUTPUTS = {
-    "non-relayable": "non_relayable_by_height.json",
     "assumed": "assumed_by_height.json",
 }
 

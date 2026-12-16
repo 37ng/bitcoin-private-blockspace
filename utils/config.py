@@ -47,7 +47,7 @@ def set_month(month_str: str) -> None:
 # caught are treated as relayable from the release date on, even though most
 # of the network had not upgraded yet. When a release tightens one, the new
 # rule starts on the release date. Anything the rule in force does not
-# unambiguously reject stays out of the reasons.
+# unambiguously reject counts as relayable.
 
 # Core v30 (2025-10-08) raised the OP_RETURN datacarrier limit to the standard
 # transaction size, made the limit apply to the sum of the OP_RETURN

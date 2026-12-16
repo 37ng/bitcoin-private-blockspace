@@ -25,9 +25,8 @@ def test_window_reaches_past_the_bar_for_the_neighbours():
     assert bars.window(BARS[1])["scan_first"] == 4372
 
 
-def test_todo_is_newest_first_and_skips_bars_in_both_outputs(monkeypatch):
-    done = {"non-relayable": [{"first_block": 4375}, {"first_block": 0}],
-            "assumed": [{"first_block": 4375}]}
+def test_todo_is_newest_first_and_skips_done_bars(monkeypatch):
+    done = {"assumed": [{"first_block": 4375}]}
     monkeypatch.setattr(bars, "read_output", lambda f: done[f])
     assert bars.todo(BARS) == [BARS[0]]
     done["assumed"] = []
