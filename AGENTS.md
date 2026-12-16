@@ -6,6 +6,7 @@
 
 - `chain/floor/` floor fee rate of each block.
 - `chain/non-relayable/` detects non-relayable txs; payment = max(0, floor x vsize - fee).
+  `run-reasons` adds each bar's payment per refusal reason ("reasons"); a tx failing several tests goes to the first group, the ancestor limit gets the remainder.
 - `chain/assumed/` relayable txs paying below 0.7 x the floor, aggregated.
 
 # workflow

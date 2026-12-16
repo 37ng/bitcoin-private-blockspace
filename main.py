@@ -18,6 +18,8 @@ GROUPS = [
          "subsidy and fees per pool, for the complete bars it lacks"),
         ("run-bars", "chain/bars.py",
          "floor, non-relayable and assumed per bar, from BigQuery"),
+        ("run-reasons", "chain/reasons.py",
+         "non-relayable payment per refusal reason, for bars without one"),
     ]),
     ("utils", [
         ("delete-dataset", "utils/delete_dataset.py",
@@ -55,10 +57,21 @@ def run_bars(module, argv):
     return module.run(dry=args.dry_run)
 
 
+def run_reasons(module, argv):
+    parser = argparse.ArgumentParser(
+        description="split each non-relayable bar's payment by refusal reason")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="report the next bar's scan and stop")
+    args = parser.parse_args(argv)
+
+    return module.run(dry=args.dry_run)
+
+
 HANDLERS = {
     "run-ms": run_ms,
     "run-onchain": run_onchain,
     "run-bars": run_bars,
+    "run-reasons": run_reasons,
 }
 
 
