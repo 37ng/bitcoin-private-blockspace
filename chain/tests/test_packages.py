@@ -109,3 +109,25 @@ def test_a_diamond_counts_each_ancestor_once():
 def test_a_long_chain_runs():
     out = ancestors(chain(3000))
     assert out["2999"][0] == 3000
+
+
+def test_merged_package_passes_best_rate_through_shared_ancestors():
+    rows = [tx("root", 10, 10), tx("a", 10, 10, ["root"]),
+            tx("b", 10, 10, ["root"]), tx("merge", 10, 10, ["a", "b"]),
+            tx("tip", 460, 10, ["merge"]), tx("sibling", 0, 10, ["root"])]
+    assert ancestors(rows)["tip"] == (5, 50)
+    assert rates(rows) == {"root": 10, "a": 10, "b": 10, "merge": 10,
+                           "tip": 10, "sibling": 0.5}
+
+
+def test_duplicate_json_inputs_and_zero_size_parent():
+    child = tx("child", 30, 10)
+    child["parent_hashes"] = '["parent", "parent", "outside"]'
+    rows = [child, tx("parent", 10, 0)]
+    assert ancestors(rows)["child"] == (2, 10)
+    assert rates(rows) == {"child": 4, "parent": 4}
+
+
+def test_cyclic_inputs_fail_explicitly():
+    with pytest.raises(ValueError, match="cycle"):
+        effective_rates([tx("a", 1, 1, ["b"]), tx("b", 1, 1, ["a"])])
